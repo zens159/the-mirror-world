@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cv58ucy4omg01"]
+
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://player.tscn" id="1_aiegb"]
+
+[sub_resource type="Gradient" id="Gradient_x60sr"]
+colors = PackedColorArray(0.5069202, 0.5069202, 0.5069202, 1, 0.89145625, 0.89145625, 0.8914562, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4b3hf"]
+gradient = SubResource("Gradient_x60sr")
+fill_from = Vector2(0, 1)
+fill_to = Vector2(0, 0)
+
+[node name="Test Room" type="Node2D" unique_id=1159054172]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
+offset_right = 1137.0
+offset_bottom = 630.0
+texture = SubResource("GradientTexture2D_4b3hf")
+
+[node name="Player" parent="." unique_id=168155490 instance=ExtResource("1_aiegb")]
+position = Vector2(555, 334)
