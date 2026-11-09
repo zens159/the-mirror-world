@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://cv58ucy4omg01"]
 
 [ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://player.tscn" id="1_aiegb"]
+[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="1_oqbmf"]
+[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="2_ju58f"]
+[ext_resource type="Script" uid="uid://d2edenrx4tox4" path="res://scripts/vampire.gd" id="3_sqxie"]
 
 [sub_resource type="Gradient" id="Gradient_x60sr"]
 colors = PackedColorArray(0.5069202, 0.5069202, 0.5069202, 1, 0.89145625, 0.89145625, 0.8914562, 1)
@@ -10,12 +13,93 @@ gradient = SubResource("Gradient_x60sr")
 fill_from = Vector2(0, 1)
 fill_to = Vector2(0, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bd7ek"]
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ju58f"]
+size = Vector2(59, 100)
+
 [node name="Test Room" type="Node2D" unique_id=1159054172]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
-offset_right = 1137.0
-offset_bottom = 630.0
+offset_right = 1147.0
+offset_bottom = 648.0
 texture = SubResource("GradientTexture2D_4b3hf")
 
-[node name="Player" parent="." unique_id=168155490 instance=ExtResource("1_aiegb")]
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=266131160]
+offset_left = 3.0
+offset_top = 793.0
+offset_right = 1150.0
+offset_bottom = 1441.0
+texture = SubResource("GradientTexture2D_4b3hf")
+
+[node name="Human" parent="." unique_id=168155490 instance=ExtResource("1_aiegb")]
+unique_name_in_owner = true
 position = Vector2(555, 334)
+script = ExtResource("2_ju58f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_sqxie")
+
+[node name="Vampire" parent="." unique_id=1756267541 instance=ExtResource("1_aiegb")]
+unique_name_in_owner = true
+position = Vector2(582, 1112)
+script = ExtResource("3_sqxie")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Vampire" unique_id=1358994425]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_bd7ek")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2059126500]
+position = Vector2(5, 0)
+
+[node name="MirrorButton1" type="Button" parent="Area2D" unique_id=1678188487]
+unique_name_in_owner = true
+offset_left = 551.0
+offset_top = 547.0
+offset_right = 610.0
+offset_bottom = 648.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=200208493]
+position = Vector2(585, 597)
+shape = SubResource("RectangleShape2D_ju58f")
+
+[node name="Mirror1" type="Node2D" parent="." unique_id=1394901176]
+position = Vector2(5, 0)
+
+[node name="Mirror2" type="Node2D" parent="." unique_id=498423114]
+position = Vector2(5, 0)
+
+[node name="Area2D" type="Area2D" parent="Mirror2" unique_id=1352572452]
+modulate = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror2/Area2D" unique_id=1914907963]
+position = Vector2(580, 843)
+shape = SubResource("RectangleShape2D_ju58f")
+
+[node name="MirrorButton2" type="Button" parent="Mirror2/Area2D" unique_id=1005829148]
+unique_name_in_owner = true
+offset_left = 551.0
+offset_top = 793.0
+offset_right = 610.0
+offset_bottom = 894.0
+
+[node name="CameraSelector" type="Node2D" parent="." unique_id=1403030071 node_paths=PackedStringArray("cameras", "players")]
+script = ExtResource("1_oqbmf")
+cameras = [NodePath("../Camera1"), NodePath("../Camera2")]
+players = [NodePath("../Human"), NodePath("../Vampire")]
+
+[node name="Camera1" type="Camera2D" parent="." unique_id=943487129]
+unique_name_in_owner = true
+position = Vector2(573, 324)
+
+[node name="Camera2" type="Camera2D" parent="." unique_id=1580253615]
+unique_name_in_owner = true
+position = Vector2(581, 1115)
+
+[connection signal="button_down" from="Area2D/MirrorButton1" to="CameraSelector" method="_on_mirror_button_1_button_down"]
+[connection signal="button_down" from="Mirror2/Area2D/MirrorButton2" to="CameraSelector" method="_on_mirror_button_2_button_down"]
