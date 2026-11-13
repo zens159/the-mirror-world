@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="1_oqbmf"]
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="2_ju58f"]
 [ext_resource type="Script" uid="uid://d2edenrx4tox4" path="res://scripts/vampire.gd" id="3_sqxie"]
+[ext_resource type="Script" uid="uid://h6nsuh60j1k7" path="res://scripts/bat.gd" id="4_sqxie"]
 
 [sub_resource type="Gradient" id="Gradient_x60sr"]
 colors = PackedColorArray(0.5069202, 0.5069202, 0.5069202, 1, 0.89145625, 0.89145625, 0.8914562, 1)
@@ -19,8 +20,19 @@ size = Vector2(20, 38)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bd7ek"]
 size = Vector2(20, 38)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0xav"]
+size = Vector2(13, 16)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ju58f"]
 size = Vector2(59, 100)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ju58f"]
+rough = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
+size = Vector2(95, 91.5)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_06p86"]
 
 [node name="Test Room" type="Node2D" unique_id=1159054172]
 
@@ -39,6 +51,7 @@ texture = SubResource("GradientTexture2D_4b3hf")
 [node name="Human" parent="." unique_id=168155490 instance=ExtResource("1_aiegb")]
 unique_name_in_owner = true
 position = Vector2(555, 334)
+collision_layer = 3
 script = ExtResource("2_ju58f")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
@@ -47,12 +60,32 @@ shape = SubResource("RectangleShape2D_sqxie")
 
 [node name="Vampire" parent="." unique_id=1756267541 instance=ExtResource("1_aiegb")]
 unique_name_in_owner = true
-position = Vector2(582, 1112)
+position = Vector2(626, 1082)
+collision_layer = 3
 script = ExtResource("3_sqxie")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Vampire" unique_id=1358994425]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_bd7ek")
+
+[node name="Bat" parent="." unique_id=820190996 instance=ExtResource("1_aiegb")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(582, 1112)
+collision_layer = 6
+collision_mask = 4
+script = ExtResource("4_sqxie")
+
+[node name="BatCollisionShape2D2" type="CollisionShape2D" parent="Bat" unique_id=355596701]
+shape = SubResource("RectangleShape2D_f0xav")
+debug_color = Color(0.7770834, 0.27176094, 0.29782304, 0.41960785)
+
+[node name="ColorRect2" type="ColorRect" parent="Bat" unique_id=942072147]
+offset_left = -7.0
+offset_top = -8.0
+offset_right = 7.0
+offset_bottom = 8.0
+color = Color(0, 0, 0, 1)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2059126500]
 position = Vector2(5, 0)
@@ -64,8 +97,8 @@ offset_top = 547.0
 offset_right = 610.0
 offset_bottom = 648.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=200208493]
-position = Vector2(585, 597)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=200208493]
+position = Vector2(580, 597)
 shape = SubResource("RectangleShape2D_ju58f")
 
 [node name="Mirror1" type="Node2D" parent="." unique_id=1394901176]
@@ -100,6 +133,28 @@ position = Vector2(573, 324)
 [node name="Camera2" type="Camera2D" parent="." unique_id=1580253615]
 unique_name_in_owner = true
 position = Vector2(581, 1115)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1814801788]
+position = Vector2(414, 301)
+collision_layer = 2
+collision_mask = 2
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_ju58f")
+gravity_scale = 0.0
+lock_rotation = true
+linear_damp = 100.0
+angular_damp = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=482916647]
+position = Vector2(-55.5, 12.75)
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="TextureRect" type="TextureRect" parent="RigidBody2D/CollisionShape2D" unique_id=1581681798]
+offset_left = -48.5
+offset_top = -45.75
+offset_right = 48.5
+offset_bottom = 47.25
+texture = SubResource("PlaceholderTexture2D_06p86")
 
 [connection signal="button_down" from="Area2D/MirrorButton1" to="CameraSelector" method="_on_mirror_button_1_button_down"]
 [connection signal="button_down" from="Mirror2/Area2D/MirrorButton2" to="CameraSelector" method="_on_mirror_button_2_button_down"]
