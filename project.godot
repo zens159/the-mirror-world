@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Mirror World"
-run/main_scene="uid://cv58ucy4omg01"
+run/main_scene="res://scenes/title_screen.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
