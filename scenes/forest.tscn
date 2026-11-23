@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://dw5pl8fm7emxb"]
+
+[ext_resource type="Texture2D" uid="uid://tvefphwj7xes" path="res://images/deeper_forest.png" id="1_0afsd"]
+[ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/human.tscn" id="2_bgcxa"]
+[ext_resource type="Texture2D" uid="uid://ccakueslqem2x" path="res://images/deeper_forest_mirror.png" id="2_sek5r"]
+[ext_resource type="Script" uid="uid://brk432dgkp4ey" path="res://scripts/forest_level_logic.gd" id="3_bgcxa"]
+[ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/vampire.tscn" id="4_i1yi8"]
+[ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="5_i1yi8"]
+[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_qm7rg"]
+[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/mirror_1.tscn" id="8_qm7rg"]
+[ext_resource type="PackedScene" uid="uid://vt3vdercuhfd" path="res://scenes/mirror_2.tscn" id="9_0nboi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
+size = Vector2(1121, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yj5dr"]
+size = Vector2(12.375, 874)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1v7a"]
+size = Vector2(195, 26)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgcxa"]
+size = Vector2(17.5, 136)
+
+[node name="Forest" type="Node2D" unique_id=496791725]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=208885613]
+offset_right = 1800.0
+offset_bottom = 1200.0
+texture = ExtResource("1_0afsd")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1188079472]
+offset_left = 5.0
+offset_top = 1441.0
+offset_right = 1805.0
+offset_bottom = 2641.0
+texture = ExtResource("2_sek5r")
+
+[node name="Mirror1" parent="." unique_id=1215084529 instance=ExtResource("8_qm7rg")]
+position = Vector2(896, 588)
+
+[node name="Mirror2" parent="." unique_id=676075890 instance=ExtResource("9_0nboi")]
+position = Vector2(891, 2054)
+
+[node name="Label1" type="Label" parent="." unique_id=200828228]
+offset_left = 775.0
+offset_top = 477.0
+offset_right = 871.0
+offset_bottom = 556.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1293405495]
+offset_left = 860.0
+offset_top = 477.0
+offset_right = 956.0
+offset_bottom = 556.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=320456962]
+offset_left = 949.0
+offset_top = 478.0
+offset_right = 1045.0
+offset_bottom = 557.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopWall" type="StaticBody2D" parent="." unique_id=2093050724]
+position = Vector2(895, 253)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=685988118]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="TopWall2" type="StaticBody2D" parent="." unique_id=1104764399]
+position = Vector2(905, 1703)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall2" unique_id=2122295801]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=1176784278]
+position = Vector2(330, 592)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=1215310683]
+shape = SubResource("RectangleShape2D_yj5dr")
+
+[node name="LeftWall2" type="StaticBody2D" parent="." unique_id=1831783998]
+position = Vector2(332, 2049)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall2" unique_id=546258710]
+shape = SubResource("RectangleShape2D_yj5dr")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=494250598]
+position = Vector2(1461, 592)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=304319532]
+shape = SubResource("RectangleShape2D_yj5dr")
+
+[node name="RightWall2" type="StaticBody2D" parent="." unique_id=1069022042]
+position = Vector2(1464, 2041)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall2" unique_id=1405857847]
+shape = SubResource("RectangleShape2D_yj5dr")
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=129273401]
+position = Vector2(894, 931)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=23835395]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="BottomWall2" type="StaticBody2D" parent="." unique_id=1396129583]
+position = Vector2(901, 2384)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall2" unique_id=1001413749]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="Human" parent="." unique_id=84259341 instance=ExtResource("2_bgcxa")]
+position = Vector2(896, 590)
+
+[node name="Vampire" parent="." unique_id=806330729 instance=ExtResource("4_i1yi8")]
+position = Vector2(877, 2049)
+
+[node name="Bat" parent="." unique_id=1740520503 instance=ExtResource("5_i1yi8")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=578300767]
+position = Vector2(895, 590)
+scale = Vector2(5000, 5000)
+
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=967222082]
+position = Vector2(900, 2041.9999)
+scale = Vector2(5000, 5000)
+
+[node name="TopTrigger" type="Area2D" parent="." unique_id=1754457311]
+position = Vector2(895, 281)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopTrigger" unique_id=165711835]
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="ColorRect" type="ColorRect" parent="TopTrigger" unique_id=1285088445]
+visible = false
+offset_left = -98.0
+offset_top = -13.0
+offset_right = 97.0
+offset_bottom = 13.0
+
+[node name="BottomTrigger" type="Area2D" parent="." unique_id=279988411]
+position = Vector2(891, 900)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomTrigger" unique_id=48861354]
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="ColorRect" type="ColorRect" parent="BottomTrigger" unique_id=51625890]
+visible = false
+offset_left = -97.0
+offset_top = -13.0
+offset_right = 97.0
+offset_bottom = 13.0
+
+[node name="LeftTrigger" type="Area2D" parent="." unique_id=1377736323]
+position = Vector2(343, 540)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftTrigger" unique_id=354671713]
+shape = SubResource("RectangleShape2D_bgcxa")
+
+[node name="ColorRect" type="ColorRect" parent="LeftTrigger" unique_id=454380882]
+visible = false
+offset_left = -8.0
+offset_top = -69.0
+offset_right = 9.0
+offset_bottom = 69.0
+
+[node name="RightTrigger" type="Area2D" parent="." unique_id=424382563]
+position = Vector2(1429, 607)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightTrigger" unique_id=1389513856]
+shape = SubResource("RectangleShape2D_bgcxa")
+
+[node name="ColorRect" type="ColorRect" parent="RightTrigger" unique_id=1190485839]
+visible = false
+offset_left = -9.0
+offset_top = -70.0
+offset_right = 9.0
+offset_bottom = 68.0
+
+[node name="ForestLevelLogic" type="Node2D" parent="." unique_id=1785703157]
+position = Vector2(896, 591)
+script = ExtResource("3_bgcxa")
+
+[node name="CameraSelector" type="Node2D" parent="." unique_id=967869319 node_paths=PackedStringArray("cameras", "players")]
+position = Vector2(1464, 2041)
+script = ExtResource("6_qm7rg")
+cameras = [NodePath("../Camera2D"), NodePath("../Camera2D2")]
+players = [NodePath("../Human"), NodePath("../Vampire")]
+
+[connection signal="my_button_pressed" from="Mirror1" to="CameraSelector" method="_on_mirror_1_my_button_pressed"]
+[connection signal="my_button_pressed" from="Mirror2" to="CameraSelector" method="_on_mirror_2_my_button_pressed"]
+[connection signal="body_entered" from="TopTrigger" to="ForestLevelLogic" method="_on_top_trigger_body_entered"]
+[connection signal="body_entered" from="BottomTrigger" to="ForestLevelLogic" method="_on_bottom_trigger_body_entered"]
+[connection signal="body_entered" from="LeftTrigger" to="ForestLevelLogic" method="_on_left_trigger_body_entered"]
+[connection signal="body_entered" from="RightTrigger" to="ForestLevelLogic" method="_on_right_trigger_body_entered"]

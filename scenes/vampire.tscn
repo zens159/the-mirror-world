@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://chex4puxxrwhi"]
+
+[ext_resource type="Script" uid="uid://d2edenrx4tox4" path="res://scripts/vampire.gd" id="1_j3v10"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
+size = Vector2(20, 35.375)
+
+[node name="Vampire" type="CharacterBody2D" unique_id=1526615808]
+script = ExtResource("1_j3v10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=314677953]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1526153624]
+offset_left = -10.0
+offset_top = -18.0
+offset_right = 10.0
+offset_bottom = 18.0
+color = Color(0, 0, 0.003921569, 1)

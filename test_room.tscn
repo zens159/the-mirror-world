@@ -87,22 +87,21 @@ offset_right = 7.0
 offset_bottom = 8.0
 color = Color(0, 0, 0, 1)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=2059126500]
+[node name="Mirror1" type="Node2D" parent="." unique_id=1394901176]
 position = Vector2(5, 0)
 
-[node name="MirrorButton1" type="Button" parent="Area2D" unique_id=1678188487]
+[node name="Area2D" type="Area2D" parent="Mirror1" unique_id=2059126500]
+
+[node name="MirrorButton1" type="Button" parent="Mirror1/Area2D" unique_id=1678188487]
 unique_name_in_owner = true
 offset_left = 551.0
 offset_top = 547.0
 offset_right = 610.0
 offset_bottom = 648.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=200208493]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mirror1/Area2D" unique_id=200208493]
 position = Vector2(580, 597)
 shape = SubResource("RectangleShape2D_ju58f")
-
-[node name="Mirror1" type="Node2D" parent="." unique_id=1394901176]
-position = Vector2(5, 0)
 
 [node name="Mirror2" type="Node2D" parent="." unique_id=498423114]
 position = Vector2(5, 0)
@@ -156,5 +155,5 @@ offset_right = 48.5
 offset_bottom = 47.25
 texture = SubResource("PlaceholderTexture2D_06p86")
 
-[connection signal="button_down" from="Area2D/MirrorButton1" to="CameraSelector" method="_on_mirror_button_1_button_down"]
+[connection signal="button_down" from="Mirror1/Area2D/MirrorButton1" to="CameraSelector" method="_on_mirror_button_1_button_down"]
 [connection signal="button_down" from="Mirror2/Area2D/MirrorButton2" to="CameraSelector" method="_on_mirror_button_2_button_down"]

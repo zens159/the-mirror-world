@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ddnu4xxdnlonf"]
+
+[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="1_swaxu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
+size = Vector2(20, 35.75)
+
+[node name="Human" type="CharacterBody2D" unique_id=1741042381]
+script = ExtResource("1_swaxu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=32392006]
+offset_left = -10.0
+offset_top = -18.0
+offset_right = 10.0
+offset_bottom = 18.0
+color = Color(0.17254902, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1716008806]
+position = Vector2(0, -0.125)
+shape = SubResource("RectangleShape2D_06p86")

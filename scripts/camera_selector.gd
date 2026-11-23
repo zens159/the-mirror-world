@@ -35,3 +35,9 @@ func _on_mirror_button_1_button_down() -> void:
 	
 func _on_mirror_button_2_button_down() -> void:
 	switchWorld()
+
+func _on_mirror_1_my_button_pressed() -> void:
+	switchWorld()
+
+func _on_mirror_2_my_button_pressed() -> void:
+	switchWorld()

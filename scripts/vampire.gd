@@ -3,7 +3,7 @@ extends CharacterBody2D
 var current = false
 var isBat = false
 
-@onready var bat: CharacterBody2D = %Bat
+@onready var bat: CharacterBody2D = $"../Bat"
 func _ready() -> void:
 	pass # Replace with function body.
 
