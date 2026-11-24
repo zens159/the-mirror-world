@@ -1,0 +1,53 @@
+{
+  "events": {
+    "intro_start": {
+      "once": true,
+      "pages": [
+        "I came home late from work one day…",
+        "All I wanted to do was climb into bed, but suddenly",
+        "M: “H- h- elp”",
+        "Y: “Huh…?”",
+        "M: “HELP”",
+        "My reflection started talking to me",
+        "He told me there was a mirror world separate to the human world",
+        "He told me he was tired of living my life",
+        "He told me…",
+        "He wanted to get out.",
+        "There’s a rumor in his world",
+        "Building the perfect mirror on a full moon could let him step into my world.",
+        "A full length mirror, one which I… don’t have.",
+        "So I went to the corner store to help him out."
+      ],
+      "on_finish": "switch_to_gameplay_and_freeze_player"
+    },
+    "tutorial_gameplay_start": {
+      "once": true,
+      "pages": [
+        "M: “One more thing I should tell you”",
+        "M: “I can influence your world by doing stuff in mine”",
+        "M: “Switch to me by pressing the mirror on the bottom right”",
+        "Y: “Pressing the what…?”",
+        "M: “Don’t worry about it”",
+        "Y: “How do I know you’re real?”",
+        "M: “Grab some scissors. I’ll show you”"
+      ],
+      "on_finish": "unfreeze_player"
+    },
+    "bathroom_mirror_hint": {
+      "once": false,
+      "pages": [
+        "M: “Remember you can switch to my world. Things will look familiar, but different.”",
+        "M: “Maybe new objects would appear as well…”"
+      ]
+    },
+    "scissors_collected": {
+      "once": true,
+      "pages": ["M: “Watch…”"],
+      "on_finish": "cut_hair_and_fade_to_black"
+    },
+    "intro_after_scissors_cutscene": {
+      "once": true,
+      "pages": ["So, my adventure began"]
+    }
+  }
+}

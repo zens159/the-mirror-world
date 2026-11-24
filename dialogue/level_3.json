@@ -1,0 +1,25 @@
+{
+  "events": {
+    "level_3_second_loop": {
+      "once": true,
+      "pages": ["Y: “Another puzzle??”"],
+      "on_start": "show_note_indicator"
+    },
+    "level_3_note_read": {
+      "once": true,
+      "pages": ["Y: “Seems like a code to something… there’s probably other notes around here”"]
+    },
+    "level_3_mirror_hint": {
+      "once": false,
+      "pages": ["“Try looking around in my world”"]
+    },
+    "level_3_path_hint": {
+      "once": false,
+      "pages": ["“Well I guess I can only go one path…”"]
+    },
+    "level_3_bat_hint": {
+      "once": false,
+      "pages": ["“Did you already forget I can turn into a bat??”"]
+    }
+  }
+}
