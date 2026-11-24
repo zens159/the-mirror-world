@@ -1,0 +1,164 @@
+extends CanvasLayer
+
+signal dialogue_finished
+signal page_changed(index: int, text: String)
+signal event_started(event_id: String)
+signal event_finished(event_id: String)
+signal hook_requested(hook_id: String, event_id: String)
+
+@export var pages: PackedStringArray = []
+@export var dialogue_files := PackedStringArray([
+	"res://dialogue/level_1.json",
+	"res://dialogue/level_2.json",
+	"res://dialogue/level_3.json",
+	"res://dialogue/level_4.json",
+	"res://dialogue/level_5.json",
+])
+
+@onready var box: Control = $Box
+@onready var dialogue_text: Label = $Box/Panel/Margin/DialogueText
+
+var _current_page := 0
+var _events: Dictionary = {}
+var _seen_events: Dictionary = {}
+var _queued_events: Array[String] = []
+var _active_event_id := ""
+var _opened_frame := -1
+
+
+func _ready() -> void:
+	_load_dialogue_files()
+	if pages.is_empty():
+		box.hide()
+	else:
+		_display_pages(pages)
+
+
+func show_dialogue(new_pages: PackedStringArray) -> void:
+	_active_event_id = ""
+	_display_pages(new_pages)
+
+
+func trigger_event(event_id: String) -> bool:
+	if not _events.has(event_id):
+		push_warning("Unknown dialogue event: %s" % event_id)
+		return false
+	if _active_event_id == event_id or _queued_events.has(event_id):
+		return false
+	if _events[event_id].get("once", true) and _seen_events.has(event_id):
+		return false
+
+	if box.visible or not _active_event_id.is_empty() or not _queued_events.is_empty():
+		_queued_events.append(event_id)
+	else:
+		_start_event(event_id)
+	return true
+
+
+func _display_pages(new_pages: PackedStringArray) -> void:
+	pages = new_pages
+	_current_page = 0
+	if pages.is_empty():
+		box.hide()
+		return
+
+	box.show()
+	_opened_frame = Engine.get_process_frames()
+	_show_current_page()
+
+
+func advance() -> void:
+	if not box.visible:
+		return
+
+	_current_page += 1
+	if _current_page >= pages.size():
+		box.hide()
+		var finished_id := _active_event_id
+		_active_event_id = ""
+		dialogue_finished.emit()
+		if not finished_id.is_empty():
+			_finish_event(finished_id)
+		_play_next_event()
+	else:
+		_show_current_page()
+
+
+func _input(event: InputEvent) -> void:
+	if not box.visible or Engine.get_process_frames() == _opened_frame:
+		return
+
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
+		advance()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		advance()
+		get_viewport().set_input_as_handled()
+
+
+func _show_current_page() -> void:
+	dialogue_text.text = pages[_current_page]
+	page_changed.emit(_current_page, dialogue_text.text)
+
+
+func _load_dialogue_files() -> void:
+	for path in dialogue_files:
+		var json_resource := ResourceLoader.load(path) as JSON
+		if json_resource == null:
+			push_error("Could not load dialogue file: %s" % path)
+			continue
+		var parsed: Variant = json_resource.data
+		if typeof(parsed) != TYPE_DICTIONARY or typeof(parsed.get("events")) != TYPE_DICTIONARY:
+			push_error("Dialogue file needs an events object: %s" % path)
+			continue
+		for event_id in parsed["events"]:
+			var entry: Variant = parsed["events"][event_id]
+			if _events.has(event_id) or typeof(entry) != TYPE_DICTIONARY or not entry.has("pages") or typeof(entry["pages"]) != TYPE_ARRAY:
+				push_error("Duplicate or invalid dialogue event %s in %s" % [event_id, path])
+				continue
+			if typeof(entry.get("once", true)) != TYPE_BOOL or typeof(entry.get("on_start", "")) != TYPE_STRING or typeof(entry.get("on_finish", "")) != TYPE_STRING:
+				push_error("Invalid dialogue settings for %s in %s" % [event_id, path])
+				continue
+			var valid_pages := true
+			for page in entry["pages"]:
+				if typeof(page) != TYPE_STRING:
+					valid_pages = false
+					break
+			if not valid_pages:
+				push_error("Dialogue pages for %s in %s must be text" % [event_id, path])
+				continue
+			_events[event_id] = entry
+
+
+func _start_event(event_id: String) -> void:
+	var entry: Dictionary = _events[event_id]
+	var event_pages := PackedStringArray()
+	for page in entry.get("pages", []):
+		event_pages.append(page)
+
+	_active_event_id = event_id
+	if entry.get("once", true):
+		_seen_events[event_id] = true
+	_display_pages(event_pages)
+	event_started.emit(event_id)
+	_emit_hook(entry.get("on_start", ""), event_id)
+	if event_pages.is_empty():
+		_active_event_id = ""
+		_finish_event(event_id)
+		_play_next_event()
+
+
+func _finish_event(event_id: String) -> void:
+	event_finished.emit(event_id)
+	_emit_hook(_events[event_id].get("on_finish", ""), event_id)
+
+
+func _emit_hook(hook_id: String, event_id: String) -> void:
+	if not hook_id.is_empty():
+		hook_requested.emit(hook_id, event_id)
+
+
+func _play_next_event() -> void:
+	if box.visible or not _active_event_id.is_empty() or _queued_events.is_empty():
+		return
+	_start_event(_queued_events.pop_front())
