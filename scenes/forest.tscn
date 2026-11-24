@@ -1,14 +1,27 @@
 [gd_scene format=3 uid="uid://dw5pl8fm7emxb"]
 
 [ext_resource type="Texture2D" uid="uid://tvefphwj7xes" path="res://images/deeper_forest.png" id="1_0afsd"]
+[ext_resource type="Texture2D" uid="uid://dpcixdbulgo8v" path="res://images/deeper_forest_mirror1.png" id="2_0nboi"]
 [ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/human.tscn" id="2_bgcxa"]
-[ext_resource type="Texture2D" uid="uid://ccakueslqem2x" path="res://images/deeper_forest_mirror.png" id="2_sek5r"]
 [ext_resource type="Script" uid="uid://brk432dgkp4ey" path="res://scripts/forest_level_logic.gd" id="3_bgcxa"]
+[ext_resource type="PackedScene" uid="uid://bysb8afnjjsg4" path="res://scenes/timer.tscn" id="3_c2vyo"]
 [ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/vampire.tscn" id="4_i1yi8"]
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="5_i1yi8"]
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_qm7rg"]
 [ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/mirror_1.tscn" id="8_qm7rg"]
 [ext_resource type="PackedScene" uid="uid://vt3vdercuhfd" path="res://scenes/mirror_2.tscn" id="9_0nboi"]
+[ext_resource type="Texture2D" uid="uid://rwsoqefjdapu" path="res://images/topBackground.png" id="9_dabdc"]
+[ext_resource type="Texture2D" uid="uid://b7u77t4mf0u8i" path="res://images/bottomBackground.png" id="10_cf55d"]
+[ext_resource type="Texture2D" uid="uid://mn01o12its42" path="res://images/leftBackground.png" id="11_di0nb"]
+[ext_resource type="Texture2D" uid="uid://cy1mdc3385jof" path="res://images/rightBackground.png" id="12_pyn53"]
+[ext_resource type="Texture2D" uid="uid://cowtt8esa4jb8" path="res://images/upArrowBlack.png" id="14_65srx"]
+[ext_resource type="Texture2D" uid="uid://dobrexkciqyf7" path="res://images/downArrowBlack.png" id="15_di3lw"]
+[ext_resource type="Texture2D" uid="uid://wg4twtux7hvm" path="res://images/leftArrowBlack.png" id="16_8wf4g"]
+[ext_resource type="Texture2D" uid="uid://w0cikvq2e85g" path="res://images/rightArrowBlack.png" id="17_lhlip"]
+[ext_resource type="Texture2D" uid="uid://c4ifd682dxr6c" path="res://images/upArrowWhite.png" id="18_37aet"]
+[ext_resource type="Texture2D" uid="uid://bsxq4kid57sjq" path="res://images/downArrowWhite.png" id="19_bjond"]
+[ext_resource type="Texture2D" uid="uid://d2n7csk6xvq34" path="res://images/leftArrowWhite.png" id="20_g34gq"]
+[ext_resource type="Texture2D" uid="uid://s6wigqhhudos" path="res://images/rightArrowWhite.png" id="21_soql2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
 size = Vector2(1121, 28)
@@ -34,37 +47,110 @@ offset_left = 5.0
 offset_top = 1441.0
 offset_right = 1805.0
 offset_bottom = 2641.0
-texture = ExtResource("2_sek5r")
+texture = ExtResource("2_0nboi")
+
+[node name="Arrow1" type="TextureRect" parent="." unique_id=254978336]
+offset_left = 745.0
+offset_top = 489.0
+offset_right = 845.0
+offset_bottom = 589.0
+
+[node name="Arrow2" type="TextureRect" parent="." unique_id=1915647006]
+offset_left = 842.0
+offset_top = 488.0
+offset_right = 942.0
+offset_bottom = 588.0
+
+[node name="Arrow3" type="TextureRect" parent="." unique_id=8732409]
+offset_left = 941.0
+offset_top = 490.0
+offset_right = 1041.0
+offset_bottom = 590.0
+
+[node name="LeftArrow1" type="TextureRect" parent="." unique_id=342593203]
+offset_left = 358.0
+offset_top = 1862.0
+offset_right = 458.0
+offset_bottom = 1962.0
+
+[node name="LeftArrow2" type="TextureRect" parent="." unique_id=1934583849]
+offset_left = 468.0
+offset_top = 1857.0
+offset_right = 568.0
+offset_bottom = 1957.0
+
+[node name="LeftArrow3" type="TextureRect" parent="." unique_id=1679230355]
+offset_left = 576.0
+offset_top = 1857.0
+offset_right = 676.0
+offset_bottom = 1957.0
+
+[node name="TopArrow1" type="TextureRect" parent="." unique_id=453450597]
+offset_left = 709.0
+offset_top = 1718.0
+offset_right = 809.0
+offset_bottom = 1818.0
+
+[node name="TopArrow2" type="TextureRect" parent="." unique_id=2095268028]
+offset_left = 809.0
+offset_top = 1718.0
+offset_right = 909.0
+offset_bottom = 1818.0
+
+[node name="TopArrow3" type="TextureRect" parent="." unique_id=313150766]
+offset_left = 912.0
+offset_top = 1717.0
+offset_right = 1012.0
+offset_bottom = 1817.0
+
+[node name="RightArrow1" type="TextureRect" parent="." unique_id=1858317707]
+offset_left = 1091.0
+offset_top = 1977.0
+offset_right = 1191.0
+offset_bottom = 2077.0
+
+[node name="RightArrow2" type="TextureRect" parent="." unique_id=452181170]
+offset_left = 1212.0
+offset_top = 1978.0
+offset_right = 1312.0
+offset_bottom = 2078.0
+
+[node name="RightArrow3" type="TextureRect" parent="." unique_id=658209187]
+offset_left = 1317.0
+offset_top = 1977.0
+offset_right = 1417.0
+offset_bottom = 2077.0
+
+[node name="BottomArrow1" type="TextureRect" parent="." unique_id=1968036656]
+offset_left = 711.0
+offset_top = 2275.0
+offset_right = 811.0
+offset_bottom = 2375.0
+
+[node name="BottomArrow2" type="TextureRect" parent="." unique_id=158727661]
+offset_left = 833.0
+offset_top = 2271.0
+offset_right = 933.0
+offset_bottom = 2371.0
+
+[node name="BottomArrow3" type="TextureRect" parent="." unique_id=1906320010]
+offset_left = 969.0
+offset_top = 2271.0
+offset_right = 1069.0
+offset_bottom = 2371.0
+
+[node name="Timer" parent="." unique_id=248733573 instance=ExtResource("3_c2vyo")]
+offset_left = 1082.0
+offset_top = 338.0
+offset_right = 1253.0
+offset_bottom = 451.0
+seconds = 10
 
 [node name="Mirror1" parent="." unique_id=1215084529 instance=ExtResource("8_qm7rg")]
-position = Vector2(896, 588)
+position = Vector2(1154, 799)
 
 [node name="Mirror2" parent="." unique_id=676075890 instance=ExtResource("9_0nboi")]
-position = Vector2(891, 2054)
-
-[node name="Label1" type="Label" parent="." unique_id=200828228]
-offset_left = 775.0
-offset_top = 477.0
-offset_right = 871.0
-offset_bottom = 556.0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="." unique_id=1293405495]
-offset_left = 860.0
-offset_top = 477.0
-offset_right = 956.0
-offset_bottom = 556.0
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label3" type="Label" parent="." unique_id=320456962]
-offset_left = 949.0
-offset_top = 478.0
-offset_right = 1045.0
-offset_bottom = 557.0
-horizontal_alignment = 1
-vertical_alignment = 1
+position = Vector2(1137, 2264)
 
 [node name="TopWall" type="StaticBody2D" parent="." unique_id=2093050724]
 position = Vector2(895, 253)
@@ -198,6 +284,19 @@ offset_bottom = 68.0
 [node name="ForestLevelLogic" type="Node2D" parent="." unique_id=1785703157]
 position = Vector2(896, 591)
 script = ExtResource("3_bgcxa")
+defaultBackground = ExtResource("1_0afsd")
+topBackground = ExtResource("9_dabdc")
+bottomBackground = ExtResource("10_cf55d")
+leftBackground = ExtResource("11_di0nb")
+rightBackground = ExtResource("12_pyn53")
+upArrowBlack = ExtResource("14_65srx")
+downArrowBlack = ExtResource("15_di3lw")
+leftArrowBlack = ExtResource("16_8wf4g")
+rightArrowBlack = ExtResource("17_lhlip")
+upArrowWhite = ExtResource("18_37aet")
+downArrowWhite = ExtResource("19_bjond")
+leftArrowWhite = ExtResource("20_g34gq")
+rightArrowWhite = ExtResource("21_soql2")
 
 [node name="CameraSelector" type="Node2D" parent="." unique_id=967869319 node_paths=PackedStringArray("cameras", "players")]
 position = Vector2(1464, 2041)

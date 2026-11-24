@@ -1,13 +1,40 @@
 extends Node
 
+@export var defaultBackground: Texture
+@export var topBackground: Texture
+@export var bottomBackground: Texture
+@export var leftBackground: Texture
+@export var rightBackground: Texture
+@export var upArrowBlack: Texture
+@export var downArrowBlack: Texture
+@export var leftArrowBlack: Texture
+@export var rightArrowBlack: Texture
+@export var upArrowWhite: Texture
+@export var downArrowWhite: Texture
+@export var leftArrowWhite: Texture
+@export var rightArrowWhite: Texture
+@onready var arrow1: TextureRect = $"../Arrow1"
+@onready var arrow2: TextureRect = $"../Arrow2"
+@onready var arrow3: TextureRect = $"../Arrow3"
+@onready var leftArrow1: TextureRect = $"../LeftArrow1"
+@onready var leftArrow2: TextureRect = $"../LeftArrow2"
+@onready var leftArrow3: TextureRect = $"../LeftArrow3"
+@onready var topArrow1: TextureRect = $"../TopArrow1"
+@onready var topArrow2: TextureRect = $"../TopArrow2"
+@onready var topArrow3: TextureRect = $"../TopArrow3"
+@onready var rightArrow1: TextureRect = $"../RightArrow1"
+@onready var rightArrow2: TextureRect = $"../RightArrow2"
+@onready var rightArrow3: TextureRect = $"../RightArrow3"
+@onready var bottomArrow1: TextureRect = $"../BottomArrow1"
+@onready var bottomArrow2: TextureRect = $"../BottomArrow2"
+@onready var bottomArrow3: TextureRect = $"../BottomArrow3"
 @onready var top_trigger:Area2D = $"../TopTrigger"
 @onready var bottom_trigger:Area2D = $"../BottomTrigger"
 @onready var left_trigger:Area2D = $"../LeftTrigger"
 @onready var right_trigger:Area2D = $"../RightTrigger"
 @onready var human:CharacterBody2D = $"../Human"
-@onready var label1:Label = $"../Label1"
-@onready var label2:Label = $"../Label2"
-@onready var label3:Label = $"../Label3"
+@onready var background:TextureRect = $"../TextureRect"
+
 
 # Called when the node enters the scene tree for the first time.
 var directions: Array[String] = []
@@ -73,24 +100,28 @@ func addDirection(direction: String) -> void:
 			topEnabled = false
 			bottomEnabled = false
 			rightEnabled = false
+			background.texture = rightBackground
 		elif directions[0] == "top" and directions[1] == "bottom" and direction == "right":
 			topDiscovered = max(topDiscovered, 3)
 			directions.append(direction)
 			topEnabled = false
 			leftEnabled = false
 			rightEnabled = false
+			background.texture = topBackground
 		elif directions[0] == "bottom" and directions[1] == "left" and direction == "right":
 			bottomDiscovered = max(bottomDiscovered, 3)
 			directions.append(direction)
 			leftEnabled = false
 			bottomEnabled = false
 			rightEnabled = false
+			background.texture = bottomBackground
 		elif directions[0] == "left" and directions[1] == "left" and direction == "left":
 			leftDiscovered = max(leftDiscovered, 3)
 			directions.append(direction)
 			topEnabled = false
 			bottomEnabled = false
 			leftEnabled = false
+			background.texture = leftBackground
 		else:
 			directions = []
 	elif directions.size() == 3:
@@ -107,9 +138,11 @@ func addDirection(direction: String) -> void:
 		bottomEnabled = true
 		leftEnabled = true
 		rightEnabled = true
+		background.texture = defaultBackground
 		if rightComplete and leftComplete and bottomComplete and topComplete:
 			completeLevel()
 	updateLabels()
+	print(topDiscovered)
 	print(directions)
 func _on_top_trigger_body_entered(body: Node2D) -> void:
 	if body == human and topEnabled:
@@ -136,21 +169,94 @@ func centerHuman() -> void:
 
 func updateLabels() -> void:
 	if directions.size() == 0:
-		label1.text = ""
-		label2.text = ""
-		label3.text = ""
+		arrow1.texture = null
+		arrow2.texture = null
+		arrow3.texture = null
 	elif directions.size() == 1:
-		label1.text = directions[0]
-		label2.text = ""
-		label3.text = ""
+		arrow1.texture = convertToImageBlack(directions[0])
+		arrow2.texture = null
+		arrow3.texture = null
 	elif directions.size() == 2:
-		label1.text = directions[0]
-		label2.text = directions[1]
-		label3.text = ""
+		arrow1.texture = convertToImageBlack(directions[0])
+		arrow2.texture = convertToImageBlack(directions[1])
+		arrow3.texture = null
 	elif directions.size() == 3:
-		label1.text = directions[0]
-		label2.text = directions[1]
-		label3.text = directions[2]
+		arrow1.texture = null
+		arrow2.texture = null
+		arrow3.texture = null
+	if leftDiscovered == 3:
+		if leftComplete:
+			leftArrow1.texture = leftArrowWhite
+			leftArrow2.texture = leftArrowWhite
+			leftArrow3.texture = leftArrowWhite
+		else:
+			leftArrow1.texture = leftArrowBlack
+			leftArrow2.texture = leftArrowBlack
+			leftArrow3.texture = leftArrowBlack
+	else:
+		leftArrow1.texture = null
+		leftArrow2.texture = null
+		leftArrow3.texture = null
+	if topDiscovered == 3:
+		if topComplete:
+			topArrow1.texture = upArrowWhite
+			topArrow2.texture = downArrowWhite
+			topArrow3.texture = rightArrowWhite
+		else:
+			topArrow1.texture = upArrowBlack
+			topArrow2.texture = downArrowBlack
+			topArrow3.texture = rightArrowBlack
+	else:
+		topArrow1.texture = null
+		topArrow2.texture = null
+		topArrow3.texture = null
+	if rightDiscovered == 3:
+		if rightComplete:
+			rightArrow1.texture = rightArrowWhite
+			rightArrow2.texture = rightArrowWhite
+			rightArrow3.texture = leftArrowWhite
+		else:
+			rightArrow1.texture = rightArrowBlack
+			rightArrow2.texture = rightArrowBlack
+			rightArrow3.texture = leftArrowBlack
+	else:
+		rightArrow1.texture = null
+		rightArrow2.texture = null
+		rightArrow3.texture = null
+	if bottomDiscovered == 3:
+		if bottomComplete:
+			bottomArrow1.texture = downArrowWhite
+			bottomArrow2.texture = leftArrowWhite
+			bottomArrow3.texture = rightArrowWhite
+		else:
+			bottomArrow1.texture = downArrowBlack
+			bottomArrow2.texture = leftArrowBlack
+			bottomArrow3.texture = rightArrowBlack
+	else:
+		bottomArrow1.texture = null
+		bottomArrow2.texture = null
+		bottomArrow3.texture = null
 
+func convertToImageBlack(s:String) -> Texture:
+	if s == "left":
+		return leftArrowBlack
+	elif s == "right":
+		return rightArrowBlack
+	elif s == "top":
+		return upArrowBlack
+	elif s == "bottom":
+		return downArrowBlack
+	return null
+
+func convertToImageWhite(s:String) -> Texture:
+	if s == "left":
+		return leftArrowWhite
+	elif s == "right":
+		return rightArrowWhite
+	elif s == "top":
+		return upArrowWhite
+	elif s == "bottom":
+		return downArrowWhite
+	return null
 func completeLevel():
 	print("Level Complete!")
