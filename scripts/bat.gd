@@ -1,8 +1,10 @@
 extends CharacterBody2D
+@onready var anim = $AnimatedSprite2D
 
 var current = false
 func _ready() -> void:
-	pass # Replace with function body.
+	anim.animation = "bat_down"
+	anim.frame = 0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -11,3 +13,16 @@ func _physics_process(delta: float) -> void:
 	if(current):
 		velocity = -direction * 400
 		move_and_slide()
+	if direction == Vector2.ZERO:
+		anim.frame = 0
+		anim.pause()
+	elif abs(direction.x) > abs(direction.y):
+		if direction.x < 0:
+			anim.play("bat_right")
+		else:
+			anim.play("bat_left")
+	else:
+		if direction.y < 0:
+			anim.play("bat_down")
+		else:
+			anim.play("bat_up")
