@@ -1,15 +1,15 @@
 {
   "events": {
-    "level_2_gate_note_read": {
-      "once": true,
-      "pages": [
-        "The key will reveal itself to you",
+	"level_2_gate_note_read": {
+	  "once": true,
+	  "pages": [
+		"The key will reveal itself to you",
         "Y: “Huh… what could that mean”"
-      ]
-    },
-    "level_2_hint": {
-      "once": false,
-      "pages": ["M: I can turn into a bat. Did you know that? Try it out in all the rooms! All of them!"]
-    }
+	  ]
+	},
+	"level_2_hint": {
+	  "once": false,
+	  "pages": ["M: I can turn into a bat. Did you know that? Try it out in all the rooms! All of them!"]
+	}
   }
 }

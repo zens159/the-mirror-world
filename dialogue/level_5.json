@@ -1,21 +1,21 @@
 {
   "events": {
-    "level_5_back_home": {
-      "once": true,
-      "pages": [
-        "Y: “Ok… I…”",
-        "M: “Quickly! Start building!”",
+	"level_5_back_home": {
+	  "once": true,
+	  "pages": [
+		"Y: “Ok… I…”",
+		"M: “Quickly! Start building!”",
         "Y: “I…?”"
-      ],
-      "on_finish": "bang_bang_and_fade_to_black"
-    },
-    "level_5_ending": {
-      "once": true,
-      "pages": [
-        "And that’s what happened. How I ended up here.",
-        "I need to get back… back to my house.",
+	  ],
+	  "on_finish": "bang_bang_and_fade_to_black"
+	},
+	"level_5_ending": {
+	  "once": true,
+	  "pages": [
+		"And that’s what happened. How I ended up here.",
+		"I need to get back… back to my house.",
         "I need to…"
-      ]
-    }
+	  ]
+	}
   }
 }
