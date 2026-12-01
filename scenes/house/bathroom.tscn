@@ -23,8 +23,11 @@ size = Vector2(41.75, 55.125)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v3ycp"]
 size = Vector2(308.25, 119.3125)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wthrx"]
+size = Vector2(182.0625, 37.328125)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58u3k"]
-size = Vector2(74.125, 89.47656)
+size = Vector2(88.0625, 89.47656)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbsx8"]
 size = Vector2(618, 44.375)
@@ -39,19 +42,17 @@ size = Vector2(79, 149)
 size = Vector2(72, 52.25)
 
 [node name="Bathroom" type="Node2D" unique_id=1159054172]
-position = Vector2(1151, 0)
-scale = Vector2(-1, 1)
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
 offset_right = 1151.0
 offset_bottom = 647.0
 texture = ExtResource("1_wthrx")
 expand_mode = 1
-metadata/_edit_use_anchors_ = true
+flip_h = true
 
 [node name="Human" parent="." unique_id=168155490 instance=ExtResource("2_va85h")]
 unique_name_in_owner = true
-position = Vector2(835, 370)
+position = Vector2(379, 339)
 script = ExtResource("3_k3es6")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
@@ -62,20 +63,21 @@ shape = SubResource("RectangleShape2D_sqxie")
 clip_contents = true
 layout_mode = 3
 anchors_preset = 0
-offset_left = 518.0
-offset_top = 287.0
-offset_right = 683.0
-offset_bottom = 401.0
+offset_left = 470.0
+offset_top = 239.0
+offset_right = 578.0
+offset_bottom = 376.0
 
 [node name="Curtain" type="TextureRect" parent="Control" unique_id=276707069]
 clip_contents = true
 layout_mode = 0
-offset_left = -518.0
-offset_top = -287.0
-offset_right = 634.0
-offset_bottom = 361.0
+offset_left = -470.0
+offset_top = -239.0
+offset_right = 682.0
+offset_bottom = 409.0
 texture = ExtResource("1_wthrx")
 expand_mode = 1
+flip_h = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=892776063]
 position = Vector2(570, 146)
@@ -85,35 +87,39 @@ position = Vector2(5.5, 71.5)
 shape = SubResource("RectangleShape2D_qnbew")
 
 [node name="CollisionShape2D8" type="CollisionShape2D" parent="StaticBody2D" unique_id=1838733237]
-position = Vector2(351, 145)
+position = Vector2(-337, 149)
 shape = SubResource("RectangleShape2D_ibrlr")
 
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="StaticBody2D" unique_id=808365225]
-position = Vector2(429, 210)
+position = Vector2(-414, 204)
 shape = SubResource("RectangleShape2D_4fqhn")
 
 [node name="CollisionShape2D10" type="CollisionShape2D" parent="StaticBody2D" unique_id=415039426]
-position = Vector2(226, 146)
+position = Vector2(-218, 144)
 shape = SubResource("RectangleShape2D_mwmjw")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1118728900]
-position = Vector2(-128, 167)
+position = Vector2(140, 170)
 shape = SubResource("RectangleShape2D_v3ycp")
 
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1493250040]
+position = Vector2(-21.03125, 238.66406)
+shape = SubResource("RectangleShape2D_wthrx")
+
 [node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1268536196]
-position = Vector2(-241, 279.73828)
+position = Vector2(245.03125, 280)
 shape = SubResource("RectangleShape2D_58u3k")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=289499487]
-position = Vector2(11, 362.1875)
+position = Vector2(7, 365)
 shape = SubResource("RectangleShape2D_fbsx8")
 
 [node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=284628620]
-position = Vector2(-333, 219)
+position = Vector2(340, 242)
 shape = SubResource("RectangleShape2D_sc017")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=2016704134]
-position = Vector2(353.5, 311.5)
+position = Vector2(-344, 312)
 shape = SubResource("RectangleShape2D_30exw")
 
 [node name="TransitionArea" type="Area2D" parent="." unique_id=532714324]
@@ -122,7 +128,7 @@ script = ExtResource("4_l3n1u")
 scene_to_load = &"uid://d1w3sxg04yrop"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=953031151]
-position = Vector2(698, -127)
+position = Vector2(10, -128)
 shape = SubResource("RectangleShape2D_rxec3")
 
 [connection signal="body_entered" from="TransitionArea" to="TransitionArea" method="_on_body_entered"]
