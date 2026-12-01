@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b4qtomarp0kvv"]
+
+[ext_resource type="Texture2D" uid="uid://c6l24xil6pbia" path="res://image0.jpg" id="1_8qytg"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://player.tscn" id="1_mj4r7"]
+[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="2_kvtmy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qnbew"]
+size = Vector2(1163, 295)
+
+[node name="Test Room" type="Node2D" unique_id=1159054172]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
+offset_right = 1151.0
+offset_bottom = 647.0
+texture = ExtResource("1_8qytg")
+expand_mode = 1
+
+[node name="Human" parent="." unique_id=168155490 instance=ExtResource("1_mj4r7")]
+unique_name_in_owner = true
+position = Vector2(555, 334)
+script = ExtResource("2_kvtmy")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_sqxie")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=892776063]
+position = Vector2(570, 146)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=155652433]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_qnbew")
