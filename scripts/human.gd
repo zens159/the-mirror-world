@@ -12,6 +12,18 @@ func _physics_process(delta: float) -> void:
 		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		velocity = direction * 400
 		move_and_slide()
+		if direction == Vector2.ZERO:
+			anim.stop()
+		elif abs(direction.x) > abs(direction.y):
+			if direction.x < 0:
+				anim.play("walk_left")
+			else:
+				anim.play("walk_right")
+		else:
+			if direction.y < 0:
+				anim.play("walk_up")
+			else:
+				anim.play("walk_down")
 
 
 func _on_rigid_body_2d_body_entered(body: Node) -> void:
@@ -19,7 +31,8 @@ func _on_rigid_body_2d_body_entered(body: Node) -> void:
 		grantKey()
 
 func grantKey() -> void:
-	currentLevel.completeLevel()
+	currentLevel.key = true
+	print("Key Obtained!")
 
 func switchCurrent():
 	if current:
@@ -29,15 +42,4 @@ func switchCurrent():
 		current = true
 		#set_deferred("disabled", false)
 	# Animation logic
-	if direction == Vector2.ZERO:
-		anim.stop()
-	elif abs(direction.x) > abs(direction.y):
-		if direction.x < 0:
-			anim.play("walk_left")
-		else:
-			anim.play("walk_right")
-	else:
-		if direction.y < 0:
-			anim.play("walk_up")
-		else:
-			anim.play("walk_down")
+	

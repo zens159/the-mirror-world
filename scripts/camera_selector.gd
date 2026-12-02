@@ -1,6 +1,7 @@
 extends Node
 
-@export var cameras: Array[Camera2D] = []
+@export var humanCamera: Camera2D
+@export var vampireCamera: Camera2D
 @export var players: Array[CharacterBody2D] = []
 @onready var mirrorButton1: Button = $MirrorButton1
 @onready var mirrorButton2: Button = $MirrorButton2
@@ -8,7 +9,7 @@ var cameraIndex = 0
 var playerIndex = 0
 
 func _ready() -> void:
-	pass # Replace with function body.
+	humanCamera.make_current()
 
 
 
@@ -17,11 +18,12 @@ func _process(delta: float) -> void:
 		switchWorld()
 
 func switchWorld():
-	if(cameraIndex == cameras.size() - 1):
-			cameraIndex = 0
+	if(cameraIndex == 1):
+		cameraIndex = 0
+		humanCamera.make_current()
 	else:
-		cameraIndex += 1
-	cameras[cameraIndex].make_current()
+		cameraIndex = 1
+		vampireCamera.make_current()
 	players[playerIndex].switchCurrent()
 	if(playerIndex == players.size() - 1):
 			playerIndex = 0
@@ -41,3 +43,7 @@ func _on_mirror_1_my_button_pressed() -> void:
 
 func _on_mirror_2_my_button_pressed() -> void:
 	switchWorld()
+
+func changeHumanCamera(camera:Camera2D) -> void:
+	humanCamera = camera
+	humanCamera.make_current()

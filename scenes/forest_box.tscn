@@ -3,21 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://c4lx0r0n7r3rw" path="res://images/box_vampire.png" id="1_d62j4"]
 [ext_resource type="Script" uid="uid://xya60ifba37u" path="res://scripts/forest_box.gd" id="1_mgkft"]
 [ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/human.tscn" id="2_d62j4"]
+[ext_resource type="Texture2D" uid="uid://dcuooaa053uic" path="res://images/forest_entrance.png" id="3_dt2kf"]
 [ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/vampire.tscn" id="3_pu2g5"]
+[ext_resource type="Texture2D" uid="uid://dwk1kqgk6acq5" path="res://images/forest_gate.png" id="4_bq6qs"]
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="4_gm11d"]
 [ext_resource type="Texture2D" uid="uid://bodsjkr0ufwyx" path="res://images/crate.png" id="5_pu2g5"]
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_pu2g5"]
 [ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/mirror_1.tscn" id="8_pgeis"]
 [ext_resource type="PackedScene" uid="uid://vt3vdercuhfd" path="res://scenes/mirror_2.tscn" id="9_rbgvw"]
+[ext_resource type="Script" uid="uid://b7xrl3yheecr6" path="res://scripts/walking_trigger.gd" id="12_8tgtr"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm11d"]
 load_path = "res://.godot/imported/box_human.png-291ddf6a6803efdba92d7c7917feb1aa.ctex"
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
-size = Vector2(1234, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c46y0"]
-size = Vector2(11.9375, 660)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pu2g5"]
 size = Vector2(977, 20)
@@ -30,6 +27,30 @@ rough = true
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mgkft"]
 size = Vector2(95, 91.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
+size = Vector2(1234, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c46y0"]
+size = Vector2(11.9375, 660)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1v7a"]
+size = Vector2(134, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikoyj"]
+size = Vector2(1534, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjbtd"]
+size = Vector2(19, 633)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6i2u"]
+size = Vector2(256, 174)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d42pl"]
+size = Vector2(1007, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmnga"]
+size = Vector2(26, 900)
 
 [node name="ForestBox" type="Node2D" unique_id=976694712]
 script = ExtResource("1_mgkft")
@@ -46,8 +67,22 @@ offset_right = 1798.0
 offset_bottom = 2396.0
 texture = ExtResource("1_d62j4")
 
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=1820346518]
+offset_left = 1808.0
+offset_top = 4.0
+offset_right = 3554.0
+offset_bottom = 564.0
+texture = ExtResource("3_dt2kf")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=1582031427]
+offset_left = 1809.0
+offset_top = 1201.0
+offset_right = 3609.0
+offset_bottom = 2401.0
+texture = ExtResource("4_bq6qs")
+
 [node name="Human" parent="." unique_id=1741042381 instance=ExtResource("2_d62j4")]
-position = Vector2(788, 822)
+position = Vector2(2906, 841)
 collision_layer = 3
 
 [node name="Vampire" parent="." unique_id=1526615808 instance=ExtResource("3_pu2g5")]
@@ -57,64 +92,6 @@ collision_layer = 3
 [node name="Bat" parent="." unique_id=823718161 instance=ExtResource("4_gm11d")]
 position = Vector2(218, 83)
 collision_mask = 4
-
-[node name="TopWall1" type="StaticBody2D" parent="." unique_id=195472603]
-position = Vector2(918, 252)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall1" unique_id=247739732]
-shape = SubResource("RectangleShape2D_06p86")
-
-[node name="LeftWall1" type="StaticBody2D" parent="." unique_id=732680526]
-position = Vector2(291, 602)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall1" unique_id=1288373037]
-position = Vector2(3.96875, -8)
-shape = SubResource("RectangleShape2D_c46y0")
-
-[node name="LeftWall2" type="StaticBody2D" parent="." unique_id=670074571]
-position = Vector2(297, 1792)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall2" unique_id=393991829]
-shape = SubResource("RectangleShape2D_c46y0")
-
-[node name="RightWall1" type="StaticBody2D" parent="." unique_id=40807112]
-position = Vector2(1542, 591)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall1" unique_id=864425361]
-shape = SubResource("RectangleShape2D_c46y0")
-
-[node name="RightWall2" type="StaticBody2D" parent="." unique_id=1639265384]
-position = Vector2(1540, 1791)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall2" unique_id=2007963335]
-shape = SubResource("RectangleShape2D_c46y0")
-
-[node name="BottomWall1" type="StaticBody2D" parent="." unique_id=1947772741]
-position = Vector2(917, 934)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall1" unique_id=1792627532]
-shape = SubResource("RectangleShape2D_06p86")
-
-[node name="TopWall2" type="StaticBody2D" parent="." unique_id=1141267981]
-position = Vector2(905, 1450)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall2" unique_id=1668252892]
-position = Vector2(12, 0)
-shape = SubResource("RectangleShape2D_06p86")
-
-[node name="BottomWall2" type="StaticBody2D" parent="." unique_id=354897945]
-position = Vector2(916, 2131)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall2" unique_id=1571096828]
-shape = SubResource("RectangleShape2D_06p86")
 
 [node name="Gap1" type="StaticBody2D" parent="." unique_id=2016469775]
 position = Vector2(907, 704)
@@ -179,10 +156,12 @@ offset_bottom = 47.25
 texture = ExtResource("5_pu2g5")
 expand_mode = 1
 
-[node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("cameras", "players")]
+[node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("humanCamera", "vampireCamera", "players")]
+unique_name_in_owner = true
 position = Vector2(727.5, 1694.25)
 script = ExtResource("6_pu2g5")
-cameras = [NodePath("../Camera1"), NodePath("../Camera2")]
+humanCamera = NodePath("../Camera3")
+vampireCamera = NodePath("../Camera2")
 players = [NodePath("../Human"), NodePath("../Vampire")]
 
 [node name="Camera1" type="Camera2D" parent="." unique_id=985626595]
@@ -193,6 +172,206 @@ zoom = Vector2(0.95, 0.95)
 position = Vector2(919, 1800)
 zoom = Vector2(0.95, 0.95)
 
+[node name="Camera3" type="Camera2D" parent="." unique_id=1171206306]
+position = Vector2(2692, 600)
+zoom = Vector2(0.95, 0.95)
+
+[node name="Camera4" type="Camera2D" parent="." unique_id=1543752280]
+position = Vector2(2737, 1701)
+zoom = Vector2(0.95, 0.95)
+
+[node name="SpawnPoint1" type="Node2D" parent="." unique_id=1951261790]
+position = Vector2(938, 837)
+
+[node name="TopWall1" type="StaticBody2D" parent="SpawnPoint1" unique_id=195472603]
+position = Vector2(-20, -585)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint1/TopWall1" unique_id=247739732]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="LeftWall1" type="StaticBody2D" parent="SpawnPoint1" unique_id=732680526]
+position = Vector2(-647, -235)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint1/LeftWall1" unique_id=1288373037]
+position = Vector2(3.96875, -8)
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="RightWall1" type="StaticBody2D" parent="SpawnPoint1" unique_id=40807112]
+position = Vector2(604, -246)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint1/RightWall1" unique_id=864425361]
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="BottomWall1" type="StaticBody2D" parent="SpawnPoint1" unique_id=1947772741]
+position = Vector2(-21, 97)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint1/BottomWall1" unique_id=1792627532]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="BottomTrigger1" type="Area2D" parent="SpawnPoint1" unique_id=1260438632 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
+position = Vector2(4, 75)
+script = ExtResource("12_8tgtr")
+cameraSelector = NodePath("../../CameraSelector")
+player = NodePath("../../Human")
+spawnpoint = NodePath("../../SpawnPoint3TopLeft")
+camera = NodePath("../../Camera3")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint1/BottomTrigger1" unique_id=1733863320]
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="SpawnPoint2" type="Node2D" parent="." unique_id=1139040969]
+position = Vector2(941, 2042)
+
+[node name="LeftWall2" type="StaticBody2D" parent="SpawnPoint2" unique_id=670074571]
+position = Vector2(-644, -250)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint2/LeftWall2" unique_id=393991829]
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="RightWall2" type="StaticBody2D" parent="SpawnPoint2" unique_id=1639265384]
+position = Vector2(599, -251)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint2/RightWall2" unique_id=2007963335]
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="TopWall2" type="StaticBody2D" parent="SpawnPoint2" unique_id=1141267981]
+position = Vector2(-36, -592)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint2/TopWall2" unique_id=1668252892]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="BottomWall2" type="StaticBody2D" parent="SpawnPoint2" unique_id=354897945]
+position = Vector2(-25, 89)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint2/BottomWall2" unique_id=1571096828]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="SpawnPoint3Bottom" type="Node2D" parent="." unique_id=683928863]
+position = Vector2(2887, 879)
+
+[node name="TopWall3" type="StaticBody2D" parent="SpawnPoint3Bottom" unique_id=382649401]
+position = Vector2(-190, -608)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint3Bottom/TopWall3" unique_id=1982084796]
+shape = SubResource("RectangleShape2D_ikoyj")
+
+[node name="BottomWall3" type="StaticBody2D" parent="SpawnPoint3Bottom" unique_id=1425393609]
+position = Vector2(-191, 46)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint3Bottom/BottomWall3" unique_id=1332410891]
+shape = SubResource("RectangleShape2D_ikoyj")
+
+[node name="LeftWall3" type="StaticBody2D" parent="SpawnPoint3Bottom" unique_id=282122210]
+position = Vector2(-966, -282)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint3Bottom/LeftWall3" unique_id=1281849946]
+shape = SubResource("RectangleShape2D_xjbtd")
+
+[node name="RightWall3" type="StaticBody2D" parent="SpawnPoint3Bottom" unique_id=1122790583]
+position = Vector2(586, -280)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint3Bottom/RightWall3" unique_id=1225697846]
+shape = SubResource("RectangleShape2D_xjbtd")
+
+[node name="TopLeftTrigger3" type="Area2D" parent="SpawnPoint3Bottom" unique_id=894540147 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
+position = Vector2(-611, -587)
+script = ExtResource("12_8tgtr")
+cameraSelector = NodePath("../../CameraSelector")
+player = NodePath("../../Human")
+spawnpoint = NodePath("../../SpawnPoint1")
+camera = NodePath("../../Camera1")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint3Bottom/TopLeftTrigger3" unique_id=1613883893]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="TopRightTrigger3" type="Area2D" parent="SpawnPoint3Bottom" unique_id=103453547 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
+position = Vector2(188, -588)
+script = ExtResource("12_8tgtr")
+cameraSelector = NodePath("../../CameraSelector")
+player = NodePath("../../Human")
+spawnpoint = NodePath("../../SpawnPoint4")
+camera = NodePath("../../Camera4")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint3Bottom/TopRightTrigger3" unique_id=940657107]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="SpawnPoint3TopLeft" type="Node2D" parent="." unique_id=489064692]
+position = Vector2(2279, 332)
+
+[node name="SpawnPoint3TopRight" type="Node2D" parent="." unique_id=1425964329]
+position = Vector2(3126, 336)
+
+[node name="SpawnPoint4" type="Node2D" parent="." unique_id=407289393]
+position = Vector2(2740, 1958)
+
+[node name="GateTrigger" type="Area2D" parent="SpawnPoint4" unique_id=348185603]
+position = Vector2(-1, -478)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint4/GateTrigger" unique_id=492125674]
+shape = SubResource("RectangleShape2D_x6i2u")
+
+[node name="BottomWall4" type="StaticBody2D" parent="SpawnPoint4" unique_id=1913466495]
+position = Vector2(-7, 97)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint4/BottomWall4" unique_id=233826821]
+shape = SubResource("RectangleShape2D_d42pl")
+
+[node name="TopWall4" type="StaticBody2D" parent="SpawnPoint4" unique_id=346828304]
+position = Vector2(-7, -610)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint4/TopWall4" unique_id=1603934847]
+shape = SubResource("RectangleShape2D_d42pl")
+
+[node name="LeftWall4" type="StaticBody2D" parent="SpawnPoint4" unique_id=182932839]
+position = Vector2(-525, -155)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint4/LeftWall4" unique_id=1597321371]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_qmnga")
+
+[node name="RightWall4" type="StaticBody2D" parent="SpawnPoint4" unique_id=625648885]
+position = Vector2(508, -151)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint4/RightWall4" unique_id=900336075]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_qmnga")
+
+[node name="BottomTrigger4" type="Area2D" parent="SpawnPoint4" unique_id=1965676457 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
+position = Vector2(-7, 74)
+script = ExtResource("12_8tgtr")
+cameraSelector = NodePath("../../CameraSelector")
+player = NodePath("../../Human")
+spawnpoint = NodePath("../../SpawnPoint3TopRight")
+camera = NodePath("../../Camera3")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnPoint4/BottomTrigger4" unique_id=186968495]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_u1v7a")
+
 [node name="Mirror1" parent="." unique_id=1215084529 instance=ExtResource("8_pgeis")]
 position = Vector2(1326, 833)
 
@@ -200,3 +379,8 @@ position = Vector2(1326, 833)
 position = Vector2(1335, 2044)
 
 [connection signal="body_entered" from="RigidBody2D" to="Human" method="_on_rigid_body_2d_body_entered"]
+[connection signal="body_entered" from="SpawnPoint1/BottomTrigger1" to="SpawnPoint1/BottomTrigger1" method="_on_body_entered"]
+[connection signal="body_entered" from="SpawnPoint3Bottom/TopLeftTrigger3" to="SpawnPoint3Bottom/TopLeftTrigger3" method="_on_body_entered"]
+[connection signal="body_entered" from="SpawnPoint3Bottom/TopRightTrigger3" to="SpawnPoint3Bottom/TopRightTrigger3" method="_on_body_entered"]
+[connection signal="body_entered" from="SpawnPoint4/GateTrigger" to="." method="_on_gate_trigger_body_entered"]
+[connection signal="body_entered" from="SpawnPoint4/BottomTrigger4" to="SpawnPoint4/BottomTrigger4" method="_on_body_entered"]

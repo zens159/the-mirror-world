@@ -8,8 +8,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if key:
-		completeLevel()
+	pass
 		
 func completeLevel():
 	print("Level Complete!")
+
+
+func _on_gate_trigger_body_entered(body: Node2D) -> void:
+	if key:
+		completeLevel()
