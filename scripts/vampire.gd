@@ -34,3 +34,20 @@ func batAbility():
 		current = true
 		bat.current = false
 		global_position = bat.global_position
+
+func switchCurrent():
+	if bat.current:
+		batAbility()
+		#set_deferred("disabled", true)
+		#bat.set_deferred("disabled", true)
+	if current:
+		current = false
+	else:
+		current = true
+		#if isBat:
+			#bat.current = true
+			#bat.set_deferred("disabled", false)
+		#else:
+			#current = true
+			#set_deferred("disabled", false)
+		#set_deferred("disabled", false)

@@ -5,6 +5,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
 
 [node name="Bat" type="CharacterBody2D" unique_id=823718161]
+collision_layer = 6
+collision_mask = 6
 script = ExtResource("1_uhqni")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1956278441]

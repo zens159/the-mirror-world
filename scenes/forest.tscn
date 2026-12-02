@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://dpcixdbulgo8v" path="res://images/deeper_forest_mirror1.png" id="2_0nboi"]
 [ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/human.tscn" id="2_bgcxa"]
 [ext_resource type="Script" uid="uid://brk432dgkp4ey" path="res://scripts/forest_level_logic.gd" id="3_bgcxa"]
-[ext_resource type="PackedScene" uid="uid://bysb8afnjjsg4" path="res://scenes/timer.tscn" id="3_c2vyo"]
 [ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/vampire.tscn" id="4_i1yi8"]
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="5_i1yi8"]
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_qm7rg"]
@@ -138,13 +137,6 @@ offset_left = 969.0
 offset_top = 2271.0
 offset_right = 1069.0
 offset_bottom = 2371.0
-
-[node name="Timer" parent="." unique_id=248733573 instance=ExtResource("3_c2vyo")]
-offset_left = 1082.0
-offset_top = 338.0
-offset_right = 1253.0
-offset_bottom = 451.0
-seconds = 10
 
 [node name="Mirror1" parent="." unique_id=1215084529 instance=ExtResource("8_qm7rg")]
 position = Vector2(1154, 799)

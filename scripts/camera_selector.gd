@@ -22,12 +22,12 @@ func switchWorld():
 	else:
 		cameraIndex += 1
 	cameras[cameraIndex].make_current()
-	players[playerIndex].current = false
+	players[playerIndex].switchCurrent()
 	if(playerIndex == players.size() - 1):
 			playerIndex = 0
 	else:
 		playerIndex += 1
-	players[playerIndex].current = true
+	players[playerIndex].switchCurrent()
 
 
 func _on_mirror_button_1_button_down() -> void:

@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://b0wqhj7f1g1f1"]
+
+[ext_resource type="Texture2D" uid="uid://c4lx0r0n7r3rw" path="res://images/box_vampire.png" id="1_d62j4"]
+[ext_resource type="Script" uid="uid://xya60ifba37u" path="res://scripts/forest_box.gd" id="1_mgkft"]
+[ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/human.tscn" id="2_d62j4"]
+[ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/vampire.tscn" id="3_pu2g5"]
+[ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="4_gm11d"]
+[ext_resource type="Texture2D" uid="uid://bodsjkr0ufwyx" path="res://images/crate.png" id="5_pu2g5"]
+[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_pu2g5"]
+[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/mirror_1.tscn" id="8_pgeis"]
+[ext_resource type="PackedScene" uid="uid://vt3vdercuhfd" path="res://scenes/mirror_2.tscn" id="9_rbgvw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm11d"]
+load_path = "res://.godot/imported/box_human.png-291ddf6a6803efdba92d7c7917feb1aa.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
+size = Vector2(1234, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c46y0"]
+size = Vector2(11.9375, 660)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu2g5"]
+size = Vector2(977, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gm11d"]
+size = Vector2(21, 203)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c46y0"]
+rough = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgkft"]
+size = Vector2(95, 91.5)
+
+[node name="ForestBox" type="Node2D" unique_id=976694712]
+script = ExtResource("1_mgkft")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=905199479]
+offset_right = 1800.0
+offset_bottom = 1200.0
+texture = SubResource("CompressedTexture2D_gm11d")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2099180229]
+offset_left = -2.0
+offset_top = 1196.0
+offset_right = 1798.0
+offset_bottom = 2396.0
+texture = ExtResource("1_d62j4")
+
+[node name="Human" parent="." unique_id=1741042381 instance=ExtResource("2_d62j4")]
+position = Vector2(788, 822)
+collision_layer = 3
+
+[node name="Vampire" parent="." unique_id=1526615808 instance=ExtResource("3_pu2g5")]
+position = Vector2(754, 2057)
+collision_layer = 3
+
+[node name="Bat" parent="." unique_id=823718161 instance=ExtResource("4_gm11d")]
+position = Vector2(218, 83)
+collision_mask = 4
+
+[node name="TopWall1" type="StaticBody2D" parent="." unique_id=195472603]
+position = Vector2(918, 252)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall1" unique_id=247739732]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="LeftWall1" type="StaticBody2D" parent="." unique_id=732680526]
+position = Vector2(291, 602)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall1" unique_id=1288373037]
+position = Vector2(3.96875, -8)
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="LeftWall2" type="StaticBody2D" parent="." unique_id=670074571]
+position = Vector2(297, 1792)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall2" unique_id=393991829]
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="RightWall1" type="StaticBody2D" parent="." unique_id=40807112]
+position = Vector2(1542, 591)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall1" unique_id=864425361]
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="RightWall2" type="StaticBody2D" parent="." unique_id=1639265384]
+position = Vector2(1540, 1791)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall2" unique_id=2007963335]
+shape = SubResource("RectangleShape2D_c46y0")
+
+[node name="BottomWall1" type="StaticBody2D" parent="." unique_id=1947772741]
+position = Vector2(917, 934)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall1" unique_id=1792627532]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="TopWall2" type="StaticBody2D" parent="." unique_id=1141267981]
+position = Vector2(905, 1450)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall2" unique_id=1668252892]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="BottomWall2" type="StaticBody2D" parent="." unique_id=354897945]
+position = Vector2(916, 2131)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall2" unique_id=1571096828]
+shape = SubResource("RectangleShape2D_06p86")
+
+[node name="Gap1" type="StaticBody2D" parent="." unique_id=2016469775]
+position = Vector2(907, 704)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gap1" unique_id=765949187]
+position = Vector2(138, 24)
+shape = SubResource("RectangleShape2D_pu2g5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Gap1" unique_id=2010963740]
+position = Vector2(-346, 116.5)
+shape = SubResource("RectangleShape2D_gm11d")
+
+[node name="Gap2" type="StaticBody2D" parent="." unique_id=49917556]
+position = Vector2(907, 1901)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gap2" unique_id=1627427255]
+position = Vector2(138, 24)
+shape = SubResource("RectangleShape2D_pu2g5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Gap2" unique_id=865408943]
+position = Vector2(-346, 116.5)
+shape = SubResource("RectangleShape2D_gm11d")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=191053801]
+position = Vector2(1018, 208)
+collision_layer = 2
+collision_mask = 2
+mass = 1000.0
+physics_material_override = SubResource("PhysicsMaterial_c46y0")
+gravity_scale = 0.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 8
+linear_damp = 100.0
+angular_damp = 100.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1372891988]
+position = Vector2(-240, 337)
+shape = SubResource("RectangleShape2D_mgkft")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="RigidBody2D/CollisionShape2D" unique_id=2057657766]
+offset_left = -48.5
+offset_top = -45.75
+offset_right = 48.5
+offset_bottom = 47.25
+texture = ExtResource("5_pu2g5")
+expand_mode = 1
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D" unique_id=169066623]
+position = Vector2(-242, 1532)
+shape = SubResource("RectangleShape2D_mgkft")
+metadata/_edit_group_ = true
+
+[node name="TextureRect" type="TextureRect" parent="RigidBody2D/CollisionShape2D2" unique_id=170340434]
+offset_left = -48.5
+offset_top = -45.75
+offset_right = 48.5
+offset_bottom = 47.25
+texture = ExtResource("5_pu2g5")
+expand_mode = 1
+
+[node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("cameras", "players")]
+position = Vector2(727.5, 1694.25)
+script = ExtResource("6_pu2g5")
+cameras = [NodePath("../Camera1"), NodePath("../Camera2")]
+players = [NodePath("../Human"), NodePath("../Vampire")]
+
+[node name="Camera1" type="Camera2D" parent="." unique_id=985626595]
+position = Vector2(920, 602)
+zoom = Vector2(0.95, 0.95)
+
+[node name="Camera2" type="Camera2D" parent="." unique_id=177685923]
+position = Vector2(919, 1800)
+zoom = Vector2(0.95, 0.95)
+
+[node name="Mirror1" parent="." unique_id=1215084529 instance=ExtResource("8_pgeis")]
+position = Vector2(1326, 833)
+
+[node name="Mirror2" parent="." unique_id=722118103 instance=ExtResource("9_rbgvw")]
+position = Vector2(1335, 2044)
+
+[connection signal="body_entered" from="RigidBody2D" to="Human" method="_on_rigid_body_2d_body_entered"]
