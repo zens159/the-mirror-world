@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://d1w3sxg04yrop"]
 
 [ext_resource type="Texture2D" uid="uid://cmf3fayt38s4o" path="res://images/house/hallway.png" id="1_2u3qk"]
-[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://player.tscn" id="2_mpd28"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_mpd28"]
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_876ph"]
 [ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_ia78f"]
+[ext_resource type="Script" uid="uid://d3wbmcynvmk0m" path="res://scripts/dialogue_trigger.gd" id="5_2u3qk"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue_box.tscn" id="6_dlgbx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
 size = Vector2(20, 38)
@@ -41,6 +43,9 @@ size = Vector2(41.5, 96.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e3rql"]
 size = Vector2(41.5, 96.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u31x8"]
+size = Vector2(135, 232.25)
+
 [node name="Hallway" type="Node2D" unique_id=1159054172]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
@@ -57,13 +62,6 @@ script = ExtResource("3_876ph")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_sqxie")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1419727920]
-offset_left = -9.0
-offset_top = 518.0
-offset_right = 1158.0
-offset_bottom = 651.0
-color = Color(0, 0, 0, 1)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=892776063]
 position = Vector2(570, 146)
@@ -135,6 +133,17 @@ scene_to_load = &"uid://bv3wc22ro8263"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bathroom" unique_id=1756335315]
 position = Vector2(-17, 62)
 shape = SubResource("RectangleShape2D_e3rql")
+
+[node name="MirrorTrigger" type="Area2D" parent="." unique_id=521578966 node_paths=PackedStringArray("dialogue_box")]
+position = Vector2(664, -44)
+script = ExtResource("5_2u3qk")
+dialogue_box = NodePath("../DialogueBox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MirrorTrigger" unique_id=632435906]
+position = Vector2(214, 329.875)
+shape = SubResource("RectangleShape2D_u31x8")
+
+[node name="DialogueBox" parent="." unique_id=1956182435 instance=ExtResource("6_dlgbx")]
 
 [connection signal="body_entered" from="Bedroom" to="Bedroom" method="_on_body_entered"]
 [connection signal="body_entered" from="Living room" to="Living room" method="_on_body_entered"]

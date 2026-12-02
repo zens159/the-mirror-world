@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://flkjttsodtad"]
 
 [ext_resource type="Script" uid="uid://h6nsuh60j1k7" path="res://scripts/bat.gd" id="1_uhqni"]
-[ext_resource type="Texture2D" uid="uid://owdntu1c8x5i" path="res://bat_spritesheet_12x.png" id="2_48wkk"]
-[ext_resource type="Texture2D" uid="uid://begi3t8i2lit0" path="res://bat_spritesheet_12x left.png" id="3_ss3tx"]
+[ext_resource type="Texture2D" uid="uid://owdntu1c8x5i" path="res://images/character sprites/bat_spritesheet_12x.png" id="2_48wkk"]
+[ext_resource type="Texture2D" uid="uid://begi3t8i2lit0" path="res://images/character sprites/bat_spritesheet_12x left.png" id="3_ss3tx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
 

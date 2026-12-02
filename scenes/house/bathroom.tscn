@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bv3wc22ro8263"]
 
 [ext_resource type="Texture2D" uid="uid://en3mjh45cokh" path="res://images/house/bathroom.png" id="1_wthrx"]
-[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://player.tscn" id="2_va85h"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_va85h"]
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_k3es6"]
 [ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_l3n1u"]
 

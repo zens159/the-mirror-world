@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cv58ucy4omg01"]
 
-[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://player.tscn" id="1_aiegb"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="1_aiegb"]
 [ext_resource type="Texture2D" uid="uid://b3v4qu62ath56" path="res://images/real_maze.png" id="1_f0xav"]
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="1_oqbmf"]
 [ext_resource type="Texture2D" uid="uid://cq7w55hvqsyyp" path="res://images/mirror_maze.png" id="2_3vbl4"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://otq0yhbfx7i4"]
 
 [ext_resource type="Texture2D" uid="uid://b3eviyx8u0efh" path="res://images/house/kitchen.png" id="1_c0lh3"]
-[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://player.tscn" id="2_65f6c"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_65f6c"]
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_o4gu0"]
 [ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_1yqqn"]
 
