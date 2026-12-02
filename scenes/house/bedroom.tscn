@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dkdm1kivg8i3"]
+
+[ext_resource type="Texture2D" uid="uid://coc7sncxly4nf" path="res://images/house/bedroom.png" id="1_qxsfy"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_edc0h"]
+[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_k14b2"]
+[ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_45lgm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
+size = Vector2(20, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qnbew"]
+size = Vector2(618.25, 131.875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbsx8"]
+size = Vector2(903, 42.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exyd1"]
+size = Vector2(282.73438, 78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxsfy"]
+size = Vector2(113.68359, 53.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sc017"]
+size = Vector2(293, 183)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_30exw"]
+size = Vector2(83.5, 124.796875)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_txc3n"]
+size = Vector2(31.25, 184.79688)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rxec3"]
+size = Vector2(169.5, 19.5)
+
+[node name="Bedroom" type="Node2D" unique_id=1159054172]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
+offset_right = 1151.0
+offset_bottom = 647.0
+texture = ExtResource("1_qxsfy")
+expand_mode = 1
+
+[node name="Human" parent="." unique_id=168155490 instance=ExtResource("2_edc0h")]
+unique_name_in_owner = true
+position = Vector2(792, 314)
+script = ExtResource("3_k14b2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_sqxie")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=892776063]
+position = Vector2(570, 146)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=155652433]
+position = Vector2(-170.875, 91.0625)
+shape = SubResource("RectangleShape2D_qnbew")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=289499487]
+position = Vector2(-25.5, 361)
+shape = SubResource("RectangleShape2D_fbsx8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=726612616]
+position = Vector2(168.63281, 299)
+shape = SubResource("RectangleShape2D_exyd1")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1194175910]
+position = Vector2(-97.1582, 162.75)
+shape = SubResource("RectangleShape2D_qxsfy")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D" unique_id=284628620]
+position = Vector2(-332.5, 248.5)
+shape = SubResource("RectangleShape2D_sc017")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=2016704134]
+position = Vector2(347.25, 94.39844)
+shape = SubResource("RectangleShape2D_30exw")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D" unique_id=1163660478]
+position = Vector2(407.375, 245.60156)
+shape = SubResource("RectangleShape2D_txc3n")
+
+[node name="TransitionArea" type="Area2D" parent="." unique_id=1556418813]
+position = Vector2(154, 267)
+script = ExtResource("4_45lgm")
+scene_to_load = &"uid://d1w3sxg04yrop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=438352116]
+position = Vector2(635.25, -18.25)
+shape = SubResource("RectangleShape2D_rxec3")
+
+[connection signal="body_entered" from="TransitionArea" to="TransitionArea" method="_on_body_entered"]
