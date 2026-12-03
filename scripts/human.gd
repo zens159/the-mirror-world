@@ -1,7 +1,7 @@
-extends CharacterBody2D
+extends Player
 @onready var currentLevel = $".."
 
-@onready var anim = $AnimatedSprite2D
+#@onready var anim = $AnimatedSprite2D
 
 var current = true
 

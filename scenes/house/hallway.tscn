@@ -1,14 +1,10 @@
 [gd_scene format=3 uid="uid://d1w3sxg04yrop"]
 
 [ext_resource type="Texture2D" uid="uid://cmf3fayt38s4o" path="res://images/house/hallway.png" id="1_2u3qk"]
-[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_mpd28"]
-[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_876ph"]
+[ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/human.tscn" id="2_2u3qk"]
 [ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_ia78f"]
 [ext_resource type="Script" uid="uid://d3wbmcynvmk0m" path="res://scripts/dialogue_trigger.gd" id="5_2u3qk"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue_box.tscn" id="6_dlgbx"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
-size = Vector2(20, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qnbew"]
 size = Vector2(726.5, 153.75)
@@ -54,14 +50,9 @@ offset_bottom = 647.0
 texture = ExtResource("1_2u3qk")
 expand_mode = 1
 
-[node name="Human" parent="." unique_id=168155490 instance=ExtResource("2_mpd28")]
+[node name="Human" parent="." unique_id=1741042381 instance=ExtResource("2_2u3qk")]
 unique_name_in_owner = true
 position = Vector2(539, 418)
-script = ExtResource("3_876ph")
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
-position = Vector2(0, 1)
-shape = SubResource("RectangleShape2D_sqxie")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=892776063]
 position = Vector2(570, 146)

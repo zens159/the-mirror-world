@@ -19,18 +19,18 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	# Animation logic
-	#if direction == Vector2.ZERO:
-	#	anim.stop()
-	#elif abs(direction.x) > abs(direction.y):
-	#	if direction.x < 0:
-	#		anim.play("walk_right")
-	#	else:
-	#		anim.play("walk_left")
-	#else:
-	#	if direction.y < 0:
-	#		anim.play("walk_down")
-	#	else:
-	#		anim.play("walk_up")
+	if direction == Vector2.ZERO:
+		anim.stop()
+	elif abs(direction.x) > abs(direction.y):
+		if direction.x < 0:
+			anim.play("walk_right")
+		else:
+			anim.play("walk_left")
+	else:
+		if direction.y < 0:
+			anim.play("walk_down")
+		else:
+			anim.play("walk_up")
 
 
 func batAbility():

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cv58ucy4omg01"]
 
 [ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="1_aiegb"]
-[ext_resource type="Texture2D" uid="uid://b3v4qu62ath56" path="res://images/real_maze.png" id="1_f0xav"]
+[ext_resource type="Texture2D" uid="uid://djva6wffwhxw6" path="res://images/final_maze/mirror_maze.png" id="1_f0xav"]
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="1_oqbmf"]
-[ext_resource type="Texture2D" uid="uid://cq7w55hvqsyyp" path="res://images/mirror_maze.png" id="2_3vbl4"]
+[ext_resource type="Texture2D" uid="uid://djva6wffwhxw6" path="res://images/final_maze/mirror_maze.png" id="2_3vbl4"]
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="2_ju58f"]
 [ext_resource type="Script" uid="uid://d2edenrx4tox4" path="res://scripts/vampire.gd" id="3_sqxie"]
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="5_sqxie"]
