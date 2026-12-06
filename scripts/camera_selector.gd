@@ -1,49 +1,59 @@
-extends Node
+extends Node2D
 
-@export var humanCamera: Camera2D
-@export var vampireCamera: Camera2D
+@export var cameras: Array[Camera2D] = []
 @export var players: Array[CharacterBody2D] = []
-@onready var mirrorButton1: Button = $MirrorButton1
-@onready var mirrorButton2: Button = $MirrorButton2
-var cameraIndex = 0
-var playerIndex = 0
+
+var camera_index := 0
+
 
 func _ready() -> void:
-	humanCamera.make_current()
+	if not cameras.is_empty() and is_instance_valid(cameras[0]):
+		cameras[0].make_current()
 
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("switch"):
+		switch_world()
 
-func _process(delta: float) -> void:
-	if(Input.is_action_just_pressed("switch")):
-		switchWorld()
 
-func switchWorld():
-	if(cameraIndex == 1):
-		cameraIndex = 0
-		humanCamera.make_current()
-	else:
-		cameraIndex = 1
-		vampireCamera.make_current()
-	players[playerIndex].switchCurrent()
-	if(playerIndex == players.size() - 1):
-			playerIndex = 0
-	else:
-		playerIndex += 1
-	players[playerIndex].switchCurrent()
+func switch_world() -> void:
+	if cameras.is_empty() or players.is_empty():
+		return
+
+	camera_index = (camera_index + 1) % cameras.size()
+	var camera := cameras[camera_index]
+	if is_instance_valid(camera):
+		camera.make_current()
+
+	for player in players:
+		if is_instance_valid(player):
+			player.call("switchCurrent")
 
 
 func _on_mirror_button_1_button_down() -> void:
-	switchWorld()
-	
+	switch_world()
+
+
 func _on_mirror_button_2_button_down() -> void:
-	switchWorld()
+	switch_world()
+
 
 func _on_mirror_1_my_button_pressed() -> void:
-	switchWorld()
+	switch_world()
+
 
 func _on_mirror_2_my_button_pressed() -> void:
-	switchWorld()
+	switch_world()
 
-func changeHumanCamera(camera:Camera2D) -> void:
-	humanCamera = camera
-	humanCamera.make_current()
+
+func change_human_camera(camera: Camera2D) -> void:
+	if cameras.is_empty():
+		cameras.append(camera)
+	else:
+		cameras[0] = camera
+	camera_index = 0
+	camera.make_current()
+
+
+func changeHumanCamera(camera: Camera2D) -> void:
+	change_human_camera(camera)

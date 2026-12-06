@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_edc0h"]
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_k14b2"]
 [ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_45lgm"]
+[ext_resource type="Script" path="res://scripts/dialogue_trigger.gd" id="5_scissors"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
 size = Vector2(20, 38)
@@ -31,6 +32,9 @@ size = Vector2(31.25, 184.79688)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxec3"]
 size = Vector2(169.5, 19.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_scissors_trigger"]
+size = Vector2(220, 150)
 
 [node name="Bedroom" type="Node2D" unique_id=1159054172]
 
@@ -88,5 +92,16 @@ scene_to_load = &"uid://d1w3sxg04yrop"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=438352116]
 position = Vector2(635.25, -18.25)
 shape = SubResource("RectangleShape2D_rxec3")
+
+[node name="ScissorsTrigger" type="Area2D" parent="."]
+position = Vector2(570, 146)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("5_scissors")
+event_id = "scissors_collected"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScissorsTrigger"]
+position = Vector2(-97.1582, 162.75)
+shape = SubResource("RectangleShape2D_scissors_trigger")
 
 [connection signal="body_entered" from="TransitionArea" to="TransitionArea" method="_on_body_entered"]

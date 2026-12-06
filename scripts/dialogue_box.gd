@@ -24,9 +24,12 @@ var _seen_events: Dictionary = {}
 var _queued_events: Array[String] = []
 var _active_event_id := ""
 var _opened_frame := -1
+var _event_after_scene_load := ""
 
 
 func _ready() -> void:
+	hook_requested.connect(_on_hook_requested)
+	SceneLoader.load_finished.connect(_on_scene_load_finished)
 	_load_dialogue_files()
 	if pages.is_empty():
 		box.hide()
@@ -156,6 +159,20 @@ func _finish_event(event_id: String) -> void:
 func _emit_hook(hook_id: String, event_id: String) -> void:
 	if not hook_id.is_empty():
 		hook_requested.emit(hook_id, event_id)
+
+
+func _on_hook_requested(hook_id: String, _event_id: String) -> void:
+	if hook_id == "cut_hair_and_fade_to_black":
+		_event_after_scene_load = "intro_after_scissors_cutscene"
+		SceneLoader.load_scene("res://scenes/forest.tscn")
+
+
+func _on_scene_load_finished() -> void:
+	if _event_after_scene_load.is_empty():
+		return
+	var event_id := _event_after_scene_load
+	_event_after_scene_load = ""
+	call_deferred("trigger_event", event_id)
 
 
 func _play_next_event() -> void:

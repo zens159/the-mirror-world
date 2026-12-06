@@ -1,22 +1,43 @@
 extends Area2D
 
-@export var event_id: String = "bathroom_mirror_hint"   # which JSON event this object triggers
-@export var dialogue_box: CanvasLayer
+const INTERACT_PROMPT = preload("res://scenes/interact_prompt.tscn")
+@export var event_id: String = "bathroom_mirror_hint"
 
+var _player_bodies: Array[CharacterBody2D] = []
+var _prompt: Control
 
 func _ready() -> void:
-	input_event.connect(_on_input_event)
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
+	_prompt = INTERACT_PROMPT.instantiate()
+	add_child(_prompt)
+	var collision_shape := find_child("CollisionShape2D", true, false) as CollisionShape2D
+	if collision_shape != null:
+		_prompt.position = collision_shape.position + Vector2(-46, -64)
 
 
-func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	var mouse := event as InputEventMouseButton
-	if mouse != null and mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT and _is_someone_inside():
-		# Example text 
-		dialogue_box.show_dialogue(PackedStringArray(["Example text: the mirror trigger works! (%s)" % event_id]))
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("interact"):
+		return
+	if event is InputEventKey and event.echo:
+		return
+	if _player_bodies.is_empty():
+		return
+
+	get_viewport().set_input_as_handled()
+	var dialogue_box := get_node_or_null("/root/DialogueBox")
+	if dialogue_box != null:
+		dialogue_box.call("trigger_event", event_id)
 
 
-func _is_someone_inside() -> bool:
-	for body in get_overlapping_bodies():
-		if body is CharacterBody2D:
-			return true
-	return false
+func _on_body_entered(body: Node2D) -> void:
+	if body is CharacterBody2D and not _player_bodies.has(body):
+		_player_bodies.append(body)
+		_prompt.show()
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body is CharacterBody2D:
+		_player_bodies.erase(body)
+		if _player_bodies.is_empty():
+			_prompt.hide()
