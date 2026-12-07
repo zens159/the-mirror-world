@@ -4,50 +4,60 @@
 	  "once": true,
 	  "pages": [
 		"I came home late from work one day…",
-		"All I wanted to do was climb into bed, but suddenly",
-		"M: “H- h- elp”",
-		"Y: “Huh…?”",
-		"M: “HELP”",
-		"My reflection started talking to me",
-		"He told me there was a mirror world separate to the human world",
-		"He told me he was tired of living my life",
-		"He told me…",
+		"All I wanted to do was climb into bed, but suddenly...",
+		"Reflection in mirror: “H- h- elp”",
+		"You: “Huh...?”",
+		"Reflection in mirror: “HELP...!”",
+		"My reflection started talking to me!",
+		"He told me there was a mirror world separate to the human world!",
+		"He told me he was tired of living my life!",
+		"He told me...",
 		"He wanted to get out.",
 		"There’s a rumor in his world",
 		"Building the perfect mirror on a full moon could let him step into my world.",
-		"A full length mirror, one which I… don’t have.",
-        "So I went to the corner store to help him out."
+		"A full length mirror, one which I... don’t have.",
+        "So I decided to the corner store to help him out."
 	  ],
 	  "on_finish": "switch_to_gameplay_and_freeze_player"
 	},
 	"tutorial_gameplay_start": {
 	  "once": true,
 	  "pages": [
-		"M: “One more thing I should tell you”",
-		"M: “I can influence your world by doing stuff in mine”",
-		"M: “Switch to me by pressing the mirror on the bottom right”",
-		"Y: “Pressing the what…?”",
-		"M: “Don’t worry about it”",
-		"Y: “How do I know you’re real?”",
-        "M: “Grab some scissors. I’ll show you”"
+		"Mirror You: “Oh, one more thing I should tell you.”",
+		"Mirror You: “I can influence your world by doing stuff in mine.”",
+		"Mirror You: “Switch to me by pressing the mirror on the bottom right.”",
+		"You: “Pressing the what...?”",
+		"Mirror You: “Don’t worry about it.”",
+		"You: “Hey, how do I know you’re real, anyways?”",
+		"Mirror You: “Grab some scissors. I’ll show you.”",
+		"You: “Scissors? They should be in my bedroom somewhere...”",
 	  ],
 	  "on_finish": "scissor_quest"
 	},
 	"bathroom_mirror_hint": {
 	  "once": false,
 	  "pages": [
-		"M: “Remember you can switch to my world. Things will look familiar, but different.”",
-        "M: “Maybe new objects would appear as well…”"
+		"Mirror You: “If there's anything I can do for you, remember I can help in my mirror world. Things will look familiar, but different.”",
+        "Mirror You: “There might be new objects that weren't in the normal world...”"
 	  ]
 	},
 	"scissors_collected": {
 	  "once": true,
-	  "pages": ["M: “Watch…”"],
+	  "pages": [
+		"You: “Ah, there's the scissors.”",
+		"Mirror You: “Here, watch.”",
+		"The reflection of myself cuts off some hair, and suddenly...",
+		"My hair had the same piece cut...!"
+	  ],
 	  "on_finish": "cut_hair_and_fade_to_black"
 	},
 	"intro_after_scissors_cutscene": {
 	  "once": true,
-	  "pages": ["So, my adventure began"]
+	  "pages": [
+		"You: “Okay, I believe you, alright?”",
+		"You: “Let's go to that cornerstore and find a good mirror.”",
+		"Mirror You: “Thanks. Remember, I can help out in my world if you need anything as well.”",
+	  ],
 	}
   }
 }
