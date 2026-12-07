@@ -414,22 +414,6 @@ offset_top = 1415.0
 offset_right = 1583.0
 offset_bottom = 2175.0
 
-[node name="Mirror1" parent="." unique_id=1215084529 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(1475, 872)
-cameraSelector = NodePath("../CameraSelector")
-
-[node name="Mirror2" parent="." unique_id=1036852637 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(3245, 890)
-cameraSelector = NodePath("../CameraSelector")
-
-[node name="Mirror3" parent="." unique_id=18608596 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(1474, 2090)
-cameraSelector = NodePath("../CameraSelector")
-
-[node name="Mirror4" parent="." unique_id=1280643092 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(3292, 1990)
-cameraSelector = NodePath("../CameraSelector")
-
 [node name="Forest collision" type="StaticBody2D" parent="." unique_id=1985354196]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Forest collision" unique_id=597242597]
