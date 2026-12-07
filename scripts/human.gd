@@ -7,7 +7,8 @@ extends Player
 var current = true
 
 func _ready() -> void:
-	key_sprite.visible = false
+	if has_node("KeySprite"):
+		key_sprite.visible = false
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector2.ZERO
