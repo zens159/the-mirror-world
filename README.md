@@ -26,6 +26,96 @@ If you used tutorials or other intellectual guidance to create aspects of your p
 
 # Team Member Contributions
 
+## Xavier Gonzalez
+
+### UI and Input (Main Role)
+
+- Built the title screen ([`title_screen.gd`](scripts/title_screen.gd), [`title_screen.tscn`](scenes/title_screen.tscn)).
+- Created a reusable dialogue box ([`dialogue_box.gd`](scripts/dialogue_box.gd)) and area-based dialogue triggers ([`dialogue_trigger.gd`](scripts/dialogue_trigger.gd)).
+- Connected the interact input to dialogue events defined in the level JSON files in [`dialogue/`](dialogue/).
+
+### Player Onboarding and Tutorial Design (Sub-Role)
+
+- Added a proximity prompt to show when an object can be interacted with ([`interact_prompt.tscn`](scenes/interact_prompt.tscn)).
+
+### Contributions outside of roles
+
+- Integrated the separate level scenes and fixed a camera selector bug that prevented the forest level from working correctly.
+- Updated the scene loader to keep the player instance persistent while changing levels ([`scene_loader.gd`](scripts/scene_loader.gd)).
+
+### Competency Claim: Code Standards and Review [Developed]
+
+**GitHub Username:** [@xnarwhals](https://github.com/xnarwhals)
+
+**Relevant Game System(s):** Dialogue, interaction input, and scene integration
+
+#### Claim
+
+I am claiming Developed in Code Standards and Review for organizing the dialogue and interaction features into components with clear responsibilities. Dialogue presentation and event flow are handled by [`dialogue_box.gd`](scripts/dialogue_box.gd), world interaction is handled by [`dialogue_trigger.gd`](scripts/dialogue_trigger.gd), and dialogue content is stored separately in level JSON files. I also integrated the separate level scenes and fixed a camera selector issue affecting the forest level.
+
+#### Technical Approach
+
+I kept dialogue presentation, event data, and world interaction separate. The dialogue box loads event definitions from JSON, validates their structure, and handles paging, queuing, and one-time events. A trigger detects when the player enters its area and, on the interact action, asks the dialogue box to start the configured event. This lets a scene select an event without embedding its dialogue text in the trigger script.
+
+- [`dialogue_box.gd`](scripts/dialogue_box.gd) loads event data and manages dialogue state.
+- [`dialogue_trigger.gd`](scripts/dialogue_trigger.gd) connects player proximity and interaction input to dialogue events.
+- [`dialogue/level_1.json`](dialogue/level_1.json) and the other level files hold the dialogue content.
+
+#### Development and Iteration
+
+I built the flow around reusable triggers and level-specific dialogue data so the same interaction behavior could be used with different events. While integrating the levels, I also corrected a camera selector issue that interfered with the forest scene. This required keeping the scene connections and shared interaction flow aligned as the separate scenes were brought together.
+
+#### Testing and Evaluation
+
+The interaction path is inspectable in the implementation: when the player enters a trigger area, the prompt appears and the interact action then requests the configured dialogue event. The dialogue box rejects unknown event IDs and prevents a one-time event from being replayed after it has been seen.
+
+#### Your Contribution
+
+I implemented the dialogue and trigger flow, connected it to the level dialogue data, and integrated the separate scenes while fixing the forest camera selector issue. The work uses Godot's scene, input, signal, and JSON resource systems.
+
+#### Supporting Evidence
+
+- [`dialogue_box.gd`](scripts/dialogue_box.gd) — event loading, paging, queueing, and one-time event handling.
+- [`dialogue_trigger.gd`](scripts/dialogue_trigger.gd) — proximity and interact input behavior.
+- [`dialogue/`](dialogue/) — level dialogue event data.
+- [`scenes/forest.tscn`](scenes/forest.tscn) — forest level scene integration.
+
+### Competency Claim: Game Systems [Mastery]
+
+**GitHub Username:** [@xnarwhals](https://github.com/xnarwhals)
+
+**Relevant Game System(s):** Dialogue system and world interaction
+
+#### Claim
+
+I am claiming Mastery in Game Systems for building a dialogue system that is simple to use from the levels and structured to support additional events and behavior. Dialogue content is data-driven, triggers request events by ID, and the dialogue box manages the shared runtime flow. This seperation makes it possible to add or change dialogue without duplicating the display and interaction logic.
+
+#### Technical Approach
+
+Each level’s JSON file defines dialogue events, their pages, whether they can run more than once, and optional hooks for event start or finish. [`dialogue_box.gd`](scripts/dialogue_box.gd) loads these definitions and validates the event data. It displays pages, queues events when dialogue is already active, tracks one-time events, and emits signals as events start, change pages, and finish. [`dialogue_trigger.gd`](scripts/dialogue_trigger.gd) only needs an event ID: when the player is in range and presses interact, it requests that event from the dialogue box.
+
+This design keeps the trigger, dialogue content, dialogue presentation, and game responses loosely coupled. The existing hook path can also connect dialogue completion to scene changes, as shown by the `cut_hair_and_fade_to_black` hook in the dialogue box.
+
+#### Development and Iteration
+
+I designed the dialogue system to be straightforward to expand and integrate with other game features. Keeping event content in JSON means level dialogue can be edited independently from the UI script. Reusable triggers let different objects request different events, and the event signals and hooks provide connection points for other systems. I used this shared flow for the dialogue events across the level files rather than implementing separate dialogue behavior in each scene.
+
+#### Testing and Evaluation
+
+The implementation handles multiple cases in the same event flow: invalid dialogue data is reported, unknown event IDs are rejected, duplicate active or queued events are ignored, one-time events are tracked, and new events wait in a queue while another dialogue is open. These behaviors are implemented in [`dialogue_box.gd`](scripts/dialogue_box.gd), while trigger proximity and input are handled in [`dialogue_trigger.gd`](scripts/dialogue_trigger.gd). The separation makes the dialogue system easier to extend without changing every scene that uses it.
+
+#### Your Contribution
+
+I designed and implemented the dialogue box and trigger integration, organized the dialogue content into level JSON files, and connected interaction prompts and input to the event flow. The system uses Godot's JSON resources, signals, input actions, and scene tree.
+
+#### Supporting Evidence
+
+- [`dialogue_box.gd`](scripts/dialogue_box.gd) — dialogue runtime, event validation, queues, signals, and hooks.
+- [`dialogue_trigger.gd`](scripts/dialogue_trigger.gd) — world trigger and interaction input.
+- [`scenes/dialogue_box.tscn`](scenes/dialogue_box.tscn) — dialogue interface scene.
+- [`scenes/interact_prompt.tscn`](scenes/interact_prompt.tscn) — interaction prompt.
+- [`dialogue/`](dialogue/) — dialogue content organized by level.
+
 This section be repeated once for each team member. Each team member should provide their name and GitHub user information.
 
 The general structure is 
