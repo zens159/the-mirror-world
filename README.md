@@ -3,6 +3,14 @@
 ## Summary ##
 
 **A paragraph-length pitch for your game.**
+After a long day, you see a ghastly version of you in the mirror who says he needs your help. 
+He’s stuck on the other side of the mirror and wants to get out! Only you can help him buy the 
+stuff necessary to create the conditions for him to come back. On your way to the store, you find 
+many obstacles blocking your way. Certain objects are impossible to pass in your world, but the 
+stranger is willing to help you out a bit. By extending some of his consciousness to you, you can 
+see into his world and get him to pass through objects and solve puzzles for you. Soon it becomes 
+clear that the stranger is not as innocent as he seems. He transforms into a bat, and may or may 
+not have taken a bite out of the cashier.
 
 ## Project Resources
 
@@ -138,18 +146,18 @@ The general structure is
 ```
 ## Team Member 1
 ### Main Role
-    Brief explanation of the role and the scope of work.
+	Brief explanation of the role and the scope of work.
 ### Sub-Role
-    Brief explanation of the sub-role and the scope of work.
+	Brief explanation of the sub-role and the scope of work.
 ### Contributions outside of roles.
-    Documentation for contributions to the project outside of the main and sub-roles.
+	Documentation for contributions to the project outside of the main and sub-roles.
 ### Joint contributions.
-    What did you do that was genuinely developed in a group fashion.
+	What did you do that was genuinely developed in a group fashion.
 
 ###Claim 1 [Area] [Level]
-    See the template below.
+	See the template below.
 ###Claim 2 [Area] [Level]
-    See the template below.
+	See the template below.
 ... 
 
 Team Member 2
