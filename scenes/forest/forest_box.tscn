@@ -52,6 +52,39 @@ size = Vector2(1007, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmnga"]
 size = Vector2(26, 900)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u31x8"]
+size = Vector2(669.5, 251)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yh8t"]
+size = Vector2(610.5, 60.75)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bb0oc"]
+radius = 115.00435
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u31x8"]
+radius = 183.00273
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bb0oc"]
+size = Vector2(221, 626)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kl5wg"]
+size = Vector2(573, 152.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2okds"]
+size = Vector2(229.5, 64.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vbspi"]
+size = Vector2(249, 444.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nwxc7"]
+size = Vector2(260, 174.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yyvyy"]
+size = Vector2(343, 883)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6rd1t"]
+size = Vector2(184.5, 259)
+
 [node name="ForestBox" type="Node2D" unique_id=976694712]
 script = ExtResource("1_13wu6")
 
@@ -397,6 +430,72 @@ cameraSelector = NodePath("../CameraSelector")
 [node name="Mirror4" parent="." unique_id=1280643092 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
 position = Vector2(3292, 1990)
 cameraSelector = NodePath("../CameraSelector")
+
+[node name="Forest collision" type="StaticBody2D" parent="." unique_id=1985354196]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Forest collision" unique_id=597242597]
+position = Vector2(2678.25, 430)
+shape = SubResource("RectangleShape2D_u31x8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Forest collision" unique_id=463669310]
+position = Vector2(2700, 547.375)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Forest collision" unique_id=1188061535]
+position = Vector2(2591, 520)
+shape = SubResource("CircleShape2D_bb0oc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Forest collision" unique_id=2024992906]
+position = Vector2(2817, 504)
+shape = SubResource("CircleShape2D_u31x8")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Forest collision" unique_id=1211981440]
+position = Vector2(2044.5, 603)
+shape = SubResource("RectangleShape2D_bb0oc")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Forest collision" unique_id=1296123697]
+position = Vector2(2298.5, 848.25)
+shape = SubResource("RectangleShape2D_kl5wg")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Forest collision" unique_id=215884549]
+position = Vector2(2298.5, 848.25)
+shape = SubResource("RectangleShape2D_kl5wg")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Forest collision" unique_id=764889504]
+position = Vector2(2255.75, 769)
+shape = SubResource("RectangleShape2D_2okds")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Forest collision" unique_id=462778766]
+position = Vector2(2100, 704)
+shape = SubResource("RectangleShape2D_2okds")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Forest collision" unique_id=299820310]
+position = Vector2(2512, 887)
+shape = SubResource("RectangleShape2D_2okds")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Forest collision" unique_id=2085959677]
+position = Vector2(3342.5, 501.75)
+shape = SubResource("RectangleShape2D_vbspi")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="Forest collision" unique_id=727998333]
+position = Vector2(3379, 810.75)
+shape = SubResource("RectangleShape2D_nwxc7")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="Forest collision" unique_id=1967907072]
+position = Vector2(2379.5, 1811.5)
+shape = SubResource("RectangleShape2D_yyvyy")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="Forest collision" unique_id=605810897]
+position = Vector2(3114, 1807)
+shape = SubResource("RectangleShape2D_yyvyy")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="Forest collision" unique_id=2026797052]
+position = Vector2(2517.75, 1491.5)
+shape = SubResource("RectangleShape2D_6rd1t")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="Forest collision" unique_id=2016891664]
+position = Vector2(2960, 1498)
+shape = SubResource("RectangleShape2D_6rd1t")
 
 [connection signal="body_entered" from="RigidBody2D" to="Human" method="_on_rigid_body_2d_body_entered"]
 [connection signal="body_entered" from="SpawnPoint1/BottomTrigger1" to="SpawnPoint1/BottomTrigger1" method="_on_body_entered"]
