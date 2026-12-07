@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bodsjkr0ufwyx" path="res://images/crate.png" id="5_pu2g5"]
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_pu2g5"]
 [ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/mirror_1.tscn" id="8_pgeis"]
-[ext_resource type="PackedScene" uid="uid://vt3vdercuhfd" path="res://scenes/mirror_2.tscn" id="9_rbgvw"]
+[ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/purple_filter.tscn" id="11_dt2kf"]
 [ext_resource type="Script" uid="uid://b7xrl3yheecr6" path="res://scripts/walking_trigger.gd" id="12_8tgtr"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm11d"]
@@ -82,16 +82,19 @@ offset_bottom = 2401.0
 texture = ExtResource("4_bq6qs")
 
 [node name="Human" parent="." unique_id=1741042381 instance=ExtResource("2_d62j4")]
-position = Vector2(2906, 841)
-collision_layer = 3
+position = Vector2(2895, 863)
+collision_layer = 11
+collision_mask = 9
 
 [node name="Vampire" parent="." unique_id=1526615808 instance=ExtResource("3_pu2g5")]
 position = Vector2(754, 2057)
-collision_layer = 3
+collision_layer = 11
+collision_mask = 9
 
 [node name="Bat" parent="." unique_id=823718161 instance=ExtResource("4_gm11d")]
 position = Vector2(218, 83)
-collision_mask = 4
+collision_layer = 7
+collision_mask = 5
 
 [node name="Gap1" type="StaticBody2D" parent="." unique_id=2016469775]
 position = Vector2(907, 704)
@@ -107,6 +110,8 @@ shape = SubResource("RectangleShape2D_gm11d")
 
 [node name="Gap2" type="StaticBody2D" parent="." unique_id=49917556]
 position = Vector2(907, 1901)
+collision_layer = 8
+collision_mask = 8
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Gap2" unique_id=1627427255]
@@ -156,12 +161,11 @@ offset_bottom = 47.25
 texture = ExtResource("5_pu2g5")
 expand_mode = 1
 
-[node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("humanCamera", "vampireCamera", "players")]
+[node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("cameras", "players")]
 unique_name_in_owner = true
 position = Vector2(727.5, 1694.25)
 script = ExtResource("6_pu2g5")
-humanCamera = NodePath("../Camera3")
-vampireCamera = NodePath("../Camera2")
+cameras = [NodePath("../Camera3"), NodePath("../Camera2")]
 players = [NodePath("../Human"), NodePath("../Vampire")]
 
 [node name="Camera1" type="Camera2D" parent="." unique_id=985626595]
@@ -372,11 +376,27 @@ metadata/_edit_group_ = true
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_u1v7a")
 
-[node name="Mirror1" parent="." unique_id=1215084529 instance=ExtResource("8_pgeis")]
-position = Vector2(1326, 833)
+[node name="PurpleFilter" parent="." unique_id=101530067 instance=ExtResource("11_dt2kf")]
+offset_left = 251.0
+offset_top = 1415.0
+offset_right = 1583.0
+offset_bottom = 2175.0
 
-[node name="Mirror2" parent="." unique_id=722118103 instance=ExtResource("9_rbgvw")]
-position = Vector2(1335, 2044)
+[node name="Mirror1" parent="." unique_id=1215084529 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+position = Vector2(1475, 872)
+cameraSelector = NodePath("../CameraSelector")
+
+[node name="Mirror2" parent="." unique_id=1036852637 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+position = Vector2(3245, 890)
+cameraSelector = NodePath("../CameraSelector")
+
+[node name="Mirror3" parent="." unique_id=18608596 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+position = Vector2(1474, 2090)
+cameraSelector = NodePath("../CameraSelector")
+
+[node name="Mirror4" parent="." unique_id=1280643092 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+position = Vector2(3292, 1990)
+cameraSelector = NodePath("../CameraSelector")
 
 [connection signal="body_entered" from="RigidBody2D" to="Human" method="_on_rigid_body_2d_body_entered"]
 [connection signal="body_entered" from="SpawnPoint1/BottomTrigger1" to="SpawnPoint1/BottomTrigger1" method="_on_body_entered"]

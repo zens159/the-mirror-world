@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://jccuhnyje14g"]
+
+[node name="PurpleFilter" type="ColorRect" unique_id=101530067]
+offset_left = 1.0
+offset_top = -3.0
+offset_right = 1333.0
+offset_bottom = 757.0
+color = Color(0.43137255, 0.003921569, 0.7176471, 0.1254902)
