@@ -184,5 +184,5 @@ func _play_next_event() -> void:
 func get_current_event() -> String:
 	return _active_event_id
 
-func get_current_page() -> String:
+func get_current_text() -> String:
 	return dialogue_text.text
