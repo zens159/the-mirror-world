@@ -1,6 +1,5 @@
-extends CharacterBody2D
+extends Player
 
-@onready var anim = $AnimatedSprite2D
 @onready var bat: CharacterBody2D = $"../Bat"
 
 var current = false
