@@ -12,3 +12,7 @@ offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("2_o1spw")
 expand_mode = 1
+
+[node name="CGTimer" type="Timer" parent="." unique_id=1364663409]
+one_shot = true
+ignore_time_scale = true
