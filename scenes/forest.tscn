@@ -34,6 +34,9 @@ size = Vector2(195, 26)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bgcxa"]
 size = Vector2(17.5, 136)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yh8t"]
+size = Vector2(175, 151)
+
 [node name="Forest" type="Node2D" unique_id=496791725]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=208885613]
@@ -303,6 +306,76 @@ position = Vector2(1464, 2041)
 script = ExtResource("6_qm7rg")
 cameras = [NodePath("../Camera2D"), NodePath("../Camera2D2")]
 players = [NodePath("../Human"), NodePath("../Vampire")]
+
+[node name="mirror_forest_space" type="StaticBody2D" parent="." unique_id=1400481020]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1844552233]
+position = Vector2(901, 2347)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="mirror_forest_space" unique_id=2052595346]
+position = Vector2(722, 2324)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="mirror_forest_space" unique_id=148920307]
+position = Vector2(1078, 2317)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1921738078]
+position = Vector2(897, 1797)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="mirror_forest_space" unique_id=2141876414]
+position = Vector2(1075, 1805)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1591247492]
+position = Vector2(719, 1807)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1680795505]
+position = Vector2(627, 1858)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1419741294]
+position = Vector2(540, 2011)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="mirror_forest_space" unique_id=215247723]
+position = Vector2(545, 2165)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1122700902]
+position = Vector2(565, 2239)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1464134070]
+position = Vector2(612, 2275)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1688354341]
+position = Vector2(1127, 1852)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1198133578]
+position = Vector2(1157, 1896)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1477060750]
+position = Vector2(1207, 1940)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1293162341]
+position = Vector2(1234, 2097)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="mirror_forest_space" unique_id=1328758624]
+position = Vector2(1209, 2209)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D17" type="CollisionShape2D" parent="mirror_forest_space" unique_id=500898432]
+position = Vector2(1141, 2267)
+shape = SubResource("RectangleShape2D_0yh8t")
 
 [connection signal="body_entered" from="TopTrigger" to="ForestLevelLogic" method="_on_top_trigger_body_entered"]
 [connection signal="body_entered" from="BottomTrigger" to="ForestLevelLogic" method="_on_bottom_trigger_body_entered"]

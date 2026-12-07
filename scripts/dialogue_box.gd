@@ -164,7 +164,7 @@ func _emit_hook(hook_id: String, event_id: String) -> void:
 func _on_hook_requested(hook_id: String, _event_id: String) -> void:
 	if hook_id == "cut_hair_and_fade_to_black":
 		_event_after_scene_load = "intro_after_scissors_cutscene"
-		SceneLoader.load_scene("res://scenes/forest.tscn")
+		SceneLoader.load_scene("res://scenes/forest_box.tscn")
 
 
 func _on_scene_load_finished() -> void:

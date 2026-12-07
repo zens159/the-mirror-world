@@ -12,6 +12,7 @@ func _process(delta: float) -> void:
 		
 func completeLevel():
 	print("Level Complete!")
+	SceneLoader.load_scene("res://scenes/forest.tscn")
 
 
 func _on_gate_trigger_body_entered(body: Node2D) -> void:
