@@ -37,7 +37,8 @@ preload("res://images/cg/opening_scene_4.PNG")]
 
 var _store_cg_list: Array = [
 preload("res://images/cg/store_scene_1.PNG"), 
-preload("res://images/cg/store_scene_2.PNG")]
+preload("res://images/cg/store_scene_2.PNG"),
+preload("res://images/cg/store_scene_3.PNG")]
 
 var _ending_cg_list: Array = [
 preload("res://images/cg/ending_scene_1.PNG"), 
