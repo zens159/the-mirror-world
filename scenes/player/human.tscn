@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://bsgeqrwsqsfdl" path="res://images/character_sprites/sprite-frame-11.png" id="16_i6r8i"]
 [ext_resource type="Texture2D" uid="uid://busyop74hdoy0" path="res://images/character_sprites/sprite-frame-12.png" id="17_3nvx0"]
 [ext_resource type="AudioStream" uid="uid://btnf2e8weovl2" path="res://audio/footstep.ogg" id="18_j36ko"]
+[ext_resource type="Texture2D" uid="uid://b64atv3d7bpjv" path="res://images/key.png" id="19_odql4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0hcdk"]
 size = Vector2(20, 38)
@@ -116,5 +117,11 @@ sprite_frames = SubResource("SpriteFrames_hkek5")
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1300613997]
 position = Vector2(0, 1)
 stream = ExtResource("18_j36ko")
+
+[node name="KeySprite" type="Sprite2D" parent="." unique_id=1315733599]
+visible = false
+position = Vector2(45.999996, -63.999996)
+scale = Vector2(0.13083333, 0.13083333)
+texture = ExtResource("19_odql4")
 
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]

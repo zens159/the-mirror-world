@@ -17,4 +17,6 @@ func completeLevel():
 
 func _on_gate_trigger_body_entered(body: Node2D) -> void:
 	if key:
+		if has_node("Human"):
+			$Human.key_sprite.visible = false
 		completeLevel()

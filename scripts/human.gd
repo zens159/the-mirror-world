@@ -1,9 +1,13 @@
 extends Player
 @onready var currentLevel = $".."
+@onready var key_sprite = $KeySprite
 
 #@onready var anim = $AnimatedSprite2D
 
 var current = true
+
+func _ready() -> void:
+	key_sprite.visible = false
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector2.ZERO
@@ -24,10 +28,6 @@ func _physics_process(delta: float) -> void:
 				anim.play("walk_up")
 			else:
 				anim.play("walk_down")
-		
-		# Footsteps
-		
-
 
 func _on_rigid_body_2d_body_entered(body: Node) -> void:
 	if body == self:
@@ -35,6 +35,7 @@ func _on_rigid_body_2d_body_entered(body: Node) -> void:
 
 func grantKey() -> void:
 	currentLevel.key = true
+	key_sprite.visible = true
 	print("Key Obtained!")
 
 func switchCurrent():
