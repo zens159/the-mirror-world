@@ -24,6 +24,9 @@ func _physics_process(delta: float) -> void:
 				anim.play("walk_up")
 			else:
 				anim.play("walk_down")
+		
+		# Footsteps
+		
 
 
 func _on_rigid_body_2d_body_entered(body: Node) -> void:
@@ -43,3 +46,8 @@ func switchCurrent():
 		#set_deferred("disabled", false)
 	# Animation logic
 	
+
+
+func _on_animated_sprite_2d_frame_changed() -> void:
+	if velocity != Vector2(0,0) and anim.frame%2 != 0:
+		audio_player.play()

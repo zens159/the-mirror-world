@@ -111,4 +111,5 @@ shape = SubResource("RectangleShape2D_4b3hf")
 position = Vector2(-3.0000005, -7)
 scale = Vector2(0.27082896, 0.25480485)
 sprite_frames = SubResource("SpriteFrames_u31x8")
-animation = &"walk_up"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=698170130]

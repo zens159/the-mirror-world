@@ -134,6 +134,13 @@ script = ExtResource("5_2u3qk")
 position = Vector2(214, 329.875)
 shape = SubResource("RectangleShape2D_u31x8")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=81172953]
+offset_left = 115.0
+offset_top = 518.0
+offset_right = 662.0
+offset_bottom = 645.0
+color = Color(0, 0, 0, 1)
+
 [connection signal="body_entered" from="Bedroom" to="Bedroom" method="_on_body_entered"]
 [connection signal="body_entered" from="Living room" to="Living room" method="_on_body_entered"]
 [connection signal="body_entered" from="Kitchen" to="Kitchen" method="_on_body_entered"]

@@ -2,6 +2,8 @@ class_name Player
 extends CharacterBody2D
 @onready var anim = $AnimatedSprite2D
 
+@onready var audio_player = $AudioStreamPlayer2D
+
 func _ready() -> void:
 	pass # Replace with function body.
 

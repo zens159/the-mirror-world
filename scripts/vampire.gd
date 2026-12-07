@@ -74,3 +74,8 @@ func followWithCamera(body: Node2D) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam != null and "target" in cam:
 		cam.target = body
+
+
+func _on_animated_sprite_2d_frame_changed() -> void:
+	if velocity != Vector2(0,0) and anim.frame%2 != 0:
+		audio_player.play()
