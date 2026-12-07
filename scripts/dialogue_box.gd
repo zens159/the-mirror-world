@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+signal dialogue_started
 signal dialogue_finished
 signal page_changed(index: int, text: String)
 signal event_started(event_id: String)
@@ -26,6 +27,7 @@ var _active_event_id := ""
 var _opened_frame := -1
 var _event_after_scene_load := ""
 
+var looking_for_scissors := false
 
 func _ready() -> void:
 	hook_requested.connect(_on_hook_requested)
@@ -55,6 +57,7 @@ func trigger_event(event_id: String) -> bool:
 		_queued_events.append(event_id)
 	else:
 		_start_event(event_id)
+		dialogue_started.emit()
 	return true
 
 
@@ -165,6 +168,9 @@ func _on_hook_requested(hook_id: String, _event_id: String) -> void:
 	if hook_id == "cut_hair_and_fade_to_black":
 		_event_after_scene_load = "intro_after_scissors_cutscene"
 		SceneLoader.load_scene("res://scenes/forest/forest_box.tscn")
+	
+	if hook_id == "scissor_quest":
+		looking_for_scissors = true
 
 
 func _on_scene_load_finished() -> void:

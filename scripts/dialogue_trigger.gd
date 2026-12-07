@@ -32,6 +32,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D and not _player_bodies.has(body):
+		if event_id == "scissors_collected" and !DialogueBox.looking_for_scissors: return
 		_player_bodies.append(body)
 		_prompt.show()
 
