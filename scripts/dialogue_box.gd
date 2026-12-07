@@ -171,6 +171,8 @@ func _on_hook_requested(hook_id: String, _event_id: String) -> void:
 	
 	if hook_id == "scissor_quest":
 		looking_for_scissors = true
+	
+	
 
 
 func _on_scene_load_finished() -> void:
