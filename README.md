@@ -13,8 +13,24 @@
 
 ## Gameplay Explanation ##
 
-**In this section, explain how the game should be played. Treat this as a manual within a game. Explaining the button mappings and the most optimal gameplay strategy is encouraged.**
+The game has four playable levels:
+- House
+- Outside gate area
+- 4-way lost forest
+- Maze
 
+When you start the game, you are expected to walk around the starting house and interact with the various objects with prompts in the house.
+
+After you get past the house level, you can now swap between the normal world and the mirror world by pressing F.
+Your mirror world self can also turn into a bat by pressing E to fly over gaps.
+
+In the outside gate area, you must find the key to unlock the gate that leads to the next level by using your mirror self to assist you.
+
+In the 4-way lost forest, you have to use the clues you learn to find out the right path sequence to take.
+
+In the maze, you must get out before the timer reaches zero.
+
+After you complete the maze, you will reach the ending cutscene.
 
 **Add it here if you did work that should be factored into your grade but does not fit easily into the prescribed roles! Please include links to resources and descriptions of game-related material that does not fit into roles here.**
 
