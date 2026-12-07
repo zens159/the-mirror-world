@@ -33,16 +33,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_wbnir")
-}, {
-"duration": 1.0,
 "texture": ExtResource("2_brjdt")
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_s6u7o")
+"texture": ExtResource("3_wbnir")
 }, {
 "duration": 1.0,
 "texture": ExtResource("5_qihgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s6u7o")
 }],
 "loop": 1,
 "name": &"walk_down",
@@ -84,16 +84,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("14_y82w8")
-}, {
-"duration": 1.0,
 "texture": ExtResource("15_hhhos")
 }, {
 "duration": 1.0,
-"texture": ExtResource("16_d1457")
+"texture": ExtResource("14_y82w8")
 }, {
 "duration": 1.0,
 "texture": ExtResource("17_1fw32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_d1457")
 }],
 "loop": 1,
 "name": &"walk_up",

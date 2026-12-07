@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dgyf7x4mx4u76"]
+
+[ext_resource type="AudioStream" uid="uid://dc0gvbtqrdwji" path="res://audio/house_theme.ogg" id="1_tn5dr"]
+
+[node name="MusicManager" type="AudioStreamPlayer" unique_id=1180839472]
+stream = ExtResource("1_tn5dr")
+autoplay = true
+parameters/looping = true
