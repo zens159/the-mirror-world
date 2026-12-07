@@ -3,9 +3,9 @@
 	"level_5_back_home": {
 	  "once": true,
 	  "pages": [
-		"Y: “Ok… I…”",
-		"M: “Quickly! Start building!”",
-        "Y: “I…?”"
+		"You: “Ok… I…”",
+		"Mirror You: “Quickly! Start building!”",
+        "You: “I…?”"
 	  ],
 	  "on_finish": "bang_bang_and_fade_to_black"
 	},

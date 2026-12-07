@@ -2,12 +2,12 @@
   "events": {
 	"level_3_second_loop": {
 	  "once": true,
-	  "pages": ["Y: “Another puzzle??”"],
+	  "pages": ["You: “Another puzzle??”"],
 	  "on_start": "show_note_indicator"
 	},
 	"level_3_note_read": {
 	  "once": true,
-	  "pages": ["Y: “Seems like a code to something… there’s probably other notes around here”"]
+	  "pages": ["You: “Seems like a code to something… there’s probably other notes around here”"]
 	},
 	"level_3_mirror_hint": {
 	  "once": false,

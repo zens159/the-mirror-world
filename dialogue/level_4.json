@@ -3,24 +3,24 @@
 	"level_4_arrival": {
 	  "once": true,
 	  "pages": [
-		"Y: “We finally made it…”",
-		"M: “Ok I can go in and grab all the materials real quick then.”",
-		"Y: “Ok... Are you sure this will work?”",
-		"M: “Yeah! Don’t you trust me?”",
-		"Y: “...”",
-        "Y: “Yeah. I do.”"
+		"You: “We finally made it...”",
+		"Mirror You: “Ok, I can go in and grab all the materials real quick then.”",
+		"You: “Ok... Are you sure this will work?”",
+		"Mirror You: “Yeah! Don’t you trust me?”",
+		"You: “...”",
+        "You: “Yeah. I do.”"
 	  ],
 	  "on_finish": "force_mirror_switch_and_cashier_cutscene"
 	},
 	"level_4_after_cashier_cutscene": {
 	  "once": true,
 	  "pages": [
-		"Y: “What happened to the…”",
-		"M: “I got the supplies! RUN”",
-		"Y: “HUH?”",
-		"M: “Someone saw me… we can still make it in time!”",
-		"Y: “Saw you do wh-”",
-        "M: “JUST RUN”"
+		"You: “What happened to the…”",
+		"Mirror You: “I got the supplies! RUN!”",
+		"You: “HUH?”",
+		"Mirror You: “Someone saw me… we can still make it in time!”",
+		"You: “Saw you do wh-”",
+        "Mirror You: “JUST RUN!!!”"
 	  ],
 	  "on_finish": "begin_escape_through_levels"
 	}
