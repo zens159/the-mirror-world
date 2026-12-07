@@ -31,7 +31,7 @@
 		"Y: “How do I know you’re real?”",
         "M: “Grab some scissors. I’ll show you”"
 	  ],
-	  "on_finish": "unfreeze_player"
+	  "on_finish": "scissor_quest"
 	},
 	"bathroom_mirror_hint": {
 	  "once": false,

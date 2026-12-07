@@ -61,9 +61,7 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 		audio_player.play()
 
 func lock_movement() -> void:
-	print("hi")
 	can_move = false
 
 func free_movement() -> void:
-	print("bye")
 	can_move = true

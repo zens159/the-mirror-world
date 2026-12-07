@@ -93,14 +93,13 @@ scene_to_load = &"uid://d1w3sxg04yrop"
 position = Vector2(635.25, -18.25)
 shape = SubResource("RectangleShape2D_rxec3")
 
-[node name="ScissorsTrigger" type="Area2D" parent="."]
+[node name="ScissorsTrigger" type="Area2D" parent="." unique_id=1892289179]
 position = Vector2(570, 146)
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("5_scissors")
 event_id = "scissors_collected"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ScissorsTrigger"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScissorsTrigger" unique_id=569124059]
 position = Vector2(-97.1582, 162.75)
 shape = SubResource("RectangleShape2D_scissors_trigger")
 
