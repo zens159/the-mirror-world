@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bv3wc22ro8263"]
 
 [ext_resource type="Texture2D" uid="uid://en3mjh45cokh" path="res://images/house/bathroom.png" id="1_wthrx"]
-[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_va85h"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player/player.tscn" id="2_va85h"]
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_k3es6"]
 [ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_l3n1u"]
-[ext_resource type="Script" path="res://scripts/bathroom.gd" id="5_bathroom"]
-[ext_resource type="Script" path="res://scripts/dialogue_trigger.gd" id="6_dialogue_trigger"]
+[ext_resource type="Script" uid="uid://b3m84eevnr82o" path="res://scripts/bathroom.gd" id="5_bathroom"]
+[ext_resource type="Script" uid="uid://d3wbmcynvmk0m" path="res://scripts/dialogue_trigger.gd" id="6_dialogue_trigger"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
 size = Vector2(20, 38)
@@ -137,12 +137,12 @@ scene_to_load = &"uid://d1w3sxg04yrop"
 position = Vector2(10, -128)
 shape = SubResource("RectangleShape2D_rxec3")
 
-[node name="TutorialTrigger" type="Area2D" parent="."]
+[node name="TutorialTrigger" type="Area2D" parent="." unique_id=1204617219]
 position = Vector2(570, 280)
 script = ExtResource("6_dialogue_trigger")
 event_id = "tutorial_gameplay_start"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTrigger"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTrigger" unique_id=989928289]
 shape = SubResource("RectangleShape2D_dialogue")
 
 [connection signal="body_entered" from="TransitionArea" to="TransitionArea" method="_on_body_entered"]

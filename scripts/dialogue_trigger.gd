@@ -1,6 +1,6 @@
 extends Area2D
 
-const INTERACT_PROMPT = preload("res://scenes/interact_prompt.tscn")
+const INTERACT_PROMPT = preload("res://scenes/ui/interact_prompt.tscn")
 @export var event_id: String = "bathroom_mirror_hint"
 
 var _player_bodies: Array[CharacterBody2D] = []

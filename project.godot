@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SceneLoader="*uid://dvjryyipphrk0"
-DialogueBox="*res://scenes/dialogue_box.tscn"
+DialogueBox="*res://scenes/ui/dialogue_box.tscn"
 
 [display]
 

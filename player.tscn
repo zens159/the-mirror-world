@@ -1,22 +1,6 @@
 [gd_scene format=3 uid="uid://b31mih3tvcjfr"]
 
 [ext_resource type="Script" uid="uid://danbkeqcgyere" path="res://scripts/player.gd" id="1_4flbx"]
-[ext_resource type="Texture2D" path="res://sprite-frame-1.png" id="2_op7ga"]
-[ext_resource type="Texture2D" path="res://sprite-frame-2.png" id="3_q13i1"]
-[ext_resource type="Texture2D" path="res://sprite-frame-3.png" id="4_pylmc"]
-[ext_resource type="Texture2D" path="res://sprite-frame-4.png" id="5_pbfsw"]
-[ext_resource type="Texture2D" path="res://sprite-frame-5.png" id="6_5tmop"]
-[ext_resource type="Texture2D" path="res://sprite-frame-7.png" id="7_7ahtn"]
-[ext_resource type="Texture2D" path="res://sprite-frame-6.png" id="8_7lmhl"]
-[ext_resource type="Texture2D" path="res://sprite-frame-8.png" id="9_dx0e4"]
-[ext_resource type="Texture2D" path="res://sprite-frame-5 copy.png" id="10_jm5j8"]
-[ext_resource type="Texture2D" path="res://sprite-frame-7 copy.png" id="11_7hik5"]
-[ext_resource type="Texture2D" path="res://sprite-frame-6 copy.png" id="12_qtqh7"]
-[ext_resource type="Texture2D" path="res://sprite-frame-8 copy.png" id="13_2wuci"]
-[ext_resource type="Texture2D" path="res://sprite-frame-9.png" id="14_iruf7"]
-[ext_resource type="Texture2D" path="res://sprite-frame-10.png" id="15_j5n4i"]
-[ext_resource type="Texture2D" path="res://sprite-frame-11.png" id="16_634y6"]
-[ext_resource type="Texture2D" path="res://sprite-frame-12.png" id="17_efrwb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4b3hf"]
 size = Vector2(20, 38)
@@ -25,7 +9,7 @@ size = Vector2(20, 38)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_q13i1")
+"texture": null
 }],
 "loop": 1,
 "name": &"default",
@@ -33,16 +17,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_op7ga")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("3_q13i1")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("4_pylmc")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("5_pbfsw")
+"texture": null
 }],
 "loop": 1,
 "name": &"walk_down",
@@ -50,16 +34,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("6_5tmop")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_7ahtn")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_7lmhl")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_dx0e4")
+"texture": null
 }],
 "loop": 1,
 "name": &"walk_left",
@@ -67,16 +51,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("10_jm5j8")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_7hik5")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_qtqh7")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_2wuci")
+"texture": null
 }],
 "loop": 1,
 "name": &"walk_right",
@@ -84,16 +68,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("14_iruf7")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_j5n4i")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("16_634y6")
+"texture": null
 }, {
 "duration": 1.0,
-"texture": ExtResource("17_efrwb")
+"texture": null
 }],
 "loop": 1,
 "name": &"walk_up",

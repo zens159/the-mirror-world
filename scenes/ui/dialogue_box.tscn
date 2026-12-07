@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://dctleerd5s5e7"]
 
-[ext_resource type="Script" path="res://scripts/dialogue_box.gd" id="1"]
+[ext_resource type="Script" uid="uid://bpdy4uxxkmj01" path="res://scripts/dialogue_box.gd" id="1_xg44k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
 bg_color = Color(0.055, 0.065, 0.095, 0.95)
@@ -14,11 +14,11 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="DialogueBox" type="CanvasLayer"]
+[node name="DialogueBox" type="CanvasLayer" unique_id=1920188639]
 layer = 10
-script = ExtResource("1")
+script = ExtResource("1_xg44k")
 
-[node name="Box" type="Control" parent="."]
+[node name="Box" type="Control" parent="." unique_id=285572502]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="Box"]
+[node name="Panel" type="PanelContainer" parent="Box" unique_id=1783340688]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -42,7 +42,7 @@ grow_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
 
-[node name="Margin" type="MarginContainer" parent="Box/Panel"]
+[node name="Margin" type="MarginContainer" parent="Box/Panel" unique_id=1352383647]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 20
@@ -50,11 +50,10 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 16
 
-[node name="DialogueText" type="Label" parent="Box/Panel/Margin"]
+[node name="DialogueText" type="Label" parent="Box/Panel/Margin" unique_id=290065867]
 layout_mode = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 22
 text = "Dialogue text"
-autowrap_mode = 3
 vertical_alignment = 1
+autowrap_mode = 3

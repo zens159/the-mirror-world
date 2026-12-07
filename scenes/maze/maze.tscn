@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://cv58ucy4omg01"]
 
-[ext_resource type="Texture2D" uid="uid://c6t18pmwf5or5" path="res://images/final_maze/real_maze.png" id="1_i67be"]
-[ext_resource type="Texture2D" uid="uid://djva6wffwhxw6" path="res://images/final_maze/mirror_maze.png" id="1_ykl68"]
-[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player.tscn" id="2_i67be"]
-[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_15xn6"]
-[ext_resource type="Script" uid="uid://d2edenrx4tox4" path="res://scripts/vampire.gd" id="4_6rghc"]
-[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="5_067ks"]
-[ext_resource type="Script" uid="uid://cxv1v3vtb0ejy" path="res://scripts/camera_follow.gd" id="6_tmhqj"]
-[ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="7_hipra"]
-[ext_resource type="PackedScene" uid="uid://bysb8afnjjsg4" path="res://scenes/timer.tscn" id="9_15xn6"]
+[ext_resource type="Texture2D" uid="uid://c6t18pmwf5or5" path="res://images/final_maze/real_maze.png" id="1_2r765"]
+[ext_resource type="Texture2D" uid="uid://djva6wffwhxw6" path="res://images/final_maze/mirror_maze.png" id="2_8ll8f"]
+[ext_resource type="PackedScene" uid="uid://db4mosrplici7" path="res://scenes/player/player.tscn" id="3_fv0wt"]
+[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="4_mne74"]
+[ext_resource type="Script" uid="uid://d2edenrx4tox4" path="res://scripts/vampire.gd" id="5_ujimk"]
+[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_4jwiv"]
+[ext_resource type="Script" uid="uid://cxv1v3vtb0ejy" path="res://scripts/camera_follow.gd" id="7_365xv"]
+[ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/player/bat.tscn" id="8_qltug"]
+[ext_resource type="PackedScene" uid="uid://bysb8afnjjsg4" path="res://scenes/ui/timer.tscn" id="9_kfcbx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
 size = Vector2(20, 38)
@@ -171,30 +171,30 @@ offset_left = -328.0
 offset_top = 6.0
 offset_right = 1503.0
 offset_bottom = 2103.0
-texture = ExtResource("1_i67be")
+texture = ExtResource("1_2r765")
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=266131160]
 offset_left = -303.0
 offset_top = 2851.0
 offset_right = 1535.0
 offset_bottom = 4958.0
-texture = ExtResource("1_ykl68")
+texture = ExtResource("2_8ll8f")
 
-[node name="Human" parent="." unique_id=168155490 instance=ExtResource("2_i67be")]
+[node name="Human" parent="." unique_id=168155490 instance=ExtResource("3_fv0wt")]
 unique_name_in_owner = true
 position = Vector2(477, 402)
 collision_layer = 3
-script = ExtResource("3_15xn6")
+script = ExtResource("4_mne74")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
 position = Vector2(-4, -1)
 shape = SubResource("RectangleShape2D_sqxie")
 
-[node name="Vampire" parent="." unique_id=1756267541 instance=ExtResource("2_i67be")]
+[node name="Vampire" parent="." unique_id=1756267541 instance=ExtResource("3_fv0wt")]
 unique_name_in_owner = true
 position = Vector2(635, 3249)
 collision_layer = 3
-script = ExtResource("4_6rghc")
+script = ExtResource("5_ujimk")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Vampire" unique_id=1358994425]
 position = Vector2(-2, -4)
@@ -234,20 +234,20 @@ offset_right = 956.0
 offset_bottom = 2055.0
 
 [node name="CameraSelector" type="Node2D" parent="." unique_id=1403030071 node_paths=PackedStringArray("cameras", "players")]
-script = ExtResource("5_067ks")
+script = ExtResource("6_4jwiv")
 cameras = [NodePath("../Camera1"), NodePath("../Camera2")]
 players = [NodePath("../Human"), NodePath("../Vampire")]
 
 [node name="Camera1" type="Camera2D" parent="." unique_id=943487129 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true
 position = Vector2(573, 324)
-script = ExtResource("6_tmhqj")
+script = ExtResource("7_365xv")
 target = NodePath("../Human")
 
 [node name="Camera2" type="Camera2D" parent="." unique_id=1580253615 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true
 position = Vector2(602, 3202)
-script = ExtResource("6_tmhqj")
+script = ExtResource("7_365xv")
 target = NodePath("../Vampire")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1814801788]
@@ -273,7 +273,7 @@ offset_bottom = 538.0161
 scale = Vector2(0.23453684, 0.21982886)
 texture = SubResource("CompressedTexture2D_f0xav")
 
-[node name="Bat" parent="." unique_id=823718161 instance=ExtResource("7_hipra")]
+[node name="Bat" parent="." unique_id=823718161 instance=ExtResource("8_qltug")]
 
 [node name="BatCollisionShape2D2" type="CollisionShape2D" parent="Bat" unique_id=1257814504]
 shape = SubResource("RectangleShape2D_f0xav")
@@ -620,7 +620,7 @@ shape = SubResource("RectangleShape2D_jnu7e")
 
 [node name="timer" type="CanvasLayer" parent="." unique_id=945382644]
 
-[node name="Timer" parent="timer" unique_id=248733573 instance=ExtResource("9_15xn6")]
+[node name="Timer" parent="timer" unique_id=248733573 instance=ExtResource("9_kfcbx")]
 offset_left = 25.000004
 offset_top = 18.999998
 offset_right = 34.64371

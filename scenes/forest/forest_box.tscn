@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://b0wqhj7f1g1f1"]
 
-[ext_resource type="Texture2D" uid="uid://c4lx0r0n7r3rw" path="res://images/box_vampire.png" id="1_d62j4"]
-[ext_resource type="Script" uid="uid://xya60ifba37u" path="res://scripts/forest_box.gd" id="1_mgkft"]
-[ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/human.tscn" id="2_d62j4"]
-[ext_resource type="Texture2D" uid="uid://dcuooaa053uic" path="res://images/forest_entrance.png" id="3_dt2kf"]
-[ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/vampire.tscn" id="3_pu2g5"]
-[ext_resource type="Texture2D" uid="uid://dwk1kqgk6acq5" path="res://images/forest_gate.png" id="4_bq6qs"]
-[ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/bat.tscn" id="4_gm11d"]
-[ext_resource type="Texture2D" uid="uid://bodsjkr0ufwyx" path="res://images/crate.png" id="5_pu2g5"]
-[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="6_pu2g5"]
-[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/mirror_1.tscn" id="8_pgeis"]
-[ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/purple_filter.tscn" id="11_dt2kf"]
-[ext_resource type="Script" uid="uid://b7xrl3yheecr6" path="res://scripts/walking_trigger.gd" id="12_8tgtr"]
+[ext_resource type="Script" uid="uid://xya60ifba37u" path="res://scripts/forest_box.gd" id="1_13wu6"]
+[ext_resource type="Texture2D" uid="uid://c4lx0r0n7r3rw" path="res://images/box_vampire.png" id="2_c0mp6"]
+[ext_resource type="Texture2D" uid="uid://dcuooaa053uic" path="res://images/forest_entrance.png" id="3_mru55"]
+[ext_resource type="Texture2D" uid="uid://dwk1kqgk6acq5" path="res://images/forest_gate.png" id="4_ofct5"]
+[ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/player/human.tscn" id="5_ddmb4"]
+[ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/player/vampire.tscn" id="6_4chak"]
+[ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/player/bat.tscn" id="7_rvied"]
+[ext_resource type="Texture2D" uid="uid://bodsjkr0ufwyx" path="res://images/crate.png" id="8_350n3"]
+[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="9_6bdeh"]
+[ext_resource type="Script" uid="uid://b7xrl3yheecr6" path="res://scripts/walking_trigger.gd" id="10_0rfke"]
+[ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/ui/purple_filter.tscn" id="11_3v23l"]
+[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/ui/mirror_1.tscn" id="12_gw4oa"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm11d"]
 load_path = "res://.godot/imported/box_human.png-291ddf6a6803efdba92d7c7917feb1aa.ctex"
@@ -53,7 +53,7 @@ size = Vector2(1007, 20)
 size = Vector2(26, 900)
 
 [node name="ForestBox" type="Node2D" unique_id=976694712]
-script = ExtResource("1_mgkft")
+script = ExtResource("1_13wu6")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=905199479]
 offset_right = 1800.0
@@ -65,33 +65,33 @@ offset_left = -2.0
 offset_top = 1196.0
 offset_right = 1798.0
 offset_bottom = 2396.0
-texture = ExtResource("1_d62j4")
+texture = ExtResource("2_c0mp6")
 
 [node name="TextureRect3" type="TextureRect" parent="." unique_id=1820346518]
 offset_left = 1808.0
 offset_top = 4.0
 offset_right = 3554.0
 offset_bottom = 564.0
-texture = ExtResource("3_dt2kf")
+texture = ExtResource("3_mru55")
 
 [node name="TextureRect4" type="TextureRect" parent="." unique_id=1582031427]
 offset_left = 1809.0
 offset_top = 1201.0
 offset_right = 3609.0
 offset_bottom = 2401.0
-texture = ExtResource("4_bq6qs")
+texture = ExtResource("4_ofct5")
 
-[node name="Human" parent="." unique_id=1741042381 instance=ExtResource("2_d62j4")]
+[node name="Human" parent="." unique_id=1741042381 instance=ExtResource("5_ddmb4")]
 position = Vector2(2895, 863)
 collision_layer = 11
 collision_mask = 9
 
-[node name="Vampire" parent="." unique_id=1526615808 instance=ExtResource("3_pu2g5")]
+[node name="Vampire" parent="." unique_id=1526615808 instance=ExtResource("6_4chak")]
 position = Vector2(754, 2057)
 collision_layer = 11
 collision_mask = 9
 
-[node name="Bat" parent="." unique_id=823718161 instance=ExtResource("4_gm11d")]
+[node name="Bat" parent="." unique_id=823718161 instance=ExtResource("7_rvied")]
 position = Vector2(218, 83)
 collision_layer = 7
 collision_mask = 5
@@ -145,7 +145,7 @@ offset_left = -48.5
 offset_top = -45.75
 offset_right = 48.5
 offset_bottom = 47.25
-texture = ExtResource("5_pu2g5")
+texture = ExtResource("8_350n3")
 expand_mode = 1
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D" unique_id=169066623]
@@ -158,13 +158,13 @@ offset_left = -48.5
 offset_top = -45.75
 offset_right = 48.5
 offset_bottom = 47.25
-texture = ExtResource("5_pu2g5")
+texture = ExtResource("8_350n3")
 expand_mode = 1
 
 [node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("cameras", "players")]
 unique_name_in_owner = true
 position = Vector2(727.5, 1694.25)
-script = ExtResource("6_pu2g5")
+script = ExtResource("9_6bdeh")
 cameras = [NodePath("../Camera3"), NodePath("../Camera2")]
 players = [NodePath("../Human"), NodePath("../Vampire")]
 
@@ -218,7 +218,7 @@ shape = SubResource("RectangleShape2D_06p86")
 
 [node name="BottomTrigger1" type="Area2D" parent="SpawnPoint1" unique_id=1260438632 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
 position = Vector2(4, 75)
-script = ExtResource("12_8tgtr")
+script = ExtResource("10_0rfke")
 cameraSelector = NodePath("../../CameraSelector")
 player = NodePath("../../Human")
 spawnpoint = NodePath("../../SpawnPoint3TopLeft")
@@ -293,7 +293,7 @@ shape = SubResource("RectangleShape2D_xjbtd")
 
 [node name="TopLeftTrigger3" type="Area2D" parent="SpawnPoint3Bottom" unique_id=894540147 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
 position = Vector2(-611, -587)
-script = ExtResource("12_8tgtr")
+script = ExtResource("10_0rfke")
 cameraSelector = NodePath("../../CameraSelector")
 player = NodePath("../../Human")
 spawnpoint = NodePath("../../SpawnPoint1")
@@ -306,7 +306,7 @@ shape = SubResource("RectangleShape2D_u1v7a")
 
 [node name="TopRightTrigger3" type="Area2D" parent="SpawnPoint3Bottom" unique_id=103453547 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
 position = Vector2(188, -588)
-script = ExtResource("12_8tgtr")
+script = ExtResource("10_0rfke")
 cameraSelector = NodePath("../../CameraSelector")
 player = NodePath("../../Human")
 spawnpoint = NodePath("../../SpawnPoint4")
@@ -365,7 +365,7 @@ shape = SubResource("RectangleShape2D_qmnga")
 
 [node name="BottomTrigger4" type="Area2D" parent="SpawnPoint4" unique_id=1965676457 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
 position = Vector2(-7, 74)
-script = ExtResource("12_8tgtr")
+script = ExtResource("10_0rfke")
 cameraSelector = NodePath("../../CameraSelector")
 player = NodePath("../../Human")
 spawnpoint = NodePath("../../SpawnPoint3TopRight")
@@ -376,25 +376,25 @@ metadata/_edit_group_ = true
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_u1v7a")
 
-[node name="PurpleFilter" parent="." unique_id=101530067 instance=ExtResource("11_dt2kf")]
+[node name="PurpleFilter" parent="." unique_id=101530067 instance=ExtResource("11_3v23l")]
 offset_left = 251.0
 offset_top = 1415.0
 offset_right = 1583.0
 offset_bottom = 2175.0
 
-[node name="Mirror1" parent="." unique_id=1215084529 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+[node name="Mirror1" parent="." unique_id=1215084529 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
 position = Vector2(1475, 872)
 cameraSelector = NodePath("../CameraSelector")
 
-[node name="Mirror2" parent="." unique_id=1036852637 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+[node name="Mirror2" parent="." unique_id=1036852637 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
 position = Vector2(3245, 890)
 cameraSelector = NodePath("../CameraSelector")
 
-[node name="Mirror3" parent="." unique_id=18608596 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+[node name="Mirror3" parent="." unique_id=18608596 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
 position = Vector2(1474, 2090)
 cameraSelector = NodePath("../CameraSelector")
 
-[node name="Mirror4" parent="." unique_id=1280643092 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("8_pgeis")]
+[node name="Mirror4" parent="." unique_id=1280643092 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
 position = Vector2(3292, 1990)
 cameraSelector = NodePath("../CameraSelector")
 

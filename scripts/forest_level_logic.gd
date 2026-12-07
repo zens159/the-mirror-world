@@ -260,4 +260,4 @@ func convertToImageWhite(s:String) -> Texture:
 	return null
 func completeLevel():
 	print("Level Complete!")
-	SceneLoader.load_scene("res://scenes/cornerstore.tscn")
+	SceneLoader.load_scene("res://scenes/cornerstore/cornerstore.tscn")

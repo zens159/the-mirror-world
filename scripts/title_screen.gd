@@ -1,7 +1,7 @@
 extends Control
 
 # change this later
-const GAME_SCENE := "res://scenes/maze.tscn"
+const GAME_SCENE := "res://scenes/house/hallway.tscn"
 
 @onready var play_button: Button = %PlayButton
 @onready var quit_button: Button = %QuitButton
