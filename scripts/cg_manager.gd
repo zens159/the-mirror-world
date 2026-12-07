@@ -83,13 +83,13 @@ func _show_cg() -> void:
 func _opening_scene_play() -> void:
 	cg.visible = true
 	_is_cg_event_in_progress = true
-	if (_current_dialogue_line == "I came home late from work one day…"):
+	if (_current_dialogue_line == "I came home late from work one day..."):
 		cg.texture = _opening_cg_list[0]
-	elif (_current_dialogue_line == "All I wanted to do was climb into bed, but suddenly"):
+	elif (_current_dialogue_line == "All I wanted to do was climb into bed, but suddenly..."):
 		cg.texture = _opening_cg_list[1]
-	elif (_current_dialogue_line == "Y: “Huh…?”"):
+	elif (_current_dialogue_line == "You: “Huh...?”"):
 		cg.texture = _opening_cg_list[2]
-	elif (_current_dialogue_line == "My reflection started talking to me"):
+	elif (_current_dialogue_line == "My reflection started talking to me!"):
 		cg.texture = _opening_cg_list[3]
 
 
