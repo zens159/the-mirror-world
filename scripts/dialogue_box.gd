@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+signal dialogue_started
 signal dialogue_finished
 signal page_changed(index: int, text: String)
 signal event_started(event_id: String)
@@ -55,6 +56,7 @@ func trigger_event(event_id: String) -> bool:
 		_queued_events.append(event_id)
 	else:
 		_start_event(event_id)
+		dialogue_started.emit()
 	return true
 
 
