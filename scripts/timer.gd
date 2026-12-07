@@ -1,6 +1,6 @@
 extends Label
 
-@export var seconds = 0
+@export var seconds = 60
 @onready var timer:Timer = $Timer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

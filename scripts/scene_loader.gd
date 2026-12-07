@@ -74,24 +74,55 @@ func _process(_delta: float) -> void:
 			if _persistent_player != null and new_scene != null:
 				var spawn_marker := new_scene.find_child("Human", true, false) as CharacterBody2D
 				if spawn_marker != null:
-					var spawn_position := spawn_marker.global_position
-					var camera_selector := new_scene.find_child("CameraSelector", true, false)
-					var selector_players: Array = []
-					if camera_selector != null:
-						selector_players = camera_selector.get("players")
-					spawn_marker.queue_free()
-					_persistent_player.reparent(new_scene, true)
-					_persistent_player.global_position = spawn_position
-					if camera_selector != null:
-						for index in range(selector_players.size()):
-							if selector_players[index] == spawn_marker:
-								selector_players[index] = _persistent_player
-						camera_selector.set("players", selector_players)
-					for property in _persistent_player.get_property_list():
-						if property.name == "currentLevel":
-							_persistent_player.set("currentLevel", new_scene)
-							break
-					_persistent_player.set_physics_process(true)
+					_replace_spawn_marker(spawn_marker, new_scene)
+				else:
+					_persistent_player.hide()
+					_persistent_player.process_mode = Node.PROCESS_MODE_DISABLED
 
 			load_finished.emit()
 			_is_loading_scene = false
+
+func _replace_spawn_marker(spawn_marker: CharacterBody2D, new_scene: Node) -> void:
+	var player := _persistent_player
+
+	for node in [new_scene] + new_scene.find_children("*", "", true, false):
+		if node.get_script() == null:
+			continue
+		for property in node.get_property_list():
+			if not property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+				continue
+			var value = node.get(property.name)
+			if is_same(value, spawn_marker):
+				node.set(property.name, player)
+			elif value is Array:
+				for index in value.size():
+					if is_same(value[index], spawn_marker):
+						value[index] = player
+
+	for connection in spawn_marker.get_incoming_connections():
+		var source: Object = connection.signal.get_object()
+		var method: StringName = connection.callable.get_method()
+		if is_same(source, spawn_marker) or (source is Node and spawn_marker.is_ancestor_of(source)) or not player.has_method(method):
+			continue
+		var target := Callable(player, method).bindv(connection.callable.get_bound_arguments())
+		if not connection.signal.is_connected(target):
+			connection.signal.connect(target, connection.flags)
+
+	var parent := spawn_marker.get_parent()
+	var index := spawn_marker.get_index()
+	var spawn_name := spawn_marker.name
+	var spawn_position := spawn_marker.global_position
+	player.collision_layer = spawn_marker.collision_layer
+	player.collision_mask = spawn_marker.collision_mask
+	parent.remove_child(spawn_marker)
+	spawn_marker.queue_free()
+	player.reparent(parent, true)
+	parent.move_child(player, index)
+	player.name = spawn_name
+	player.owner = new_scene
+	player.global_position = spawn_position
+	player.process_mode = Node.PROCESS_MODE_INHERIT
+	player.show()
+	if "currentLevel" in player:
+		player.set("currentLevel", new_scene)
+	player.set_physics_process(true)
