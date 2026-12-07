@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="9_6bdeh"]
 [ext_resource type="Script" uid="uid://b7xrl3yheecr6" path="res://scripts/walking_trigger.gd" id="10_0rfke"]
 [ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/ui/purple_filter.tscn" id="11_3v23l"]
-[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/ui/mirror_1.tscn" id="12_gw4oa"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm11d"]
 load_path = "res://.godot/imported/box_human.png-291ddf6a6803efdba92d7c7917feb1aa.ctex"
@@ -161,7 +160,7 @@ offset_bottom = 47.25
 texture = ExtResource("8_350n3")
 expand_mode = 1
 
-[node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("cameras", "players")]
+[node name="CameraSelector" type="Node2D" parent="." unique_id=1735065545 node_paths=PackedStringArray("cameras", "players") groups=["camera_selector"]]
 unique_name_in_owner = true
 position = Vector2(727.5, 1694.25)
 script = ExtResource("9_6bdeh")
@@ -381,22 +380,6 @@ offset_left = 251.0
 offset_top = 1415.0
 offset_right = 1583.0
 offset_bottom = 2175.0
-
-[node name="Mirror1" parent="." unique_id=1215084529 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(1475, 872)
-cameraSelector = NodePath("../CameraSelector")
-
-[node name="Mirror2" parent="." unique_id=1036852637 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(3245, 890)
-cameraSelector = NodePath("../CameraSelector")
-
-[node name="Mirror3" parent="." unique_id=18608596 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(1474, 2090)
-cameraSelector = NodePath("../CameraSelector")
-
-[node name="Mirror4" parent="." unique_id=1280643092 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("12_gw4oa")]
-position = Vector2(3292, 1990)
-cameraSelector = NodePath("../CameraSelector")
 
 [connection signal="body_entered" from="RigidBody2D" to="Human" method="_on_rigid_body_2d_body_entered"]
 [connection signal="body_entered" from="SpawnPoint1/BottomTrigger1" to="SpawnPoint1/BottomTrigger1" method="_on_body_entered"]

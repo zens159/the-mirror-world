@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/player/bat.tscn" id="8_qltug"]
 [ext_resource type="PackedScene" uid="uid://bysb8afnjjsg4" path="res://scenes/ui/timer.tscn" id="9_kfcbx"]
 [ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/ui/purple_filter.tscn" id="11_fv0wt"]
-[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/ui/mirror_1.tscn" id="11_mne74"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
 size = Vector2(20, 38)
@@ -199,7 +198,7 @@ script = ExtResource("5_ujimk")
 position = Vector2(-2, -4)
 shape = SubResource("RectangleShape2D_bd7ek")
 
-[node name="CameraSelector" type="Node2D" parent="." unique_id=1403030071 node_paths=PackedStringArray("cameras", "players")]
+[node name="CameraSelector" type="Node2D" parent="." unique_id=1403030071 node_paths=PackedStringArray("cameras", "players") groups=["camera_selector"]]
 script = ExtResource("6_4jwiv")
 cameras = [NodePath("../Camera1"), NodePath("../Camera2")]
 players = [NodePath("../Human"), NodePath("../Vampire")]
@@ -209,10 +208,6 @@ unique_name_in_owner = true
 position = Vector2(573, 324)
 script = ExtResource("7_365xv")
 target = NodePath("../Human")
-
-[node name="Mirror1" parent="Camera1" unique_id=1215084529 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("11_mne74")]
-position = Vector2(463, 223)
-cameraSelector = NodePath("../../CameraSelector")
 
 [node name="Camera2" type="Camera2D" parent="." unique_id=1580253615 node_paths=PackedStringArray("target")]
 unique_name_in_owner = true
@@ -225,9 +220,6 @@ offset_left = -678.0
 offset_top = -395.0
 offset_right = 654.0
 offset_bottom = 365.0
-
-[node name="Mirror1" parent="Camera2" unique_id=658418466 instance=ExtResource("11_mne74")]
-position = Vector2(466, 220)
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1814801788]
 position = Vector2(414, 301)

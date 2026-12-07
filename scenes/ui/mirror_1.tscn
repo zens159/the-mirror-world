@@ -6,6 +6,14 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dsq3j"]
 size = Vector2(80.5, 100)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qnbew"]
+bg_color = Color(0.6, 0.6, 0.6, 0.30588236)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
 [node name="Mirror1" type="Node2D" unique_id=1215084529]
 script = ExtResource("1_xcumx")
 
@@ -24,5 +32,21 @@ offset_bottom = 50.0
 icon = ExtResource("2_5goa6")
 icon_alignment = 1
 expand_icon = true
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=948831662]
+offset_left = -18.0
+offset_top = -137.0
+offset_right = 39.0
+offset_bottom = -59.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qnbew")
+
+[node name="Label" type="Label" parent="Panel" unique_id=9078335]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 54
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="button_down" from="Area2D/MirrorButton1" to="." method="_on_mirror_button_1_button_down"]

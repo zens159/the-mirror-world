@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bpbrjg2rkgywl"]
+
+[ext_resource type="Texture2D" uid="uid://begi3t8i2lit0" path="res://images/character_sprites/bat_spritesheet_12x left.png" id="1_1f51a"]
+[ext_resource type="Script" uid="uid://bvkgj80vdmkg2" path="res://helper_ui.gd" id="1_snryn"]
+[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/ui/mirror_1.tscn" id="2_rrtii"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_snryn"]
+bg_color = Color(0.6, 0.6, 0.6, 0.30588236)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[node name="HelperUi" type="CanvasLayer" unique_id=1825540229]
+script = ExtResource("1_snryn")
+
+[node name="Mirror1" parent="." unique_id=1215084529 instance=ExtResource("2_rrtii")]
+position = Vector2(1063, 567)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1579412816]
+offset_left = 76.0
+offset_top = 470.0
+offset_right = 133.0
+offset_bottom = 548.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_snryn")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1007277702]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 54
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1785973325]
+position = Vector2(103, 585)
+scale = Vector2(0.5, 0.4124)
+texture = ExtResource("1_1f51a")
+hframes = 4
+vframes = 3

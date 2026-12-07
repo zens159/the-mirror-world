@@ -101,7 +101,7 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Vampire" type="CharacterBody2D" unique_id=1526615808]
+[node name="Vampire" type="CharacterBody2D" unique_id=1526615808 groups=["vampire"]]
 script = ExtResource("1_8hxj0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=906935522]

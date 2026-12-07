@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://tvefphwj7xes" path="res://images/deeper_forest.png" id="1_uuggi"]
 [ext_resource type="Texture2D" uid="uid://dpcixdbulgo8v" path="res://images/deeper_forest_mirror1.png" id="2_qjl8i"]
 [ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/ui/purple_filter.tscn" id="3_8vvbm"]
-[ext_resource type="PackedScene" uid="uid://mxixevbmovjy" path="res://scenes/ui/mirror_1.tscn" id="4_2vy31"]
 [ext_resource type="PackedScene" uid="uid://ddnu4xxdnlonf" path="res://scenes/player/human.tscn" id="5_fok4h"]
 [ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/player/vampire.tscn" id="6_hwqmi"]
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/player/bat.tscn" id="7_h8e3o"]
@@ -146,14 +145,6 @@ offset_left = 240.0
 offset_top = 1660.0
 offset_right = 1572.0
 offset_bottom = 2420.0
-
-[node name="Mirror1" parent="." unique_id=1215084529 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("4_2vy31")]
-position = Vector2(1419, 865)
-cameraSelector = NodePath("../CameraSelector")
-
-[node name="Mirror2" parent="." unique_id=277375197 node_paths=PackedStringArray("cameraSelector") instance=ExtResource("4_2vy31")]
-position = Vector2(1423, 2317)
-cameraSelector = NodePath("../CameraSelector")
 
 [node name="TopWall" type="StaticBody2D" parent="." unique_id=2093050724]
 position = Vector2(895, 253)
@@ -301,7 +292,7 @@ downArrowWhite = ExtResource("18_hpekk")
 leftArrowWhite = ExtResource("19_rxytf")
 rightArrowWhite = ExtResource("20_iq28o")
 
-[node name="CameraSelector" type="Node2D" parent="." unique_id=967869319 node_paths=PackedStringArray("cameras", "players")]
+[node name="CameraSelector" type="Node2D" parent="." unique_id=967869319 node_paths=PackedStringArray("cameras", "players") groups=["camera_selector"]]
 position = Vector2(1464, 2041)
 script = ExtResource("21_6tjqg")
 cameras = [NodePath("../Camera2D"), NodePath("../Camera2D2")]
