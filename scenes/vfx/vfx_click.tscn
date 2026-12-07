@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://dyujod4p0flcy"]
 
+[ext_resource type="Script" uid="uid://b2nyvgevl5dx6" path="res://scripts/vfx_click.gd" id="1_mp3x3"]
+
 [node name="VfxClick" type="Node2D" unique_id=2077997982]
+script = ExtResource("1_mp3x3")
