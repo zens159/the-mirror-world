@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SceneLoader="*uid://dvjryyipphrk0"
 DialogueBox="*res://scenes/ui/dialogue_box.tscn"
+CgManager="*uid://b04pvqaxbxjet"
 MusicManager="*uid://dgyf7x4mx4u76"
 HelperUi="*uid://bpbrjg2rkgywl"
 

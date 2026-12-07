@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://rs7oscjaf70a"]
+
+[ext_resource type="Script" uid="uid://c62613g1nfabg" path="res://scripts/cornerstore_scene.gd" id="1_2i1gu"]
+[ext_resource type="Texture2D" uid="uid://c3yesuu2ho61f" path="res://images/cornerstore/corner_store.png" id="2_wxp0t"]
+
+[node name="Cornerstore" type="Node2D" unique_id=584217866]
+script = ExtResource("1_2i1gu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1280450617]
+offset_right = 1800.0
+offset_bottom = 1200.0
+scale = Vector2(0.6436541, 0.5831754)
+texture = ExtResource("2_wxp0t")

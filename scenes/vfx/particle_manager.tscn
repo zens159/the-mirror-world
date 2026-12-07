@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c7jst1ywa2m47"]
+
+[ext_resource type="Script" uid="uid://bxegvxjshq7b3" path="res://scripts/particle_manager.gd" id="1_plkkw"]
+
+[node name="ParticleManager" type="Node" unique_id=488109991]
+script = ExtResource("1_plkkw")

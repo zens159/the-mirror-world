@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://r0mm3yiydpiy"]
+
+[ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="1_swaxu"]
+[ext_resource type="Texture2D" uid="uid://dhtxt12s64ash" path="res://images/character_sprites/sprite-frame-2.png" id="2_f68cc"]
+[ext_resource type="Texture2D" uid="uid://csde3c5c8wyvq" path="res://images/character_sprites/sprite-frame-1 4.47.05 PM.png" id="3_cxv4x"]
+[ext_resource type="Texture2D" uid="uid://cfrsk0v21g52b" path="res://images/character_sprites/sprite-frame-3.png" id="4_dyrg8"]
+[ext_resource type="Texture2D" uid="uid://bp6rq17nl46x7" path="res://images/character_sprites/sprite-frame-4.png" id="5_gmtd2"]
+[ext_resource type="Texture2D" uid="uid://f2tj8aorbj0e" path="res://images/character_sprites/sprite-frame-5 4.47.05 PM.png" id="6_ss4x0"]
+[ext_resource type="Texture2D" uid="uid://ck1uxt57w61rl" path="res://images/character_sprites/sprite-frame-7.png" id="7_qqtfv"]
+[ext_resource type="Texture2D" uid="uid://b3uu1rfuxndh5" path="res://images/character_sprites/sprite-frame-6.png" id="8_20eej"]
+[ext_resource type="Texture2D" uid="uid://b118jt8ghc5cj" path="res://images/character_sprites/sprite-frame-8.png" id="9_1ttmb"]
+[ext_resource type="Texture2D" uid="uid://o4aoj5xh067f" path="res://images/character_sprites/sprite-frame-5 copy.png" id="10_k2c8j"]
+[ext_resource type="Texture2D" uid="uid://cxqa2wn1isibs" path="res://images/character_sprites/sprite-frame-7 copy.png" id="11_fv3o2"]
+[ext_resource type="Texture2D" uid="uid://c7ui1gdasfl2f" path="res://images/character_sprites/sprite-frame-6 copy.png" id="12_vjn03"]
+[ext_resource type="Texture2D" uid="uid://dtuhnjdsvrvox" path="res://images/character_sprites/sprite-frame-8 copy.png" id="13_y8oe6"]
+[ext_resource type="Texture2D" uid="uid://cwdkyaplm1xsr" path="res://images/character_sprites/sprite-frame-9.png" id="14_kywgp"]
+[ext_resource type="Texture2D" uid="uid://i3hjwycgia7u" path="res://images/character_sprites/sprite-frame-10.png" id="15_1yjti"]
+[ext_resource type="Texture2D" uid="uid://bsgeqrwsqsfdl" path="res://images/character_sprites/sprite-frame-11.png" id="16_i6r8i"]
+[ext_resource type="Texture2D" uid="uid://busyop74hdoy0" path="res://images/character_sprites/sprite-frame-12.png" id="17_3nvx0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hcdk"]
+size = Vector2(20, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hkek5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_f68cc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_cxv4x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f68cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dyrg8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_gmtd2")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ss4x0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_qqtfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_20eej")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1ttmb")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_k2c8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_fv3o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_vjn03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_y8oe6")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_kywgp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_1yjti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_i6r8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_3nvx0")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 8.0
+}]
+
+[node name="Human" type="CharacterBody2D" unique_id=1741042381]
+script = ExtResource("1_swaxu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1099350884]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_0hcdk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=959289512]
+position = Vector2(-3.0000005, -7)
+scale = Vector2(0.27082896, 0.25480485)
+sprite_frames = SubResource("SpriteFrames_hkek5")

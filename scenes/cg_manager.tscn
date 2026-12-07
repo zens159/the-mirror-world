@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b04pvqaxbxjet"]
+
+[ext_resource type="Script" uid="uid://buyxydkht001l" path="res://scripts/cg_manager.gd" id="1_f8gnd"]
+[ext_resource type="Texture2D" uid="uid://b1wsftbah583s" path="res://images/cg/opening_scene_1.PNG" id="2_o1spw"]
+
+[node name="CgManager" type="CanvasLayer" unique_id=279021027]
+script = ExtResource("1_f8gnd")
+
+[node name="CG" type="TextureRect" parent="." unique_id=1805743515]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_o1spw")
+expand_mode = 1

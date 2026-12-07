@@ -179,3 +179,10 @@ func _play_next_event() -> void:
 	if box.visible or not _active_event_id.is_empty() or _queued_events.is_empty():
 		return
 	_start_event(_queued_events.pop_front())
+
+#Additions for CG manager to read private variable values
+func get_current_event() -> String:
+	return _active_event_id
+
+func get_current_page() -> String:
+	return dialogue_text.text

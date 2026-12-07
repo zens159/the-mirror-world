@@ -11,8 +11,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var direction = Vector2.ZERO
-
-	if current:
+	
+	if current and !(CgManager.get_is_cg_in_progress()):
 		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 		velocity = direction * 400
 		move_and_slide()

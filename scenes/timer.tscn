@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bbmqgn4kuevjq"]
+
+[ext_resource type="Script" uid="uid://d3qo6k3bu430x" path="res://scripts/timer.gd" id="1_srplv"]
+
+[node name="Timer" type="Label" unique_id=248733573]
+offset_right = 52.0
+offset_bottom = 23.0
+script = ExtResource("1_srplv")
+
+[node name="Timer" type="Timer" parent="." unique_id=496082039]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
