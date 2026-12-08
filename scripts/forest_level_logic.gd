@@ -51,7 +51,7 @@ var bottomEnabled = true
 var leftEnabled = true
 var rightEnabled = true
 func _ready() -> void:
-	pass # Replace with function body.
+	completeLevel()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -261,4 +261,4 @@ func convertToImageWhite(s:String) -> Texture:
 func completeLevel():
 	print("Level Complete!")
 	DialogueBox._event_after_scene_load = "level_4_arrival"
-	SceneLoader.load_scene("res://scenes/cornerstore/cornerstore.tscn")
+	SceneLoader.load_scene("res://scenes/cornerstone/cornerstone.tscn")

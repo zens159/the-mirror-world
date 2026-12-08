@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/player/bat.tscn" id="8_qltug"]
 [ext_resource type="PackedScene" uid="uid://bysb8afnjjsg4" path="res://scenes/ui/timer.tscn" id="9_kfcbx"]
 [ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/ui/purple_filter.tscn" id="11_fv0wt"]
+[ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="11_mne74"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
 size = Vector2(20, 38)
@@ -154,6 +155,9 @@ size = Vector2(63, 116.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ay2w3"]
 size = Vector2(174, 99.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ujimk"]
+size = Vector2(135, 232.25)
 
 [node name="Test Room" type="Node2D" unique_id=1159054172]
 
@@ -597,3 +601,14 @@ offset_top = 18.999998
 offset_right = 34.64371
 offset_bottom = 57.333916
 scale = Vector2(3.1108358, 1.252155)
+
+[node name="exit" type="Area2D" parent="." unique_id=704180544]
+position = Vector2(720, 1688)
+script = ExtResource("11_mne74")
+scene_to_load = &"uid://jxv7gq6ulv53"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1101965789]
+position = Vector2(213, 474)
+shape = SubResource("RectangleShape2D_ujimk")
+
+[connection signal="body_entered" from="exit" to="exit" method="_on_body_entered"]
