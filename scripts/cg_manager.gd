@@ -62,7 +62,7 @@ func _process(delta: float) -> void:
 	elif _dialogue_event_that_just_ended == "level_4_arrival" and !_store_scene_done:
 		_active_event = "store"
 		_cornerstore_scene_play()
-	elif dialogue_event == "level_5_ending":
+	elif dialogue_event == "level_5_ending" or _active_event == "ending":
 		_active_event = "ending"
 		_ending_scene_play()
 
@@ -110,7 +110,6 @@ func _cornerstore_scene_play() -> void:
 		elif cg.texture == _store_cg_list[2]:
 			_hide_cg("endinggggthesecondoneee")
 			_store_scene_done = true
-			SceneLoader.load_scene("uid://cv58ucy4omg01")
 
 
 func _ending_scene_play() -> void:
@@ -118,8 +117,10 @@ func _ending_scene_play() -> void:
 	if !_ending_dialogue_concluded:
 		_is_cg_event_in_progress = true
 		cg.texture = _ending_cg_list[0]
+		print("if")
 	else:
 		if _cgtimer.is_stopped():
+			print("else")
 			if cg.texture == _ending_cg_list[0]:
 				cg.texture = _ending_cg_list[1]
 				_cgtimer.start(flicker_duration)
