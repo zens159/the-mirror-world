@@ -103,12 +103,12 @@ func _cornerstore_scene_play() -> void:
 		
 	elif _cgtimer.is_stopped():
 		if cg.texture == _store_cg_list[0]:
-			cg.texture = cg.texture_store_cg_list[1]
+			cg.texture = _store_cg_list[1]
 			_cgtimer.start(jumpscare_duration)
 		elif cg.texture == _store_cg_list[1]:
-			cg.texture = cg.texture_store_cg_list[2]
+			cg.texture = _store_cg_list[2]
 			_cgtimer.start(shorter_reveal_hold)
-		elif cg.texture == cg.texture_store_cg_list[2]:
+		elif cg.texture == _store_cg_list[2]:
 			_store_scene_done = true
 
 
