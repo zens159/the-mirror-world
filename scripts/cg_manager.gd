@@ -108,8 +108,8 @@ func _cornerstore_scene_play() -> void:
 			cg.texture = _store_cg_list[2]
 			_cgtimer.start(shorter_reveal_hold)
 		elif cg.texture == _store_cg_list[2]:
-			_store_scene_done = true
 			_hide_cg("endinggggthesecondoneee")
+			_store_scene_done = true
 
 
 func _ending_scene_play() -> void:
