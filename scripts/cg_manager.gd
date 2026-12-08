@@ -78,12 +78,10 @@ func _hide_cg(finished_id: String) -> void:
 
 func _show_cg() -> void:
 	cg.visible = true
-	_is_cg_event_in_progress = true
-
+	
 
 func _opening_scene_play() -> void:
 	cg.visible = true
-	_is_cg_event_in_progress = true
 	if (_current_dialogue_line == "I came home late from work one day..."):
 		cg.texture = _opening_cg_list[0]
 	elif (_current_dialogue_line == "All I wanted to do was climb into bed, but suddenly..."):
@@ -92,12 +90,12 @@ func _opening_scene_play() -> void:
 		cg.texture = _opening_cg_list[2]
 	elif (_current_dialogue_line == "My reflection started talking to me!"):
 		cg.texture = _opening_cg_list[3]
-	_is_cg_event_in_progress = false
 
 
 func _cornerstore_scene_play() -> void:
 	_show_cg()
 	if !_is_cg_event_in_progress and !_store_scene_done:
+		print("triggered")
 		cg.texture = _store_cg_list[0]
 		_cgtimer.start(suspense_hold)
 		_is_cg_event_in_progress = true
@@ -111,7 +109,7 @@ func _cornerstore_scene_play() -> void:
 			_cgtimer.start(shorter_reveal_hold)
 		elif cg.texture == _store_cg_list[2]:
 			_store_scene_done = true
-			_is_cg_event_in_progress = false
+			_hide_cg("endinggggthesecondoneee")
 
 
 func _ending_scene_play() -> void:
