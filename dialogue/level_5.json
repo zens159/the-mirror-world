@@ -16,6 +16,14 @@
 		"I need to get back… back to my house.",
         "I need to…"
 	  ]
+	},
+	"maze_real_escaped": {
+	  "once": true,
+	  "pages": ["You: “I’m out! Follow my flowers!”"]
+	},
+	"maze_mirror_escaped": {
+	  "once": true,
+	  "pages": ["Mirror You: “I’m out! Follow my flowers!”"]
 	}
   }
 }

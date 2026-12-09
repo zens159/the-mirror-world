@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://st7c1yvoffod"]
+
+[ext_resource type="Texture2D" uid="uid://b7u77t4mf0u8i" path="res://images/bottomBackground.png" id="1_bg"]
+[ext_resource type="PackedScene" path="res://scenes/lost_forest/clue_note.tscn" id="2_note"]
+[ext_resource type="Texture2D" uid="uid://cuhte8njjoxml" path="res://images/maze clues/third_clue.png" id="3_clue"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u31x8"]
+size = Vector2(342, 553)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yh8t"]
+size = Vector2(487, 228)
+
+[node name="BottomPathEnd" type="Node2D" unique_id=483744740]
+
+[node name="Background" type="TextureRect" parent="." unique_id=1514852585]
+offset_right = 1800.0
+offset_bottom = 1200.0
+mouse_filter = 2
+texture = ExtResource("1_bg")
+
+[node name="Collisions" type="StaticBody2D" parent="." unique_id=2036563655]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collisions" unique_id=699040296]
+position = Vector2(534, 444.5)
+shape = SubResource("RectangleShape2D_u31x8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Collisions" unique_id=249720463]
+position = Vector2(1241, 453)
+shape = SubResource("RectangleShape2D_u31x8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Collisions" unique_id=1760997601]
+position = Vector2(894, 704)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Collisions" unique_id=817338798]
+position = Vector2(503, 668)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Collisions" unique_id=1242171399]
+position = Vector2(1285, 663)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="ClueNote" parent="." unique_id=1429568431 instance=ExtResource("2_note")]
+position = Vector2(800, 495)
+clue = ExtResource("3_clue")

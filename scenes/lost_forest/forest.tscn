@@ -7,10 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/player/vampire.tscn" id="6_hwqmi"]
 [ext_resource type="PackedScene" uid="uid://flkjttsodtad" path="res://scenes/player/bat.tscn" id="7_h8e3o"]
 [ext_resource type="Script" uid="uid://brk432dgkp4ey" path="res://scripts/forest_level_logic.gd" id="8_0lmuj"]
-[ext_resource type="Texture2D" uid="uid://rwsoqefjdapu" path="res://images/topBackground.png" id="9_t2jxf"]
-[ext_resource type="Texture2D" uid="uid://b7u77t4mf0u8i" path="res://images/bottomBackground.png" id="10_cfv3p"]
-[ext_resource type="Texture2D" uid="uid://mn01o12its42" path="res://images/leftBackground.png" id="11_gbjbp"]
-[ext_resource type="Texture2D" uid="uid://cy1mdc3385jof" path="res://images/rightBackground.png" id="12_d1njs"]
+[ext_resource type="PackedScene" path="res://scenes/lost_forest/path_end_top.tscn" id="9_pe_top"]
+[ext_resource type="PackedScene" path="res://scenes/lost_forest/path_end_bottom.tscn" id="10_pe_bottom"]
+[ext_resource type="PackedScene" path="res://scenes/lost_forest/path_end_left.tscn" id="11_pe_left"]
+[ext_resource type="PackedScene" path="res://scenes/lost_forest/path_end_right.tscn" id="12_pe_right"]
 [ext_resource type="Texture2D" uid="uid://cowtt8esa4jb8" path="res://images/upArrowBlack.png" id="13_u5eer"]
 [ext_resource type="Texture2D" uid="uid://dobrexkciqyf7" path="res://images/downArrowBlack.png" id="14_84137"]
 [ext_resource type="Texture2D" uid="uid://wg4twtux7hvm" path="res://images/leftArrowBlack.png" id="15_frn5b"]
@@ -42,6 +42,18 @@ size = Vector2(175, 151)
 offset_right = 1800.0
 offset_bottom = 1200.0
 texture = ExtResource("1_uuggi")
+
+[node name="TopPathEnd" parent="." instance=ExtResource("9_pe_top")]
+visible = false
+
+[node name="BottomPathEnd" parent="." instance=ExtResource("10_pe_bottom")]
+visible = false
+
+[node name="LeftPathEnd" parent="." instance=ExtResource("11_pe_left")]
+visible = false
+
+[node name="RightPathEnd" parent="." instance=ExtResource("12_pe_right")]
+visible = false
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1188079472]
 offset_left = 5.0
@@ -278,11 +290,6 @@ offset_bottom = 68.0
 [node name="ForestLevelLogic" type="Node2D" parent="." unique_id=1785703157]
 position = Vector2(896, 591)
 script = ExtResource("8_0lmuj")
-defaultBackground = ExtResource("1_uuggi")
-topBackground = ExtResource("9_t2jxf")
-bottomBackground = ExtResource("10_cfv3p")
-leftBackground = ExtResource("11_gbjbp")
-rightBackground = ExtResource("12_d1njs")
 upArrowBlack = ExtResource("13_u5eer")
 downArrowBlack = ExtResource("14_84137")
 leftArrowBlack = ExtResource("15_frn5b")

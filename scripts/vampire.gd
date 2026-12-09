@@ -1,16 +1,27 @@
 extends Player
-
-@onready var bat: CharacterBody2D = $"../Bat"
+@onready var bat: CharacterBody2D = get_node_or_null("../Bat")
 
 var current = false
 var isBat = false
+var can_move = true
+
+func _ready() -> void:
+	DialogueBox.dialogue_started.connect(lock_movement)
+	DialogueBox.dialogue_finished.connect(free_movement)
+	if bat != null:
+		bat.add_collision_exception_with(self)
 
 func _physics_process(delta: float) -> void:
+	var busy: bool = not can_move or CgManager.get_is_cg_in_progress()
 
-	if (current or isBat) and Input.is_action_just_pressed("bat"):
+	if bat != null and not busy and (current or isBat) and Input.is_action_just_pressed("bat"):
 		batAbility()
 
 	if !current:
+		return
+
+	if busy:
+		anim.stop()
 		return
 
 	var direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -52,7 +63,7 @@ func batAbility():
 		global_position = bat.global_position
 
 func switchCurrent():
-	if bat.current:
+	if bat != null and bat.current:
 		batAbility()
 		#set_deferred("disabled", true)
 		#bat.set_deferred("disabled", true)
@@ -78,3 +89,9 @@ func followWithCamera(body: Node2D) -> void:
 func _on_animated_sprite_2d_frame_changed() -> void:
 	if velocity != Vector2(0,0) and anim.frame%2 != 0:
 		audio_player.play()
+
+func lock_movement() -> void:
+	can_move = false
+
+func free_movement() -> void:
+	can_move = true

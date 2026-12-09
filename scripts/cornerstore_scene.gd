@@ -1,11 +1,14 @@
 extends Node
 
+const MAZE_SCENE := "res://scenes/maze/maze.tscn"
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	pass # Replace with function body.
+	CgManager.cutscene_finished.connect(_on_cutscene_finished)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_cutscene_finished(cutscene: String) -> void:
+	if cutscene != "store":
+		return
+	DialogueBox._event_after_scene_load = "level_4_after_cashier_cutscene"
+	SceneLoader.load_scene(MAZE_SCENE)

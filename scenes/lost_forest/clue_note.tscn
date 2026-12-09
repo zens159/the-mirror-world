@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/clue_note.gd" id="1_clue"]
+[ext_resource type="Texture2D" uid="uid://bkn1vl3tdkw7l" path="res://images/item_indicator.png" id="2_sparkle"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(110, 110)
+
+[node name="ClueNote" type="Area2D"]
+collision_layer = 0
+script = ExtResource("1_clue")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="Sparkle" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sparkle")
+region_enabled = true
+region_rect = Rect2(636, 468, 132, 180)
+
+[node name="NoteLayer" type="CanvasLayer" parent="."]
+layer = 5
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="NoteLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Picture" type="TextureRect" parent="NoteLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

@@ -16,8 +16,33 @@ signal hook_requested(hook_id: String, event_id: String)
 	"res://dialogue/level_5.json",
 ])
 
+const SPEAKERS := {
+	"You": "real",
+	"Y": "real",
+	"Mirror You": "vamp",
+	"M": "vamp",
+	"Reflection in mirror": "vamp",
+}
+
+const PORTRAITS := {
+	"real": {
+		"normal": preload("res://images/dialogue_sprite/real_normal.png"),
+		"surprised": preload("res://images/dialogue_sprite/real_surprised.png"),
+		"sus": preload("res://images/dialogue_sprite/real_sus.png"),
+	},
+	"vamp": {
+		"normal": preload("res://images/dialogue_sprite/vamp_normal.png"),
+		"angry": preload("res://images/dialogue_sprite/vamp_angry.png"),
+		"concentrated": preload("res://images/dialogue_sprite/vamp_concentrated.png"),
+		"surprise": preload("res://images/dialogue_sprite/vamp_surprise.png"),
+	},
+}
+
 @onready var box: Control = $Box
 @onready var dialogue_text: Label = $Box/Panel/Margin/DialogueText
+@onready var portrait: TextureRect = $Box/Portrait
+
+var _speaker_regex := RegEx.create_from_string("^\\s*(?<name>[^:\\[\\]“”\"]+?)\\s*(?:\\[(?<face>\\w+)\\])?\\s*:")
 
 var _current_page := 0
 var _events: Dictionary = {}
@@ -102,9 +127,33 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _process(_delta: float) -> void:
+	portrait.visible = portrait.texture != null and not _is_cg_showing()
+
+
 func _show_current_page() -> void:
-	dialogue_text.text = pages[_current_page]
+	var page := pages[_current_page]
+	portrait.texture = null
+	var speaker := _speaker_regex.search(page)
+	if speaker != null and SPEAKERS.has(speaker.get_string("name")):
+		var faces: Dictionary = PORTRAITS[SPEAKERS[speaker.get_string("name")]]
+		var face := speaker.get_string("face")
+		if face.is_empty():
+			portrait.texture = faces["normal"]
+		else:
+			if not faces.has(face):
+				push_warning("No \"%s\" portrait for %s. Options: %s" % [face, speaker.get_string("name"), ", ".join(faces.keys())])
+			portrait.texture = faces.get(face, faces["normal"])
+			page = speaker.get_string("name") + ":" + page.substr(speaker.get_end())
+	portrait.visible = portrait.texture != null and not _is_cg_showing()
+	dialogue_text.text = page
 	page_changed.emit(_current_page, dialogue_text.text)
+
+
+func _is_cg_showing() -> bool:
+	var cg_manager := get_node_or_null("/root/CgManager")
+	var cg: Variant = cg_manager.get("cg") if cg_manager != null else null
+	return cg is CanvasItem and cg.visible
 
 
 func _load_dialogue_files() -> void:
@@ -188,7 +237,6 @@ func _play_next_event() -> void:
 		return
 	_start_event(_queued_events.pop_front())
 
-#Additions for CG manager to read private variable values
 func get_current_event() -> String:
 	return _active_event_id
 
