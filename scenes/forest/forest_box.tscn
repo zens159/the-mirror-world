@@ -155,7 +155,7 @@ position = Vector2(-346, 116.5)
 shape = SubResource("RectangleShape2D_gm11d")
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=191053801]
-position = Vector2(1014, 489)
+position = Vector2(1008, 232)
 collision_layer = 2
 collision_mask = 2
 mass = 1000.0
