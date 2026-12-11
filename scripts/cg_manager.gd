@@ -112,7 +112,7 @@ func _cornerstore_scene_play() -> void:
 		elif cg.texture == _store_cg_list[2]:
 			_hide_cg("endinggggthesecondoneee")
 			_store_scene_done = true
-			cutscene_finished.emit("store")
+			SceneLoader.load_scene("uid://cv58ucy4omg01")
 
 
 func _ending_scene_play() -> void:
