@@ -16,7 +16,7 @@ not have taken a bite out of the cashier.
 
 [Web-playable version of your game.](https://zens159.itch.io/the-mirror-world)
 
-[Trailer](https://youtube.com)  
+[Trailer](https://youtu.be/6PtpWYZYhTc)
 
 [Press Kit](https://dopresskit.com/)
 
