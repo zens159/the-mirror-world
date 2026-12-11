@@ -876,3 +876,26 @@ the corresponding tests myself.
 - [Automated tests](tests/test_action_scheduler.gd)
 - [Reproducible replay evaluation](docs/testing/replay_results.md)
 - [Final combat system demonstration](LINK_TO_VIDEO)
+
+## Bryce Lee
+
+### Gameplay System Programmer
+  I was responsible for desgining and implementing the systems required for the game to function as well as the level design.
+  - Designed and programmed two levels, forest_box.tscn and forest.tscn
+  - Made reusable gameplay elements including the pushable box that was linked to the same box in the mirror world, a timer that resets the level when it runs out, the mirror ui button, and the purple tint for being in the mirror world.
+  - Made functionality for the three playable characters, including the ability to turn into the bat if you are currently on the vampire.
+  - Handled all the logic for the world switching and the camera selector
+
+### Gameplay Testing
+  This role includes playtesting to find bugs to fix and make gameplay smoother.
+  - Fixed a bug that allowed the bat character to pass through level borders
+  - Fixed a softlock in the forest level by redesigning the directions needed to complete each part.
+  - Reimplemented the mirror element from an actual object in the level to a ui element to make gameplay smoother
+
+### Contributions outside of roles.
+
+	- Suggested a different implementation of the maze level which was eventually used.
+
+### Joint contributions.
+
+	I made the functionality of the characters but the animations and visuals were implemented by others.
