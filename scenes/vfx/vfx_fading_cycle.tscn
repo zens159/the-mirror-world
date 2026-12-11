@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://vw7xab5eaboq"]
+
+[ext_resource type="Script" uid="uid://boqt7enjwye83" path="res://scripts/vfx_fading_cycle.gd" id="1_xmana"]
+[ext_resource type="Texture2D" uid="uid://dkdf7g3e14cek" path="res://images/vfx_shapes/eye1.PNG" id="2_mghvv"]
+
+[node name="VfxFadingCycle" type="Node2D" unique_id=2017223237]
+script = ExtResource("1_xmana")
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1457053423]
+texture = ExtResource("2_mghvv")

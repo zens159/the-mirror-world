@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c6xpidy86dij6"]
+
+[node name="TestingParticles" type="Node2D" unique_id=1465200446]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1345044289]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Node2D" unique_id=1269296946]

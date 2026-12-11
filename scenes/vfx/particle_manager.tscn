@@ -2,5 +2,25 @@
 
 [ext_resource type="Script" uid="uid://bxegvxjshq7b3" path="res://scripts/particle_manager.gd" id="1_plkkw"]
 
-[node name="ParticleManager" type="Node" unique_id=488109991]
+[node name="ParticleManager" type="Node2D" unique_id=278134550]
 script = ExtResource("1_plkkw")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1984876168]
+position = Vector2(577, 316)
+amount = 100
+emission_shape = 3
+emission_rect_extents = Vector2(550, 300)
+direction = Vector2(-1, -1)
+spread = 87.37
+angular_velocity_min = 691.53
+angular_velocity_max = 691.53
+orbit_velocity_min = 0.1
+orbit_velocity_max = 0.7
+linear_accel_max = 23.39
+tangential_accel_min = 21.64
+tangential_accel_max = 21.64
+scale_amount_min = 0.0
+scale_amount_max = 3.93
+color = Color(0.59710175, 0.61498004, 0.9657752, 1)
+hue_variation_min = -0.68
+hue_variation_max = 1.0
