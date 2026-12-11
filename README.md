@@ -29,10 +29,11 @@ The game has four playable levels:
 
 When you start the game, you are expected to walk around the starting house and interact with the various objects with prompts in the house.
 
-After you get past the house level, you can now swap between the normal world and the mirror world by pressing F.
+You can now swap between the normal world and the mirror world by pressing F.
 Your mirror world self can also turn into a bat by pressing E to fly over gaps.
 
 In the outside gate area, you must find the key to unlock the gate that leads to the next level by using your mirror self to assist you.
+(Note for this part: be careful to not softlock yourself with the box! It has been playtested and been a common mistake that we did not have time to fix)
 
 In the 4-way lost forest, you have to use the clues you learn to find out the right path sequence to take.
 
@@ -139,6 +140,293 @@ I designed and implemented the dialogue box and trigger integration, organized t
 - [`scenes/dialogue_box.tscn`](scenes/dialogue_box.tscn) — dialogue interface scene.
 - [`scenes/interact_prompt.tscn`](scenes/interact_prompt.tscn) — interaction prompt.
 - [`dialogue/`](dialogue/) — dialogue content organized by level.
+
+## Deema Awni
+
+### World & Level Design
+
+	My role was to build out the world, think of levels, and implement them in ways that would be fun for the user. 
+The scope of my work was designing and implementing background collisions, and helping to think of puzzles that would narratively make sense as well as be fun for the player.
+
+### Narrative Design
+
+	This sub-role was to think of a story that surrounds the game, and implement it while still making it have gameplay that relates to the story.
+	The scope of this work was narratively fitting in each level and trying to establish a good flow between them that makes sense for the player.
+
+### Contributions outside of roles.
+
+	I have implemented the dialogue sprites, extra hint triggers that were needed from playtester feedback, and ending triggers/hints that associate with the final maze level.
+
+### Joint contributions.
+
+	I implemented the mirror world for the house while Nick implemented the real world for it. I also implemented the dead end path hints in the lost forest while Bryce implemented most of the puzzle mechanics.
+
+### Claim 1 Design Pattern Mastery
+
+GitHub Username: [@Dkawni](https://github.com/Dkawni) 
+Relevant Game System(s): [Maze feature branch](https://github.com/zens159/the-mirror-world/tree/feature/maze), project file structure, collision in teammates' forest levels, [tester-implementation feature branch](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations)
+
+#### Claim
+
+I am claiming Mastery in Design Patterns for how I structure levels in both the real and mirror world. 
+
+Each environment’s walls are one physics body made of many shapes linked into one staticbody2d. A room’s collision can be moved, switched off or edited as one object.
+
+Each mirror world starts as a clone of the real one, and only the differences are changed. In the [maze](scenes/maze/maze.tscn), both worlds share the same shape resources.
+
+I replaced the [lost forest](scenes/lost_forest/forest.tscn)’s hard-coded background with path-end scenes. Each one has their own hand drawn collisions and an item indicator with a clue note.
+
+#### Technical Approach
+
+(1) There is one staticbody2d that has all of its collisionshape2d children, making it easier to copy paste everything into the mirror world, not needing to redraw all the collision shapes again. It was especially useful while implementing the maze scenes.
+The real world maze has 42 shapes, the mirror world maze has 41, and other scenes have collisions as well with the appropriate ‘collisions’ label in the staticbody2d parent. It kept the parent node not too overwhelming since the staticbody was collapsible and could hide all the separately drawn walls.
+
+Alternatives:
+
+I first tried using one body per wall, but it cluttered the scene tree and made the scene feel bigger than it actually was.
+
+Tile-map collisions needed tile-based art, but I hand painted every background image myself, thinking it would be faster and less repetitive than using a tile-map.
+
+(2) I wrote the characters to say that the mirror world was familiar yet different so I could use the same background art, tweaking it slightly for puzzle convenience.
+I used this to my advantage throughout the game, specifically when I duplicated the Mirror maze walls for the Real world, and all the house room collisions into the mirror world because it kept the same resource and sizes.
+
+(3) Getting to the end of one of the paths was only a picture, so players were confused when there were no collisions, thinking they could find something in the darkness by continuing to walk around. I implemented each path end to be its own scene so I could fix this problem by adding collisions and also later adding extra hints for the player to have an easier time to figure out the puzzle.
+
+The scenes [path_end_top.tscn](scenes/lost_forest/path_end_top.tscn), [path_end_bottom.tscn](scenes/lost_forest/path_end_bottom.tscn), [path_end_left.tscn](scenes/lost_forest/path_end_left.tscn), and [path_end_right.tscn](scenes/lost_forest/path_end_right.tscn) each have backgrounds, collisions, and an instance of [clue_note.tscn](scenes/lost_forest/clue_note.tscn).
+
+[Clue_note.tscn](scenes/lost_forest/clue_note.tscn) exports a clue texture, one of the three notes that I drew and used as clues. Each path end sets its own clue or leaves it empty for the blank note, so changing a clue can be edited through the inspector and doesn’t require new code.
+
+How my contributions connect to the rest of the game:
+
+Maze: listens to the timer's new [time_up](scripts/timer.gd#L3) signal and to both exits' body_entered ([maze.gd](scripts/maze.gd#L27-L29)). Bryce's [timer](scripts/timer.gd) keeps its old restart behaviour unless a scene turns [restart_on_timeout](scripts/timer.gd#L6) off. Hints also help the player through the maze.
+
+[Vampire](scripts/vampire.gd#L9-L10): now listens to Xavier's [dialogue box](scripts/dialogue_box.gd) (dialogue_started, dialogue_finished) to freeze during dialogue, the same way Nick made the [Human](scripts/human.gd#L13-L14) freeze.
+
+#### Development and Iteration
+
+([PR 2](https://github.com/zens159/the-mirror-world/pull/2)): I initially put 13 StaticBody2D nodes with one rectangle each while trying to implement the maze ([test_room.tscn L164–L244](https://github.com/zens159/the-mirror-world/blob/f7a0bc5/test_room.tscn#L164-L244)).
+
+(local stash that was never pushed to main):  I then was trying to copy paste collision walls but did not specify the parent node I wanted to paste to, so it left some nesting that stayed in my stashed changes before I found a better way to implement collision walls.
+
+Composite ([c5abf4f](https://github.com/zens159/the-mirror-world/commit/c5abf4f)): I finally rebuilt the maze collision walls with each being linked to the same parent staticbody. I was able to copy paste and move those walls to the mirror maze while also being able to tweak it to match the slight difference in the mirror world.
+
+Path ends: the texture swaps became scenes, and then I added their walls.
+
+The direction-to-animation block is copied in [player.gd](scripts/player.gd), [human.gd](scripts/human.gd) and [vampire.gd](scripts/vampire.gd). Both characters now inherit Player, so now they all share the Player function.
+
+#### Testing and Evaluation
+
+Our playtesters from the final game demo night gave me insight into how new players react to each of the backgrounds I drew, and what specifically needed more collision walls.
+They allowed me to see that the path ends needed collision walls, the lost forest puzzle needed more hints to solve, and the maze needed hints and to be a bit more fit in with the story.
+
+Weaknesses:
+
+If a real room's walls change, its mirror copy has to be made again. Instancing one room scene twice, with a flag for the mirror version, would keep them in sync.
+While the overall staticbody2d parent is labeled, the CollisionShape2D children don't say where each wall is.
+The collision in the [forest_box](scenes/forest/forest_box.tscn) puzzle makes it so you can softlock yourself with the crate, needing to replay the game from the start. This is more of a complicated fix, so it is not implemented yet.
+
+#### Your Contribution
+
+the composite collision structure and every shape in it
+the mirror maze clone and its moved walls
+the house mirror-room layouts (backgrounds, purple filters, first wall copies) and the forest box mirror rooms in progress
+turning the path ends into scenes with collisions, and which clue goes on which path
+Glowing effects of flowers and item indicator and note hint implementation done with the help of AI assistance
+All of the pixel art
+
+
+#### Supporting Evidence
+
+[PR 2](https://github.com/zens159/the-mirror-world/pull/2) maze walls: one body per wall, before.
+[c5abf4f](https://github.com/zens159/the-mirror-world/commit/c5abf4f) maze: one body per world, with shared shape resources.
+[d2d1216](https://github.com/zens159/the-mirror-world/commit/d2d1216): the same structure in the forest box.
+[Texture swaps on main](https://github.com/zens159/the-mirror-world/blob/eda898f/scenes/lost_forest/forest.tscn): the path ends before.
+[PR](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations): extra mirror places, [dialogue sprite](images/dialogue_sprite) implementation, and hints
+ECS 179 art folder
+
+### Claim 2 Debugging and Testing Mastery
+	
+GitHub Username: [@Dkawni](https://github.com/Dkawni)
+Relevant Game System(s): [Maze](scenes/maze/maze.tscn) (collision in two worlds, timer, ending), [Vampire](scripts/vampire.gd) and [Bat](scripts/bat.gd) input and camera, [forest box](scenes/forest/forest_box.tscn) puzzle, [scene transitions](scripts/scene_loader.gd)
+
+#### Claim
+
+I am claiming Mastery in Debugging and Testing for:
+
+(1) Testing the maze, which took longer than anything else I built. It has 83 collision shapes in two worlds, one world is played with inverted controls, and it runs under a time limit.
+
+(2) Fixing bugs in my code and in teammates' code on main
+
+(3) Tracking down a softlock in the forest box's mirror world.
+
+#### Technical Approach
+
+(1) Every rectangle in the maze had to be checked against bumpy, curved art from each side that was reachable in both real and mirror worlds. The Vampire was harder to check the maze since I had to get used to mirror controls as well, making it easier to get things wrong. The timer also had to be tested to find a good length for players to have a sense of urgency but not too much. The ending would trigger without both human and vampire reaching the end of the maze, which wasn’t by design so I had to fix and test that as well.
+
+(2) The bat key was checked every frame to make sure the human didn’t turn into a bat, only the vampire ([vampire.gd L11](https://github.com/zens159/the-mirror-world/blob/f7a0bc5/scripts/vampire.gd#L11)). With the [follow camera](scripts/camera_follow.gd), turning into a bat left the camera on the hidden Vampire. The camera now follows the Bat ([L45](https://github.com/zens159/the-mirror-world/blob/f7a0bc5/scripts/vampire.gd#L45)). 
+
+(3) The softlock that could happen appeared during playtesting when someone accidentally pushed the crate outside where both the vampire and bat could reach, meaning that the human would never grab the key so they could never progress to the third level. I have tried to add a [softlock prevention body](scenes/forest/forest_box.tscn#L714) with six shapes and enlarging the crate’s collision shape, but it didn’t quite fix the problem, so it is still yet to be solved currently and is something that can weaken the experience of the game.
+
+#### Development and Iteration
+
+I first started every test from the title screen and walked through the house to progress levels.
+
+Then I started to alter the [titlescreen.gd](scripts/title_screen.gd) to load the scene I was currently working on for quicker testing, though it would not trigger cutscenes later on
+
+After playtesters gave valuable feedback, I manually replicated what they were talking about and spent time fixing it while starting from the beginning of the game each time to make sure that nothing else broke in the process of fixing it.
+
+One bug that took a while to get right was the note implementation. The interactions were not done by me, so I thought I could copy the one done already, but it frequently was not compatible with the code I was writing.
+
+It took me many iterations to get the hint system with the notes correct because I first had to implement the different path ending scenes to be able to place them. Then I had to implement and test collisions, and figure out the correct way to trigger the interact button that was done in the house scene.
+
+#### Testing and Evaluation
+
+There is still the softlock problem in the [forest_box](scenes/forest/forest_box.tscn) that we have tried to fix but haven’t done yet. 
+
+Other player feedback was adding more creative elements that suggest that the person you are playing as is slowly losing his mind before you get the sudden twist ending. It requires more time to draw out extra features that were suggested such as an IV bag and blood stained floors, so unfortunately it won’t be part of the game as of this project deadline.
+
+#### Your Contribution
+
+The maze testing, softlock investigation, and changes to how I test
+
+#### Supporting Evidence
+
+[PR 2](https://github.com/zens159/the-mirror-world/pull/2) bat-key fix and camera retargeting.
+[Latest PR](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations) fixing multiple problems and implementing tester feedback
+
+### Claim 3 Evaluation and Iteration Mastery
+	
+GitHub Username: [@Dkawni](https://github.com/Dkawni)
+Relevant Game System(s): [Maze](scenes/maze/maze.tscn) (two-world escape, time limit, ending), [lost forest](scenes/lost_forest/forest.tscn) path ends and [clues](scenes/lost_forest/clue_note.tscn), level order and story flow
+
+#### Claim
+
+I am claiming Mastery in Evaluation and Iteration for the maze and the levels around it.
+
+(1) I played them, judged what wasn't working as a game or as a story, and changed the design. 
+
+(2) The maze started as a one-character level with a restart timer. It's now a two-world escape that both characters have to finish, and each world's route is drawn in the other world. 
+
+#### Technical Approach
+
+The maze had to be fair to navigate, make both worlds necessary, and end the story cleanly.
+
+(1) I sized every rectangle against the hand-drawn walls, so it fits the player without them getting blocked.
+
+Follow camera: the maze art is longer than the initial camera size, so I wrote [camera_follow.gd](scripts/camera_follow.gd). 
+
+The [timer](scripts/timer.gd)'s default was 0 seconds. I set 60 seconds, then lowered it to 45 seconds after play testing (see test mastery claim). 
+
+(2) Before, the maze had one exit in the real world. Now there's one in each world, and the ending starts only when both characters are out ([maze.gd](scripts/maze.gd#L105-L120), plus a new [mirror_exit](scenes/maze/maze.tscn#L618) area).
+
+The first one out waits outside, then it switches to the other world prompting the player to make it out of the maze again through the saying "I'm out! Follow my flowers!".
+
+Players would follow the flowers in the world they are in, which deliberately led to the wrong spot. After playtesting, I decided it was not noticeable enough to change worlds, so I had help from AI making the flowers from the other world glow in their world to mark the solution. I decided that it helps convey the crazy nature of the human, seeing both worlds at the same time, and adds to the intensity of the chase not knowing which path to trust.
+
+The Vampire could fly to its exit as the Bat, so the mirror maze could be skipped. So I had the Bat blocked by the maze walls.
+
+
+#### Development and Iteration
+
+[PR 2](https://github.com/zens159/the-mirror-world/pull/2): 13 one-rectangle bodies in the test room.
+
+local stash: walls ended up nested inside each other, so I rebuilt instead of patching.
+
+[c5abf4f](https://github.com/zens159/the-mirror-world/commit/c5abf4f): the maze got its own scene with the final art, one body per world, with the mirror maze copied from the real one, follow cameras, and the timer.
+
+[d2d1216](https://github.com/zens159/the-mirror-world/commit/d2d1216): 60 s became 45 s, and the forest box got the same collision approach.
+
+[Newest PR](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations): both characters must escape, and running out of time ends the game, the [flowers glow](scenes/maze/flower_reflection.gdshader), and the Bat is blocked. The [corner store](scripts/cornerstore_scene.gd) leads into the maze, the texture swaps became scenes at the end of lost forest paths, and then I added their walls.
+
+#### Testing and Evaluation
+
+During the playtesting, these were the notes that I wrote down from feedback:
+
+some connections between scenes establish connections
+- make more clear to the player why things are happening
+establish why vampire
+put in talking cgs
+- from [talking sprites folder](images/dialogue_sprite)
+fix forest_box softlock in the mirror world when trying to bring the block to the other side of the gap
+slap in the face ending
+program maze ending to work
+put a hint for path at the end so that players don’t waste time following the wrong path
+iv bag in the house
+interactive things in the house
+design the dead end path to be super mental
+- more context for not believing everything, implement to other places as well?
+prev stage reveals answer for lost forest
+- implement the note again
+
+Some of these are touched on in other claims, but there was specifically an iteration of the [lost_forest](scenes/lost_forest/forest.tscn) puzzle that included notes in the beginning which I decided to bring back in the newest PR in order to give players an easier time to figure out the puzzle other than using brute forcing. 
+
+#### Your Contribution
+
+the [maze collision](scenes/maze/maze.tscn), the [follow camera](scripts/camera_follow.gd) and the [timer](scripts/timer.gd) tuning;
+the [path-end](scenes/lost_forest/path_end_top.tscn) walls and the [softlock blocks](scenes/forest/forest_box.tscn#L714);
+AI assisted [note hint script](scripts/clue_note.gd) and [glowing flowers](scenes/maze/flower_reflection.gdshader) + [item indicator](images/item_indicator.png)
+The art
+
+#### Supporting Evidence
+
+[PR 2](https://github.com/zens159/the-mirror-world/pull/2), [c5abf4f](https://github.com/zens159/the-mirror-world/commit/c5abf4f), mirror shapes 4 and 5, and the timer at 60 s then 45 s.
+[7417559](https://github.com/zens159/the-mirror-world/commit/7417559), [8750f7a](https://github.com/zens159/the-mirror-world/commit/8750f7a) and [0df2742](https://github.com/zens159/the-mirror-world/commit/0df2742): teammates' rounds.
+[Newest PR](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations) with various playtesting feedback fixes
+
+### Claim 4 Versioning and Team Development Mastery
+
+GitHub Username: [@Dkawni](https://github.com/Dkawni) 
+Relevant Game System(s): [Maze feature branch](https://github.com/zens159/the-mirror-world/tree/feature/maze), project file structure, collision in teammates' forest levels, [tester-implementation feature branch](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations)
+
+#### Claim
+
+I am claiming Mastery in Versioning and Team Development for six practices:
+
+I developed the maze and extra test fixes on a feature branch and merged it through a pull request.
+
+I kept a linear history by building every commit based off the latest main.
+
+I moved files in a way git tracks as renames.
+
+I changed teammates' levels only by adding to them.
+
+I actively communicated with my teammates and delegated tasks to them
+
+I used the history to trace a lost fix to the commit that removed it.
+
+#### Technical Approach
+
+[feature/maze](https://github.com/zens159/the-mirror-world/tree/feature/maze) kept a half-finished level off main while teammates worked on the house and the forest. It merged as [PR #2](https://github.com/zens159/the-mirror-world/pull/2) later to avoid any conflicts that can appear on main.
+When I had to switch branches with unfinished wall edits, I stashed them in GitHub Desktop instead of committing them. That way nested-walls state never reached main because I knew it wasn’t a good solution for collision walls.
+
+The playtest fixes are on [feature/tester-implementations](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations). Since I knew I would touch everything based on the player feedback we got, I started on another branch so that I could commit and try to playtest with my roommate before finally committing to main and updating the itch.io page.
+
+Starting from the latest main. Five of my six non-merge commits sit directly on the newest commit main had at the time because I knew they would not conflict with what anyone else was working on at the time.
+
+#### Development and Iteration
+
+A hallway change slipped in. [9ef13b2](https://github.com/zens159/the-mirror-world/commit/9ef13b2) also removed the hallway's black curtain ColorRect. Nicholas added a narrower one back in [fc7cef0](https://github.com/zens159/the-mirror-world/commit/fc7cef0). [FILL IN: was this agreed, or an accident?]
+Commit size and messages. [c5abf4f](https://github.com/zens159/the-mirror-world/commit/c5abf4f) ("maze finish + other extras") mixes the maze, the corner store, the timer, the title screen and the scene-loading fixes. [d2d1216](https://github.com/zens159/the-mirror-world/commit/d2d1216) ("forest collisions") is focused. Two of my commits are titled just "push". [FILL IN: how you split this week's commits.]
+
+#### Testing and Evaluation
+
+Check github history logs for commits from [Dkawni](https://github.com/zens159/the-mirror-world/commits?author=Dkawni) or Dkawni01
+
+#### Your Contribution
+
+the branches, commits, stash, merge, file reorganization and [1c7cff1](https://github.com/zens159/the-mirror-world/commit/1c7cff1).
+
+#### Supporting Evidence
+
+[PR 2](https://github.com/zens159/the-mirror-world/pull/2): the maze, merged through a pull request.
+[Newest tester implementation branch PR](https://github.com/zens159/the-mirror-world/tree/feature/tester-implementations) 
+[9ef13b2](https://github.com/zens159/the-mirror-world/commit/9ef13b2): 49 history-preserving renames.
+[d2d1216](https://github.com/zens159/the-mirror-world/commit/d2d1216) and mirror_forest_space in [c5abf4f](https://github.com/zens159/the-mirror-world/commit/c5abf4f): additions-only changes to teammates' levels.
+[1c7cff1](https://github.com/zens159/the-mirror-world/commit/1c7cff1) and [eda898f](https://github.com/zens159/the-mirror-world/commit/eda898f): fixing a teammate's commit, then merging a teammate's concurrent push.
+[c80b017](https://github.com/zens159/the-mirror-world/commit/c80b017): Nicholas reverting my testing shortcut.
+[c71029b](https://github.com/zens159/the-mirror-world/commit/c71029b): the commit that dropped my camera fix.
+
+
 
 This section be repeated once for each team member. Each team member should provide their name and GitHub user information.
 

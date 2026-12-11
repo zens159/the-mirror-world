@@ -10,15 +10,17 @@ var progress: Array = []
 var use_sub_threads: bool = true
 var _persistent_player: CharacterBody2D
 var _is_loading_scene := false
+var _arrive_in_mirror_world := false
 
 func _ready() -> void:
 	set_process(false)
 
-func load_scene(_scene_path: String) -> void:
+func load_scene(_scene_path: String, in_mirror_world := false) -> void:
 	if _is_loading_scene:
 		return
 	_is_loading_scene = true
 	scene_path = _scene_path
+	_arrive_in_mirror_world = in_mirror_world
 	
 	# Start loading screen
 	var new_load_screen = loading_screen.instantiate()
@@ -79,6 +81,12 @@ func _process(_delta: float) -> void:
 					_persistent_player.hide()
 					_persistent_player.process_mode = Node.PROCESS_MODE_DISABLED
 
+			if _arrive_in_mirror_world and new_scene != null:
+				var camera_selector := new_scene.find_child("CameraSelector", true, false)
+				if camera_selector != null and camera_selector.get("cameras").size() >= 2:
+					camera_selector.switch_world()
+			_arrive_in_mirror_world = false
+
 			load_finished.emit()
 			_is_loading_scene = false
 
@@ -114,6 +122,8 @@ func _replace_spawn_marker(spawn_marker: CharacterBody2D, new_scene: Node) -> vo
 	var spawn_position := spawn_marker.global_position
 	player.collision_layer = spawn_marker.collision_layer
 	player.collision_mask = spawn_marker.collision_mask
+	if "current" in spawn_marker and "current" in player:
+		player.set("current", spawn_marker.get("current"))
 	parent.remove_child(spawn_marker)
 	spawn_marker.queue_free()
 	player.reparent(parent, true)

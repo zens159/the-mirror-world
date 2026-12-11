@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://bnph7i863e8on" path="res://scripts/human.gd" id="3_k14b2"]
 [ext_resource type="Script" uid="uid://dximag3drobbo" path="res://scripts/transition_area.gd" id="4_45lgm"]
 [ext_resource type="Script" uid="uid://d3wbmcynvmk0m" path="res://scripts/dialogue_trigger.gd" id="5_scissors"]
+[ext_resource type="PackedScene" uid="uid://jccuhnyje14g" path="res://scenes/ui/purple_filter.tscn" id="6_edc0h"]
+[ext_resource type="PackedScene" uid="uid://chex4puxxrwhi" path="res://scenes/player/vampire.tscn" id="90_mirror_vampire"]
+[ext_resource type="Script" uid="uid://dwhuyg38irr8t" path="res://scripts/camera_selector.gd" id="91_mirror_camsel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sqxie"]
 size = Vector2(20, 38)
@@ -38,11 +41,28 @@ size = Vector2(220, 150)
 
 [node name="Bedroom" type="Node2D" unique_id=1159054172]
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
-offset_right = 1151.0
-offset_bottom = 647.0
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=611978161]
+anchors_preset = -1
+anchor_left = 0.008688097
+anchor_top = 1.1344668
+anchor_right = 0.008688097
+anchor_bottom = 1.1344668
+offset_left = 9.999999
+offset_top = 734.0
+offset_right = 1161.0
+offset_bottom = 1381.0
 texture = ExtResource("1_qxsfy")
 expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=97838224]
+offset_left = -2.0
+offset_top = 12.0
+offset_right = 1149.0
+offset_bottom = 659.0
+texture = ExtResource("1_qxsfy")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Human" parent="." unique_id=168155490 instance=ExtResource("2_edc0h")]
 unique_name_in_owner = true
@@ -52,6 +72,9 @@ script = ExtResource("3_k14b2")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Human" unique_id=187277422]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_sqxie")
+
+[node name="Vampire" parent="." instance=ExtResource("90_mirror_vampire")]
+position = Vector2(804, 1036)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=892776063]
 position = Vector2(570, 146)
@@ -84,12 +107,52 @@ shape = SubResource("RectangleShape2D_30exw")
 position = Vector2(407.375, 245.60156)
 shape = SubResource("RectangleShape2D_txc3n")
 
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=876336324]
+position = Vector2(582, 868)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1032585083]
+position = Vector2(-170.875, 91.0625)
+shape = SubResource("RectangleShape2D_qnbew")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1519262630]
+position = Vector2(-25.5, 361)
+shape = SubResource("RectangleShape2D_fbsx8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1646205974]
+position = Vector2(168.63281, 299)
+shape = SubResource("RectangleShape2D_exyd1")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1306211180]
+position = Vector2(-97.1582, 162.75)
+shape = SubResource("RectangleShape2D_qxsfy")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="StaticBody2D2" unique_id=106885091]
+position = Vector2(-332.5, 248.5)
+shape = SubResource("RectangleShape2D_sc017")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1206060715]
+position = Vector2(347.25, 94.39844)
+shape = SubResource("RectangleShape2D_30exw")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="StaticBody2D2" unique_id=321499880]
+position = Vector2(407.375, 245.60156)
+shape = SubResource("RectangleShape2D_txc3n")
+
 [node name="TransitionArea" type="Area2D" parent="." unique_id=1556418813]
 position = Vector2(154, 267)
 script = ExtResource("4_45lgm")
 scene_to_load = &"uid://d1w3sxg04yrop"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea" unique_id=438352116]
+position = Vector2(635.25, -18.25)
+shape = SubResource("RectangleShape2D_rxec3")
+
+[node name="TransitionArea2" type="Area2D" parent="." unique_id=920585758]
+position = Vector2(166, 989)
+script = ExtResource("4_45lgm")
+scene_to_load = &"uid://d1w3sxg04yrop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TransitionArea2" unique_id=313692697]
 position = Vector2(635.25, -18.25)
 shape = SubResource("RectangleShape2D_rxec3")
 
@@ -103,4 +166,32 @@ event_id = "scissors_collected"
 position = Vector2(-97.1582, 162.75)
 shape = SubResource("RectangleShape2D_scissors_trigger")
 
+[node name="ScissorsTrigger2" type="Area2D" parent="." unique_id=2086787070]
+position = Vector2(582, 868)
+collision_layer = 0
+script = ExtResource("5_scissors")
+event_id = "scissors_collected"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScissorsTrigger2" unique_id=1561114508]
+position = Vector2(-97.1582, 162.75)
+shape = SubResource("RectangleShape2D_scissors_trigger")
+
+[node name="PurpleFilter" parent="." unique_id=101530067 instance=ExtResource("6_edc0h")]
+offset_left = -74.0
+offset_top = 712.0
+offset_right = 1258.0
+offset_bottom = 1472.0
+
+[node name="Camera1" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+
+[node name="Camera2" type="Camera2D" parent="."]
+position = Vector2(588, 1046)
+
+[node name="CameraSelector" type="Node2D" parent="." node_paths=PackedStringArray("cameras", "players") groups=["camera_selector"]]
+script = ExtResource("91_mirror_camsel")
+cameras = [NodePath("../Camera1"), NodePath("../Camera2")]
+players = [NodePath("../Human"), NodePath("../Vampire")]
+
 [connection signal="body_entered" from="TransitionArea" to="TransitionArea" method="_on_body_entered"]
+[connection signal="body_entered" from="TransitionArea2" to="TransitionArea2" method="_on_body_entered"]

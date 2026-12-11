@@ -1,10 +1,5 @@
 extends Node
 
-@export var defaultBackground: Texture
-@export var topBackground: Texture
-@export var bottomBackground: Texture
-@export var leftBackground: Texture
-@export var rightBackground: Texture
 @export var upArrowBlack: Texture
 @export var downArrowBlack: Texture
 @export var leftArrowBlack: Texture
@@ -33,7 +28,13 @@ extends Node
 @onready var left_trigger:Area2D = $"../LeftTrigger"
 @onready var right_trigger:Area2D = $"../RightTrigger"
 @onready var human:CharacterBody2D = $"../Human"
-@onready var background:TextureRect = $"../TextureRect"
+# Shown over the forest when you reach the end of a path. Edit their collisions in scenes/lost_forest/path_end_*.tscn.
+@onready var path_ends := {
+	"top": $"../TopPathEnd",
+	"bottom": $"../BottomPathEnd",
+	"left": $"../LeftPathEnd",
+	"right": $"../RightPathEnd",
+}
 
 
 # Called when the node enters the scene tree for the first time.
@@ -51,7 +52,16 @@ var bottomEnabled = true
 var leftEnabled = true
 var rightEnabled = true
 func _ready() -> void:
-	pass
+	show_path_end("")
+
+
+# Shows one path end ("top", "bottom", "left", "right") or none (""). Hidden ones are
+# disabled, so their collisions and clue notes are off.
+func show_path_end(which: String) -> void:
+	for key in path_ends:
+		var path_end: Node2D = path_ends[key]
+		path_end.visible = key == which
+		path_end.process_mode = Node.PROCESS_MODE_INHERIT if key == which else Node.PROCESS_MODE_DISABLED
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -100,28 +110,28 @@ func addDirection(direction: String) -> void:
 			topEnabled = false
 			bottomEnabled = false
 			rightEnabled = false
-			background.texture = rightBackground
+			show_path_end("right")
 		elif directions[0] == "top" and directions[1] == "bottom" and direction == "right":
 			topDiscovered = max(topDiscovered, 3)
 			directions.append(direction)
 			topEnabled = false
 			leftEnabled = false
 			rightEnabled = false
-			background.texture = topBackground
+			show_path_end("top")
 		elif directions[0] == "bottom" and directions[1] == "left" and direction == "right":
 			bottomDiscovered = max(bottomDiscovered, 3)
 			directions.append(direction)
 			leftEnabled = false
 			bottomEnabled = false
 			rightEnabled = false
-			background.texture = bottomBackground
+			show_path_end("bottom")
 		elif directions[0] == "left" and directions[1] == "left" and direction == "left":
 			leftDiscovered = max(leftDiscovered, 3)
 			directions.append(direction)
 			topEnabled = false
 			bottomEnabled = false
 			leftEnabled = false
-			background.texture = leftBackground
+			show_path_end("left")
 		else:
 			directions = []
 	elif directions.size() == 3:
@@ -138,7 +148,7 @@ func addDirection(direction: String) -> void:
 		bottomEnabled = true
 		leftEnabled = true
 		rightEnabled = true
-		background.texture = defaultBackground
+		show_path_end("")
 		if rightComplete and leftComplete and bottomComplete and topComplete:
 			completeLevel()
 	updateLabels()

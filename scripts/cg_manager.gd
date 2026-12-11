@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+signal cutscene_finished(cutscene: String)
+
 @onready var cg:TextureRect = $CG
 
 
@@ -118,10 +120,8 @@ func _ending_scene_play() -> void:
 	if !_ending_dialogue_concluded:
 		_is_cg_event_in_progress = true
 		cg.texture = _ending_cg_list[0]
-		print("if")
 	else:
 		if _cgtimer.is_stopped():
-			print("else")
 			if cg.texture == _ending_cg_list[0]:
 				cg.texture = _ending_cg_list[1]
 				_cgtimer.start(flicker_duration)

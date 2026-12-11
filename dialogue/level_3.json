@@ -20,6 +20,10 @@
 	"level_3_bat_hint": {
 	  "once": false,
 	  "pages": ["“Did you already forget I can turn into a bat??”"]
+	},
+	"level_3_empty_note": {
+	  "once": false,
+	  "pages": ["You: “This one’s blank…”"]
 	}
   }
 }

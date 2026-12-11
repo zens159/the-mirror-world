@@ -15,41 +15,14 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gm11d"]
 load_path = "res://.godot/imported/box_human.png-291ddf6a6803efdba92d7c7917feb1aa.ctex"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu2g5"]
-size = Vector2(977, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gm11d"]
-size = Vector2(21, 203)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c46y0"]
-rough = true
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgkft"]
-size = Vector2(95, 91.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
-size = Vector2(1234, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c46y0"]
-size = Vector2(11.9375, 660)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1v7a"]
-size = Vector2(134, 20)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ikoyj"]
 size = Vector2(1534, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xjbtd"]
 size = Vector2(19, 633)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6i2u"]
-size = Vector2(256, 174)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d42pl"]
-size = Vector2(1007, 20)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmnga"]
-size = Vector2(26, 900)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1v7a"]
+size = Vector2(134, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u31x8"]
 size = Vector2(669.5, 251)
@@ -78,11 +51,47 @@ size = Vector2(249, 444.5)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nwxc7"]
 size = Vector2(260, 174.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6i2u"]
+size = Vector2(256, 174)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d42pl"]
+size = Vector2(1007, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmnga"]
+size = Vector2(26, 900)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yyvyy"]
 size = Vector2(343, 883)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6rd1t"]
 size = Vector2(184.5, 259)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pu2g5"]
+size = Vector2(977, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gm11d"]
+size = Vector2(21, 203)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_c46y0"]
+rough = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgkft"]
+size = Vector2(141.5, 132.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06p86"]
+size = Vector2(1234, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c46y0"]
+size = Vector2(11.9375, 660)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dgcsf"]
+size = Vector2(916, 195)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wmeht"]
+size = Vector2(233, 235.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4sxqy"]
+size = Vector2(306, 238.5)
 
 [node name="ForestBox" type="Node2D" unique_id=976694712]
 script = ExtResource("1_13wu6")
@@ -106,14 +115,223 @@ offset_right = 3554.0
 offset_bottom = 564.0
 texture = ExtResource("3_mru55")
 
+[node name="TextureRect3" type="TextureRect" parent="TextureRect3" unique_id=1246928600]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 1208.0
+offset_right = 1808.0
+offset_bottom = 2408.0
+texture = ExtResource("3_mru55")
+
+[node name="Human" parent="TextureRect3" unique_id=1741042381 instance=ExtResource("5_ddmb4")]
+position = Vector2(1095, 2067)
+collision_layer = 11
+collision_mask = 9
+
+[node name="Camera3" type="Camera2D" parent="TextureRect3" unique_id=1422712067]
+position = Vector2(892, 1804)
+zoom = Vector2(0.95, 0.95)
+
+[node name="SpawnPoint3Bottom" type="Node2D" parent="TextureRect3" unique_id=1545212355]
+position = Vector2(1087, 2083)
+
+[node name="TopWall3" type="StaticBody2D" parent="TextureRect3/SpawnPoint3Bottom" unique_id=365011538]
+position = Vector2(-190, -608)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect3/SpawnPoint3Bottom/TopWall3" unique_id=681905208]
+shape = SubResource("RectangleShape2D_ikoyj")
+
+[node name="BottomWall3" type="StaticBody2D" parent="TextureRect3/SpawnPoint3Bottom" unique_id=2031968938]
+position = Vector2(-191, 46)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect3/SpawnPoint3Bottom/BottomWall3" unique_id=892122740]
+shape = SubResource("RectangleShape2D_ikoyj")
+
+[node name="LeftWall3" type="StaticBody2D" parent="TextureRect3/SpawnPoint3Bottom" unique_id=763337112]
+position = Vector2(-966, -282)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect3/SpawnPoint3Bottom/LeftWall3" unique_id=146270953]
+shape = SubResource("RectangleShape2D_xjbtd")
+
+[node name="RightWall3" type="StaticBody2D" parent="TextureRect3/SpawnPoint3Bottom" unique_id=378997004]
+position = Vector2(586, -280)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect3/SpawnPoint3Bottom/RightWall3" unique_id=1990083539]
+shape = SubResource("RectangleShape2D_xjbtd")
+
+[node name="TopLeftTrigger3" type="Area2D" parent="TextureRect3/SpawnPoint3Bottom" unique_id=317503671 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
+position = Vector2(-611, -587)
+script = ExtResource("10_0rfke")
+cameraSelector = NodePath("../../../CameraSelector")
+player = NodePath("../../../Human")
+spawnpoint = NodePath("../../../SpawnPoint1")
+camera = NodePath("../../../Camera1")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect3/SpawnPoint3Bottom/TopLeftTrigger3" unique_id=6052805]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="TopRightTrigger3" type="Area2D" parent="TextureRect3/SpawnPoint3Bottom" unique_id=991910764 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
+position = Vector2(188, -588)
+script = ExtResource("10_0rfke")
+cameraSelector = NodePath("../../../CameraSelector")
+player = NodePath("../../../Human")
+spawnpoint = NodePath("../../../SpawnPoint4")
+camera = NodePath("../../../Camera4")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect3/SpawnPoint3Bottom/TopRightTrigger3" unique_id=2013535550]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="SpawnPoint3TopLeft" type="Node2D" parent="TextureRect3" unique_id=947266374]
+position = Vector2(479, 1536)
+
+[node name="SpawnPoint3TopRight" type="Node2D" parent="TextureRect3" unique_id=855848736]
+position = Vector2(1326, 1540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect3" unique_id=290151875]
+position = Vector2(878.25, 1634)
+shape = SubResource("RectangleShape2D_u31x8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TextureRect3" unique_id=1717551421]
+position = Vector2(900, 1751.375)
+shape = SubResource("RectangleShape2D_0yh8t")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="TextureRect3" unique_id=759511778]
+position = Vector2(791, 1724)
+shape = SubResource("CircleShape2D_bb0oc")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="TextureRect3" unique_id=1772398529]
+position = Vector2(1017, 1708)
+shape = SubResource("CircleShape2D_u31x8")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="TextureRect3" unique_id=107788583]
+position = Vector2(244.5, 1807)
+shape = SubResource("RectangleShape2D_bb0oc")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="TextureRect3" unique_id=1853837441]
+position = Vector2(498.5, 2052.25)
+shape = SubResource("RectangleShape2D_kl5wg")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="TextureRect3" unique_id=402245062]
+position = Vector2(498.5, 2052.25)
+shape = SubResource("RectangleShape2D_kl5wg")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="TextureRect3" unique_id=1496118782]
+position = Vector2(455.75, 1973)
+shape = SubResource("RectangleShape2D_2okds")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="TextureRect3" unique_id=174032599]
+position = Vector2(300, 1908)
+shape = SubResource("RectangleShape2D_2okds")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="TextureRect3" unique_id=1095524562]
+position = Vector2(712, 2091)
+shape = SubResource("RectangleShape2D_2okds")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="TextureRect3" unique_id=1341057230]
+position = Vector2(1542.5, 1705.75)
+shape = SubResource("RectangleShape2D_vbspi")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="TextureRect3" unique_id=1971128003]
+position = Vector2(1579, 2014.75)
+shape = SubResource("RectangleShape2D_nwxc7")
+
 [node name="TextureRect4" type="TextureRect" parent="." unique_id=1582031427]
-offset_left = 1809.0
-offset_top = 1201.0
-offset_right = 3609.0
-offset_bottom = 2401.0
+offset_left = 3636.0
+offset_top = 7.0
+offset_right = 5436.0
+offset_bottom = 1207.0
 texture = ExtResource("4_ofct5")
 
-[node name="Human" parent="." unique_id=1741042381 instance=ExtResource("5_ddmb4")]
+[node name="TextureRect4" type="TextureRect" parent="TextureRect4" unique_id=1726834344]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 1229.0
+offset_right = 1807.0
+offset_bottom = 2429.0
+texture = ExtResource("4_ofct5")
+
+[node name="Camera4" type="Camera2D" parent="TextureRect4" unique_id=895143897]
+position = Vector2(935, 1729)
+zoom = Vector2(0.95, 0.95)
+
+[node name="SpawnPoint4" type="Node2D" parent="TextureRect4" unique_id=1109504685]
+position = Vector2(938, 1986)
+
+[node name="GateTrigger" type="Area2D" parent="TextureRect4/SpawnPoint4" unique_id=1759014736]
+position = Vector2(-1, -478)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect4/SpawnPoint4/GateTrigger" unique_id=155295252]
+shape = SubResource("RectangleShape2D_x6i2u")
+
+[node name="BottomWall4" type="StaticBody2D" parent="TextureRect4/SpawnPoint4" unique_id=1387694072]
+position = Vector2(-7, 97)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect4/SpawnPoint4/BottomWall4" unique_id=539205465]
+shape = SubResource("RectangleShape2D_d42pl")
+
+[node name="TopWall4" type="StaticBody2D" parent="TextureRect4/SpawnPoint4" unique_id=182935174]
+position = Vector2(-7, -610)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect4/SpawnPoint4/TopWall4" unique_id=1576110318]
+shape = SubResource("RectangleShape2D_d42pl")
+
+[node name="LeftWall4" type="StaticBody2D" parent="TextureRect4/SpawnPoint4" unique_id=768680922]
+position = Vector2(-525, -155)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect4/SpawnPoint4/LeftWall4" unique_id=1348904433]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_qmnga")
+
+[node name="RightWall4" type="StaticBody2D" parent="TextureRect4/SpawnPoint4" unique_id=825047089]
+position = Vector2(508, -151)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect4/SpawnPoint4/RightWall4" unique_id=1362271464]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_qmnga")
+
+[node name="BottomTrigger4" type="Area2D" parent="TextureRect4/SpawnPoint4" unique_id=1218310652 node_paths=PackedStringArray("cameraSelector", "player", "spawnpoint", "camera")]
+position = Vector2(-7, 74)
+script = ExtResource("10_0rfke")
+cameraSelector = NodePath("../../../CameraSelector")
+player = NodePath("../../../Human")
+spawnpoint = NodePath("../../../SpawnPoint3TopRight")
+camera = NodePath("../../../Camera3")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect4/SpawnPoint4/BottomTrigger4" unique_id=1416164501]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_u1v7a")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="TextureRect4" unique_id=874540873]
+position = Vector2(577.5, 1839.5)
+shape = SubResource("RectangleShape2D_yyvyy")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="TextureRect4" unique_id=1302393647]
+position = Vector2(1312, 1835)
+shape = SubResource("RectangleShape2D_yyvyy")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="TextureRect4" unique_id=1801911890]
+position = Vector2(715.75, 1519.5)
+shape = SubResource("RectangleShape2D_6rd1t")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="TextureRect4" unique_id=1054267128]
+position = Vector2(1158, 1526)
+shape = SubResource("RectangleShape2D_6rd1t")
+
+[node name="Human" parent="." unique_id=1525599414 instance=ExtResource("5_ddmb4")]
 position = Vector2(2895, 863)
 collision_layer = 11
 collision_mask = 9
@@ -168,7 +386,7 @@ linear_damp = 100.0
 angular_damp = 100.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1372891988]
-position = Vector2(-240, 337)
+position = Vector2(-208, 24)
 shape = SubResource("RectangleShape2D_mgkft")
 metadata/_edit_group_ = true
 
@@ -181,15 +399,14 @@ texture = ExtResource("8_350n3")
 expand_mode = 1
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="RigidBody2D" unique_id=169066623]
-position = Vector2(-242, 1532)
+position = Vector2(-208.75, 1300.625)
 shape = SubResource("RectangleShape2D_mgkft")
-metadata/_edit_group_ = true
 
 [node name="TextureRect" type="TextureRect" parent="RigidBody2D/CollisionShape2D2" unique_id=170340434]
-offset_left = -48.5
-offset_top = -45.75
-offset_right = 48.5
-offset_bottom = 47.25
+offset_left = -45.25
+offset_top = -39.625
+offset_right = 42.75
+offset_bottom = 45.375
 texture = ExtResource("8_350n3")
 expand_mode = 1
 
@@ -213,7 +430,7 @@ position = Vector2(2692, 600)
 zoom = Vector2(0.95, 0.95)
 
 [node name="Camera4" type="Camera2D" parent="." unique_id=1543752280]
-position = Vector2(2737, 1701)
+position = Vector2(4564, 507)
 zoom = Vector2(0.95, 0.95)
 
 [node name="SpawnPoint1" type="Node2D" parent="." unique_id=1951261790]
@@ -356,7 +573,7 @@ position = Vector2(2279, 332)
 position = Vector2(3126, 336)
 
 [node name="SpawnPoint4" type="Node2D" parent="." unique_id=407289393]
-position = Vector2(2740, 1958)
+position = Vector2(4567, 764)
 
 [node name="GateTrigger" type="Area2D" parent="SpawnPoint4" unique_id=348185603]
 position = Vector2(-1, -478)
@@ -409,10 +626,24 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_u1v7a")
 
 [node name="PurpleFilter" parent="." unique_id=101530067 instance=ExtResource("11_3v23l")]
-offset_left = 251.0
-offset_top = 1415.0
-offset_right = 1583.0
-offset_bottom = 2175.0
+offset_left = 250.0
+offset_top = 1401.0
+offset_right = 1582.0
+offset_bottom = 2161.0
+
+[node name="PurpleFilter" parent="PurpleFilter" unique_id=36178414 instance=ExtResource("11_3v23l")]
+layout_mode = 0
+offset_left = 1605.0
+offset_top = 29.0
+offset_right = 3308.0
+offset_bottom = 789.0
+
+[node name="PurpleFilter2" parent="PurpleFilter" unique_id=756524662 instance=ExtResource("11_3v23l")]
+layout_mode = 0
+offset_left = 3689.0
+offset_top = -65.0
+offset_right = 5040.0
+offset_bottom = 974.0
 
 [node name="Forest collision" type="StaticBody2D" parent="." unique_id=1985354196]
 
@@ -465,21 +696,50 @@ position = Vector2(3379, 810.75)
 shape = SubResource("RectangleShape2D_nwxc7")
 
 [node name="CollisionShape2D13" type="CollisionShape2D" parent="Forest collision" unique_id=1967907072]
-position = Vector2(2379.5, 1811.5)
+position = Vector2(4206.5, 617.5)
 shape = SubResource("RectangleShape2D_yyvyy")
 
 [node name="CollisionShape2D14" type="CollisionShape2D" parent="Forest collision" unique_id=605810897]
-position = Vector2(3114, 1807)
+position = Vector2(4941, 613)
 shape = SubResource("RectangleShape2D_yyvyy")
 
 [node name="CollisionShape2D15" type="CollisionShape2D" parent="Forest collision" unique_id=2026797052]
-position = Vector2(2517.75, 1491.5)
+position = Vector2(4344.75, 297.5)
 shape = SubResource("RectangleShape2D_6rd1t")
 
 [node name="CollisionShape2D16" type="CollisionShape2D" parent="Forest collision" unique_id=2016891664]
-position = Vector2(2960, 1498)
+position = Vector2(4787, 304)
 shape = SubResource("RectangleShape2D_6rd1t")
 
+[node name="softlock prevention" type="StaticBody2D" parent="." unique_id=1497448774]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="softlock prevention" unique_id=1004932108]
+position = Vector2(952, 1562)
+shape = SubResource("RectangleShape2D_dgcsf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="softlock prevention" unique_id=1557474965]
+position = Vector2(480, 1773.75)
+shape = SubResource("RectangleShape2D_wmeht")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="softlock prevention" unique_id=823055682]
+position = Vector2(1353, 1579)
+shape = SubResource("RectangleShape2D_4sxqy")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="softlock prevention" unique_id=743110237]
+position = Vector2(1582, 1749)
+shape = SubResource("RectangleShape2D_4sxqy")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="softlock prevention" unique_id=2059347581]
+position = Vector2(1458, 1629)
+shape = SubResource("RectangleShape2D_4sxqy")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="softlock prevention" unique_id=2089832024]
+position = Vector2(528, 1598)
+shape = SubResource("RectangleShape2D_4sxqy")
+
+[connection signal="body_entered" from="TextureRect3/SpawnPoint3Bottom/TopLeftTrigger3" to="TextureRect3/SpawnPoint3Bottom/TopLeftTrigger3" method="_on_body_entered"]
+[connection signal="body_entered" from="TextureRect3/SpawnPoint3Bottom/TopRightTrigger3" to="TextureRect3/SpawnPoint3Bottom/TopRightTrigger3" method="_on_body_entered"]
+[connection signal="body_entered" from="TextureRect4/SpawnPoint4/BottomTrigger4" to="TextureRect4/SpawnPoint4/BottomTrigger4" method="_on_body_entered"]
 [connection signal="body_entered" from="RigidBody2D" to="Human" method="_on_rigid_body_2d_body_entered"]
 [connection signal="body_entered" from="SpawnPoint1/BottomTrigger1" to="SpawnPoint1/BottomTrigger1" method="_on_body_entered"]
 [connection signal="body_entered" from="SpawnPoint3Bottom/TopLeftTrigger3" to="SpawnPoint3Bottom/TopLeftTrigger3" method="_on_body_entered"]

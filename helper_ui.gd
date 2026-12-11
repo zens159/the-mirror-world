@@ -6,8 +6,8 @@ extends CanvasLayer
 
 func _process(_delta: float) -> void:
 	var vampire = get_tree().get_first_node_in_group("vampire")
-	if is_instance_valid(vampire):
-		if vampire.current or (is_instance_valid(vampire.bat) and vampire.bat.current):
+	if is_instance_valid(vampire) and is_instance_valid(vampire.bat):
+		if vampire.current or vampire.bat.current:
 			panel.visible = true
 			bat_sprite.visible = true
 		else:
