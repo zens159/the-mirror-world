@@ -15,8 +15,11 @@ not have taken a bite out of the cashier.
 ## Project Resources
 
 [Web-playable version of your game.](https://zens159.itch.io/the-mirror-world)
+
 [Trailer](https://youtube.com)  
+
 [Press Kit](https://dopresskit.com/)
+
 [Proposal: make your own copy of the linked doc.](https://docs.google.com/document/d/18O3xWwfZC6x8XCrTep02gv_Cj9EGQRY0rFJ__9EROKo/edit?usp=sharing)
 
 ## Gameplay Explanation ##
@@ -426,34 +429,89 @@ the branches, commits, stash, merge, file reorganization and [1c7cff1](https://g
 [c80b017](https://github.com/zens159/the-mirror-world/commit/c80b017): Nicholas reverting my testing shortcut.
 [c71029b](https://github.com/zens159/the-mirror-world/commit/c71029b): the commit that dropped my camera fix.
 
+## Nicholas Do
+Github username: [@zens159](https://github.com/zens159)
 
-
-This section be repeated once for each team member. Each team member should provide their name and GitHub user information.
-
-The general structure is 
-```
-## Team Member 1
-### Main Role
-	Brief explanation of the role and the scope of work.
-### Sub-Role
-	Brief explanation of the sub-role and the scope of work.
+### Technical Producer (Main role)
+	- Made the Github and managed the pull requests and solved conflicts
+	- Created the Godot project alongside a basic skeleton player and room for other programmers to iterate on
+	- Created a SceneLoader autoload and transition areas to allow for customizable switching between rooms
+	- Made itch.io page
+	- Exported and uploaded the final build to the itch.io page
+	- Created the gameplay explanation on the README
+	- Connected the merged branches of the other members' work and updated to fit in the main branch
+	- Ensured the game was a playable experience from start to finish through extensive testing
+	- Extensive bugfixing for others' implementations
+	- Organized scenes, assets, and scripts into folders and created folders that corresponded to each level
+### Audio (Sub role)
+	- Created footstep sound effect and implemented them into the game with proper timing
+	- Created a music track that plays throughout the game via MusicManager autoload
 ### Contributions outside of roles.
-	Documentation for contributions to the project outside of the main and sub-roles.
-### Joint contributions.
-	What did you do that was genuinely developed in a group fashion.
+	- Refined implementation of existing helper UI for the mirror button and added extra helper UI for controls such as turning into a bat
+	- Assisted in implementation of visual effects when in the mirror world
+	- Tweaked the dialogue to make the story progression flow easier and make more sense
+	- Added progression via dialogue flags to fit the story
+	- Added key indicator to steer player in the right direction
 
-###Claim 1 [Area] [Level]
-	See the template below.
-###Claim 2 [Area] [Level]
-	See the template below.
-... 
+### Competency Claim: [Evaluation and Iteration] [Mastered]
 
-Team Member 2
-  ...
-...
-```
+**GitHub Username:** [@zens159](https://github.com/zens159)
+**Relevant Game System(s):** User Experience
 
+I am claiming Mastered in Evaluation and Iteration for extensive testing and adding [indicators to steer the player in the right direction](https://github.com/zens159/the-mirror-world/commit/57c6c801bcfcb125ff57a38876e143a9d7cba36c), [adding conditions to prevent the player from jumping to scenes preemptively](https://github.com/zens159/the-mirror-world/commit/dde2a2b42afbe3580cd28448ee38f72469109fb6), and [improved the UI to be more helpful and consistent in the view of the player](https://github.com/zens159/the-mirror-world/commit/8750f7a25ee8972c858d0e93a7a3b65b39a5a2e1).
 
+### Technical Approach
+
+While testing the build after all the members' branches have been merged and connected, I noticed that I was able to trigger a 'scissor' dialogue scene early before the story could logically be at that point, and thus made no sense. That dialogue scene would then transition to the next scene, and I realized that it would not make sense with the information given to someone playing the game for the first time.
+
+I then made a "scissor_quest" hook that, when triggering a certain dialogue that tells you to find scissors, you would then only be able to trigger the 'scissor' dialogue scene after you were told to in the earlier dialogue scene.
+
+This was done by analyzing the dialogue code provided by Xavier, and utilizing his hooks that are programmed to run at the end of dialogue scenes. In that hook, I added a boolean variable to the dialogue system that allowed the 'scissor' dialogue to be triggered.
+
+Furthermore, after realizing there was not enough information provided to the player in order to play the game, I added assistive UI to assist first time players by adding control UI and key indicators.
+
+For the control UI, there was initially a button that you could press, but it was attached to the room and not a part of the viewport, so when I tested the game in a room where the camera moves with you, the mirror would not follow. I changed it so that the mirror button would be a part of the viewport.
+I additionally added a control indicator for turning into a bat, as that was not a control that was explained in the game as of that point, so the player would not know about the mechanic had it not been on the UI as well.
+
+For the key indicator, when I was testing one of the puzzles, there was no in-game 'tell' that I got a key from a box. To a developer of the game, they would know, but a normal player would not be able to put together that they had gotten a key from the box and would be able to progress. To solve that, I added a key icon on top of the character that appears when you've obtained the key, which gives the player a signal that they've completed a part of the puzzle, and prevents any confusion.
+
+I also [tweaked the dialogue](https://github.com/zens159/the-mirror-world/commit/493593dd7b2cc083e66c61b9f08d57d74cca499c#diff-cbbe4339004c71f4e0f8c599092d9469f110b98c96a0bbbf464736c0520233f0R33) to make more sense in the progression of events through the lens of a first time player.
+
+### Development and Iteration
+
+In order to have a variable be changed after a certain dialogue scene, I initially thought to make my own function that detected whenever a certain dialogue scene finished via checking the global DialogueBox's status for the name of the scene and whether it ends or not.
+
+However, I decided to look through the JSON dialogue files and analyzed the different attributes defined by Xavier, and found out that there was an "on_finish" hook that I looked at. The "on_finish" hook seemed like it was designed for the main purpose of triggering after the dialogue was finished, so I decided to utilize it and was able to find the rest of the code in [dialogue_box.gd](https://github.com/zens159/the-mirror-world/blob/b46b89cabd685594755fb6ba6b0e95337d07c3aa/scripts/dialogue_box.gd#L1). 
+
+I was able to find what I needed easily despite the lack of comments because there was [already an example of a hook that triggered after a dialogue scene ended](https://github.com/zens159/the-mirror-world/blob/b46b89cabd685594755fb6ba6b0e95337d07c3aa/scripts/dialogue_box.gd#L217).
+I was considering assigning the boolean variable to the player, but I did not want to risk the localizing the variable to the player, as there were many scenes in the project where the player is a new instance, and at risk of having the variable reset.
+
+I then looked for the code to trigger dialogue, and prevented the player from being able to trigger the 'scissors' one without the flag that indicated that it was looking for the scissors.
+
+During the testing, I noticed that there is no direction that tells you where the scissors are meant to be looked for, so I wrote an [extra dialogue line that hinted at the scissors' location](https://github.com/zens159/the-mirror-world/blob/493593dd7b2cc083e66c61b9f08d57d74cca499c/dialogue/level_1.json#L33) so that the player would know where to look. Without it, the player would be lost and not consider checking an object that was initially uninteractable because they did not unlock the scissor quest condition yet.
+
+For the control UI, I used an already existing bat asset to symbolize the bat ability triggerable with a button displayed on top of it, and put it on the other side of the mirror button.
+
+For the key indicator, I requested an available team member to draw a quick low effort key sprite so that there could be a visual indicator that a key was obtained.
+
+### Testing and Evaluation
+
+I repeatedly tested the progression by ensuring that the prompt for the dialogue scene where you would get the scissors would not appear if you did not trigger the scene where you are told to find the scissors.
+
+I also tested all the other dialogue scenes to see if they were still able to trigger after my changes to ensure that nothing prevented the other scenes from being able to trigger due to the scissors flag.
+
+For the control UI, I made sure you could not see it outside the mirror world and that it didn't show up in CG cutscenes.
+
+For the key indicator, I ensured that it did not linger after the player switches scenes. 
+
+### Your Contribution
+
+I altered Xavier's dialogue system to handle the scissor conditional, revamped Bryce's mirror button while preserving the look and functionality of it, and made the bat control UI, and created the key indicator behavior.
+
+### Supporting Evidence
+
+- [Additional dialogue changes](https://github.com/zens159/the-mirror-world/commit/d509a6a13791fe022f0069f26a5e45c1614533bf)
+- [Found player was able to move during dialogue when testing; fixed](https://github.com/zens159/the-mirror-world/commit/969ed1b6dfc92cc862645990d25b446db050a7d7)
 
 # Template for Claims
 
