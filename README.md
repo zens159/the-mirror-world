@@ -515,6 +515,93 @@ I altered Xavier's dialogue system to handle the scissor conditional, revamped B
 - [Additional dialogue changes](https://github.com/zens159/the-mirror-world/commit/d509a6a13791fe022f0069f26a5e45c1614533bf)
 - [Found player was able to move during dialogue when testing; fixed](https://github.com/zens159/the-mirror-world/commit/969ed1b6dfc92cc862645990d25b446db050a7d7)
 
+## Prabhjot Kaur
+
+### Technical Artist (Main Role)
+
+- Learned the basics of tweening through a [Godot Shader playlist I collected](https://www.youtube.com/playlist?list=PLi0vsShsQe8anrkgKZWZJDw2WjRi20qDh) to create [VFX Fading Cycle](scenes/vfx/vfx_fading_cycle.tscn)
+- Used the same playlist above to understand how to make use of Particle2D nodes
+- Created manager to handle cutscenes/[CGs](images/cg) conditions
+
+### Art Direction (Sub Role)
+
+- Focused heavily on keeping a feeling of creepiness throughout the game by planning out CGs and general color schemes. Brainstormed possible VFX to use though I did not have time to implement all of them.
+- Produced [character sprites for dialogue](images/dialogue_sprite) and [CGs](images/cg) that took +20 hours to create
+
+### Contributions outside of roles
+
+- I helped develop the initial narrative idea based off of a general story/game idea I had regarding a vampire and an individual on the other side of the mirror. Although several aspects changed, we kept the general idea of a tragic ending and the characters likenesses.
+- Created getter functions for values at the bottom of the [dialogue box script](scripts/dialogue_box.gd)
+
+### Competency Claim: Engine Usage [Mastery]
+**Github username:** [@prabhjotkaur4](https://github.com/prabhjotkaur4)
+
+**Relevant Game System(s):** [VFX Fading Cycle](scenes/vfx/vfx_fading_cycle.tscn), [CGManager](scenes/cg_manager.tscn), [ParticleManager](scripts/particle_manager.gd)
+
+#### Claim
+
+I am claiming Mastery for Engine Usage for learning and now understanding how to tween animations and use CPUParticle2D/GPUParticle2D to elevate the game experience.
+
+#### Technical Approach
+
+Through this [playlist of videos I found helpful] (https://www.youtube.com/playlist?list=PLi0vsShsQe8anrkgKZWZJDw2WjRi20qDh) and official GDScript documentation, I learned how to utilize tween for [VFX Fading Cycle](scenes/vfx/vfx_fading_cycle.tscn). I learned how to tweak CPUParticle2D’s parameters to get the desired effect I wanted with the Click and MirrorSwitch under the [ParticleManager scene](scripts/particle_manager.gd).
+
+
+#### Development and Iteration
+I tried out [several different particle textures that I made](images/vfx_shapes). I ultimately decided none of them fit the unsettling energy of the game apart from the eyes, which I utilized on the [title screen scene](scenes/ui/title_screen.tscn)
+I used the default particle shape to create a magical ambience in the title screen as if particles are going through the mirror.
+Tweening took several different attempts to figure out as it functions differently from the Timer function in terms of knowing when the tween itself is completed, so it took a few commits to figure out. I realized that there were a lot of built-in methods that allowed me to reduce the amount of code needed, which allowed for greater neatness.
+
+
+#### Testing and Evaluation
+I tried out several different particle textures and parameters to get the effect I wanted. I think it does function the way I want it to for the most part. However, for [ParticleManager](scripts/particle_manager.gd), I wish I had more time to properly implement the Click and MirrorSwitch particle to play when players clicked input keys/buttons. That would involve delving into the camera system and ensuring that the particles are based off of the position of the camera rather than a set place on the 2D scene.
+The tween works perfectly. I think if I had more time I would have liked to add a way to randomly spawn in the eyes in the title screen, which would be a nice design pattern to use to create other possible VFX like fireflies, etc.
+
+#### Your Contribution
+I worked on implementing all the VFX that include CPUParticle2Ds and the [VFX Fading Cycle](scenes/vfx/vfx_fading_cycle.tscn).
+
+#### Supporting Evidence
+[Commit starting VFX Experimentation](https://github.com/zens159/the-mirror-world/commit/bdbed9a795838fb40b16676db0509405647fb383)
+[Commit of an Implementation of a Tween that was buggy](https://github.com/zens159/the-mirror-world/commit/2099dd3321a3fe0e3a52d604ecce9e4e325a2feb)
+[Continued Attempts at Creating a Tween](https://github.com/zens159/the-mirror-world/commit/723539f2e3243acd0a8812b1643e3eeefccd80ca)
+[Last commit of adding new VFX Fading Cycle scene to title screen](https://github.com/zens159/the-mirror-world/commit/a6c0a5c72d0cd789fb0711fa3894d4cdd38d4f2e)
+
+### Competency Claim: Interaction Design - Mastery
+**Github username:** [@prabhjotkaur4](https://github.com/prabhjotkaur4)
+
+**Relevant Game System(s):**  [VFX Fading Cycle](scenes/vfx/vfx_fading_cycle.tscn), [CGManager](scenes/cg_manager.tscn), [ParticleManager](scripts/particle_manager.gd)
+
+#### Claim
+I am claiming Mastery in Interaction Design because I focused heavily on developing visual elements meant to elevate the player’s experience for a more polished game feel and gaming experience.
+
+#### Technical Approach
+
+I implemented CGs/cutscenes
+I drew player sprites for dialogue scenes
+I created VFX for the Title Screen
+
+#### Development and Iteration
+
+The cutscenes were essential to allowing the player to see the consequences of the actions they had taken. Although that same idea could be achieved through dialogue text, visual elements elevate the game feel as it adds a level of polish. As the corny saying goes, an image is worth a thousand words. It adds to the creepiness that dialogue is not as effective for, and gives more visual elements for them to notice and focus upon. They were originally going to be fully animated but that was unable to occur due to the time crunch presented by other classes. They were also originally going to be somewhat colorless, but the lack of color was too jarring compared to the rest of the game, so I settled on dramatic lighting instead.
+I drew player sprites for dialogue scenes since their presence gives players’ a visual indicator that the dialogue box has changed rather than through pure text. This also adds polish to the game as there are more visual elements present, and the player has things to look at that are not just text. I made 6 sprites in total;three for Mirror You (neutral, upset, surprised) and three for You (neutral, upset, surprised).
+I created VFX that would increase the unsettling nature of the game, such as the eyes in the title screen of the game and effects under ParticleManager.
+
+#### Testing and Evaluation
+The cutscenes were effective in properly conveying the creepiness of the game.
+The character sprite implementation was handled by a teammate.
+The VFX works mostly as expected. I wish I had more time to implement some of my other ideas.
+
+#### Your Contribution
+I developed all the cutscenes, including their implementation. I developed some of the VFX, namely the one on the title screen. I tried creating others though they are not implemented yet.
+
+#### Supporting Evidence
+[CG Additions](https://github.com/zens159/the-mirror-world/commit/99d48959095864263dbd8bb43b17208c10566a73)
+[Commit starting VFX Experimentation](https://github.com/zens159/the-mirror-world/commit/bdbed9a795838fb40b16676db0509405647fb383)
+[Commit of an Implementation of a Tween that was buggy](https://github.com/zens159/the-mirror-world/commit/2099dd3321a3fe0e3a52d604ecce9e4e325a2feb)
+[Continued Attempts at Creating a Tween](https://github.com/zens159/the-mirror-world/commit/723539f2e3243acd0a8812b1643e3eeefccd80ca)
+[Last commit of adding new VFX Fading Cycle scene to title screen](https://github.com/zens159/the-mirror-world/commit/a6c0a5c72d0cd789fb0711fa3894d4cdd38d4f2e)
+
+
 # Template for Claims
 
 The purpose of a competency claim is to demonstrate what you
