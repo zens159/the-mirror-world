@@ -502,7 +502,9 @@ I also tested all the other dialogue scenes to see if they were still able to tr
 
 For the control UI, I made sure you could not see it outside the mirror world and that it didn't show up in CG cutscenes.
 
-For the key indicator, I ensured that it did not linger after the player switches scenes. 
+For the key indicator, I ensured that it did not linger after the player switches scenes.
+
+During the Final Festival, I watched other people play our game and they were able to use the assistive information I created to get through the game. They knew to go to the bedroom after being told to find the scissors in the bedroom, they knew how to turn into a bat, and they knew that they solved the puzzle as a result of acquiring the key from the box.
 
 ### Your Contribution
 
