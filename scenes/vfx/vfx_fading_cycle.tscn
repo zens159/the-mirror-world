@@ -7,4 +7,9 @@
 script = ExtResource("1_xmana")
 
 [node name="Image" type="Sprite2D" parent="." unique_id=1457053423]
+position = Vector2(540, 394)
 texture = ExtResource("2_mghvv")
+
+[node name="DelayTimer" type="Timer" parent="." unique_id=88067138]
+one_shot = true
+ignore_time_scale = true
