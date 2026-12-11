@@ -14,10 +14,10 @@ not have taken a bite out of the cashier.
 
 ## Project Resources
 
-[Web-playable version of your game.](https://itch.io/)  
+[Web-playable version of your game.](https://zens159.itch.io/the-mirror-world)
 [Trailer](https://youtube.com)  
-[Press Kit](https://dopresskit.com/)  
-[Proposal: make your own copy of the linked doc.](https://docs.google.com/document/d/1qwWCpMwKJGOLQ-rRJt8G8zisCa2XHFhv6zSWars0eWM/edit?usp=sharing)  
+[Press Kit](https://dopresskit.com/)
+[Proposal: make your own copy of the linked doc.](https://docs.google.com/document/d/18O3xWwfZC6x8XCrTep02gv_Cj9EGQRY0rFJ__9EROKo/edit?usp=sharing)
 
 ## Gameplay Explanation ##
 
