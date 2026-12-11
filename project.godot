@@ -22,6 +22,7 @@ DialogueBox="*res://scenes/ui/dialogue_box.tscn"
 CgManager="*uid://b04pvqaxbxjet"
 MusicManager="*uid://dgyf7x4mx4u76"
 HelperUi="*uid://bpbrjg2rkgywl"
+ParticleManager="*uid://c7jst1ywa2m47"
 
 [display]
 

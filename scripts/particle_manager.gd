@@ -1,11 +1,15 @@
-class_name ParticleManager
 extends Node2D
 
-enum particle_shape{ROUND, STAR}
+@onready var vfx_mirror_switch = $MirrorSwitch
+@onready var vfx_click = $Click
 
-func spawn_particles(size: int, covers_screen: bool, shape: particle_shape, color: )-> GPUParticles2D:
-	var particle = CPUParticles2D.new()
+func _process(_delta: float) -> void:
 	
-	
-	
-	return particle
+	# emits particles when switching to the mirror world
+	if Input.is_action_just_pressed("switch"):
+		# gets current camera and ensures particles are on screen
+		var camera := get_viewport().get_camera_2d()
+		vfx_mirror_switch.global_position = camera.global_position
+		vfx_mirror_switch.global_position = camera.global_position
+		vfx_mirror_switch.emitting = true
+		print("emitting")

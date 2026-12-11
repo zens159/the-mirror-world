@@ -4,3 +4,18 @@
 
 [node name="VfxClick" type="Node2D" unique_id=2077997982]
 script = ExtResource("1_mp3x3")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1252118120]
+emitting = false
+amount = 30
+lifetime = 0.17
+one_shot = true
+speed_scale = 0.5
+explosiveness = 0.22
+randomness = 0.35
+lifetime_randomness = 0.1
+emission_shape = 6
+emission_ring_inner_radius = 30.0
+emission_ring_radius = 20.0
+gravity = Vector2(980, 980)
+color = Color(0.7281262, 0.6440829, 0.9878741, 1)

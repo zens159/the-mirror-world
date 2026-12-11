@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bqngolmbjjm3j" path="res://scripts/title_screen.gd" id="1_aqpy5"]
 [ext_resource type="Texture2D" uid="uid://duqfvxquvts75" path="res://images/title.png" id="2_w8uqo"]
+[ext_resource type="PackedScene" uid="uid://vw7xab5eaboq" path="res://scenes/vfx/vfx_fading_cycle.tscn" id="3_cfe2f"]
+[ext_resource type="Texture2D" uid="uid://dkdf7g3e14cek" path="res://images/vfx_shapes/eye1.PNG" id="4_6ik4u"]
+[ext_resource type="Texture2D" uid="uid://c7hsekcmjegwt" path="res://images/vfx_shapes/eye2.PNG" id="5_aqu7r"]
+[ext_resource type="Texture2D" uid="uid://05ai768dqo5n" path="res://images/vfx_shapes/eye3.PNG" id="6_jsbfx"]
+
+[sub_resource type="Curve" id="Curve_aqpy5"]
+_data = [Vector2(0.007587254, 0.00996685), 0.0, 0.0, 0, 0, Vector2(0.63732934, 0.14950168), 0.0, 0.0, 0, 0, Vector2(0.88315636, 0.3920266), 0.0, 0.0, 0, 0, Vector2(0.9817906, 0.74916947), 0.0, 0.0, 0, 0]
+point_count = 4
 
 [node name="TitleScreen" type="Control" unique_id=1591857636]
 layout_mode = 3
@@ -18,6 +26,22 @@ offset_right = 1800.0
 offset_bottom = 1200.0
 scale = Vector2(0.6734565, 0.5625757)
 texture = ExtResource("2_w8uqo")
+
+[node name="Ring Circle" type="CPUParticles2D" parent="." unique_id=690184334]
+position = Vector2(562, 370.99994)
+scale = Vector2(0.6734565, 0.5625757)
+amount = 30
+lifetime = 0.62
+preprocess = 0.54
+speed_scale = 0.5
+explosiveness = 0.29
+emission_shape = 3
+emission_rect_extents = Vector2(130, 350)
+gravity = Vector2(100, 200)
+scale_amount_min = 5.0
+scale_amount_max = 12.0
+scale_amount_curve = SubResource("Curve_aqpy5")
+color = Color(0.72910726, 0.607387, 0.9801027, 1)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1949590562]
 layout_mode = 1
@@ -53,3 +77,23 @@ custom_minimum_size = Vector2(280, 58)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "QUIT"
+
+[node name="Eye1" parent="." unique_id=2017223237 instance=ExtResource("3_cfe2f")]
+position = Vector2(-98, -44)
+scale = Vector2(0.5, 0.5)
+given_texture = ExtResource("4_6ik4u")
+
+[node name="Eye4" parent="." unique_id=166817530 instance=ExtResource("3_cfe2f")]
+position = Vector2(797, 404)
+scale = Vector2(0.5, 0.5)
+given_texture = ExtResource("5_aqu7r")
+
+[node name="Eye2" parent="." unique_id=1591492916 instance=ExtResource("3_cfe2f")]
+position = Vector2(810, 85)
+scale = Vector2(0.3, 0.3)
+given_texture = ExtResource("5_aqu7r")
+
+[node name="Eye3" parent="." unique_id=1890261386 instance=ExtResource("3_cfe2f")]
+position = Vector2(167.00006, 406.00003)
+scale = Vector2(0.2, 0.2)
+given_texture = ExtResource("6_jsbfx")

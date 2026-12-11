@@ -24,6 +24,7 @@ scale = Vector2(0.6734565, 0.5625757)
 texture = ExtResource("2_sa3yf")
 
 [node name="Ring Circle" type="CPUParticles2D" parent="." unique_id=1392598635]
+visible = false
 position = Vector2(562, 370.99994)
 scale = Vector2(0.6734565, 0.5625757)
 amount = 30
